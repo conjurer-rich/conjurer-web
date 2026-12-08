@@ -1,0 +1,49 @@
+---
+interface Props {
+  /** Becomes the section id, so in-page links can reach it. */
+  id?: string;
+  /** The id of the section's heading. */
+  labelledby: string;
+  tone?: 'paper' | 'light' | 'ink' | 'teal';
+}
+
+const { id, labelledby, tone = 'paper' } = Astro.props;
+---
+<section id={id} aria-labelledby={labelledby} class:list={['home-section', `home-section--${tone}`, { 'cj-ink': tone === 'ink' || tone === 'teal' }]}>
+  <div class="home-section__inner">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .home-section {
+    padding: var(--space-7) var(--space-5);
+  }
+  .home-section--light {
+    background: var(--paper-light);
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .home-section--teal {
+    background: var(--teal-deep);
+    color: var(--paper);
+  }
+  .home-section__inner {
+    max-width: var(--measure);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+  }
+  /* The calm eyebrow colour on teal-deep: teal-pale is too light there. */
+  .home-section--teal :global(.cj-eyebrow) {
+    color: var(--paper);
+  }
+  @media (min-width: 861px) {
+    .home-section {
+      padding: var(--space-9) var(--gutter);
+    }
+    .home-section__inner {
+      gap: var(--space-8);
+    }
+  }
+</style>

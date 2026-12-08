@@ -1,0 +1,38 @@
+---
+interface Props {
+  id?: string;
+  /** h1 only once per page. */
+  level?: 'h1' | 'h2' | 'h3';
+  /** display: the page title. large: a section title. small: a lead-in or sub-section. */
+  size?: 'display' | 'large' | 'small';
+}
+
+const { id, level = 'h2', size = 'large' } = Astro.props;
+const Tag = level;
+---
+<Tag id={id} class={`heading heading--${size}`}><slot /></Tag>
+
+<style>
+  .heading {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .heading--display {
+    max-width: 17em;
+    font-size: clamp(2em, 5.2vw, 4.4em);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+  .heading--large {
+    font-size: clamp(1.9em, 4.6vw, 3.7em);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+  .heading--small {
+    font-size: clamp(1.3em, 2.2vw, 1.65em);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+</style>

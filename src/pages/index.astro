@@ -1,10 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeHero from '../components/site/home/HomeHero.astro';
+import WorkedExamples from '../components/site/home/WorkedExamples.astro';
+import AcceleratorIntro from '../components/site/home/AcceleratorIntro.astro';
+import PossibleWork from '../components/site/home/PossibleWork.astro';
+import Approach from '../components/site/home/Approach.astro';
+import CalculatorSection from '../components/site/home/CalculatorSection.astro';
+import ClosingCta from '../components/site/home/ClosingCta.astro';
 ---
 <BaseLayout
   title="Conjurer · Making more possible."
-  description="Conjurer helps engineering teams make more possible."
+  description="We work alongside software and embedded engineering teams to use AI where it helps them understand existing systems, test changes and take on work they’ve had to postpone."
   path="/"
 >
-  <h1>Conjurer</h1>
+  <HomeHero />
+  <WorkedExamples />
+  <AcceleratorIntro />
+  <PossibleWork />
+  <Approach />
+  <CalculatorSection />
+  <ClosingCta />
 </BaseLayout>

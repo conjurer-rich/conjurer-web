@@ -1,0 +1,110 @@
+---
+import { Eyebrow } from '../../conjurer';
+import HomeSection from './HomeSection.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Item {
+  title: string;
+  text: string;
+}
+
+const software: Item[] = [
+  { title: 'Understand code nobody has read in years', text: 'Recover what a module does and why, before anyone has to change it.' },
+  { title: 'Put tests around behaviour customers rely on', text: 'Record what the product does today, so changes stop being a gamble.' },
+  { title: 'Shorten the wait to learn whether a change worked', text: 'Replace manual regression passes with checks that run on every change.' },
+];
+
+const embedded: Item[] = [
+  { title: 'Start firmware work before hardware arrives', text: 'Simulated devices and test harnesses that let logic be exercised early.' },
+  { title: 'Keep product variants under control', text: 'See what differs between builds and test each one without repeating the work by hand.' },
+  { title: 'Save bench time for what needs the bench', text: 'Move repeatable checks off the bench and keep it for timing and electrical verification.' },
+];
+
+const groups = [
+  { heading: 'For software teams', items: software },
+  { heading: 'For embedded teams', items: embedded },
+];
+---
+<HomeSection id="possible" labelledby="h-possible" tone="ink">
+  <div class="possible__head">
+    <div class="possible__title">
+      <Eyebrow>What’s possible</Eyebrow>
+      <SectionHeading id="h-possible">The work that keeps losing to this week’s deliveries.</SectionHeading>
+    </div>
+    <p class="possible__intro">Established products need constant attention. These are the improvements teams most often tell us they have postponed.</p>
+  </div>
+  <div class="possible__groups">
+    {groups.map((group) => (
+      <div class="possible__group">
+        <SectionHeading level="h3" size="small">{group.heading}</SectionHeading>
+        <ul class="possible__list">
+          {group.items.map((item) => (
+            <li>
+              <p class="possible__item-title">{item.title}</p>
+              <p class="possible__item-text">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <p class="possible__both">For both: knowledge held by one or two people can become something the whole team can use, and individual AI experiments can become a way of working the team has agreed. <a class="cj-link" href="#examples">See the two worked examples</a></p>
+</HomeSection>
+
+<style>
+  .possible__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5) var(--space-8);
+  }
+  .possible__title {
+    flex: 1.4 1 min(30em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .possible__intro {
+    flex: 1 1 min(19em, 100%);
+    max-width: 24em;
+    margin: 0;
+    color: var(--on-ink);
+  }
+  .possible__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(25em, 100%), 1fr));
+    gap: var(--space-7) var(--space-7);
+  }
+  .possible__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .possible__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: var(--hairline) solid var(--rule-ink);
+  }
+  .possible__list li {
+    padding: var(--space-4) 0;
+    border-top: var(--hairline) solid var(--rule-ink);
+  }
+  .possible__item-title {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.05em;
+  }
+  .possible__item-text {
+    margin: var(--space-1) 0 0;
+    font-size: 0.95em;
+    color: var(--on-ink);
+  }
+  .possible__both {
+    margin: 0;
+    max-width: 40em;
+    font-size: 1.2em;
+    line-height: 1.5;
+  }
+</style>

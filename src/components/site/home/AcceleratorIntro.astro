@@ -1,0 +1,45 @@
+---
+import { Button, EngagementSpec, Eyebrow, ScheduleTrace, Statement } from '../../conjurer';
+import HomeSection from './HomeSection.astro';
+import SectionHeading from './SectionHeading.astro';
+---
+<HomeSection id="accelerator" labelledby="h-accel" tone="light">
+  <div class="accel">
+    <div class="accel__copy">
+      <Eyebrow>How we start</Eyebrow>
+      <SectionHeading id="h-accel">AI engineering accelerator</SectionHeading>
+      <p class="accel__lead">Around five consulting days over two weeks, on your own product. We pick one or two improvements with your team and build them together, so the working changes stay with you.</p>
+      <Statement>Your engineers make the design decisions and approve every change.</Statement>
+      <Button href="/ai-engineering-accelerator/">See how the accelerator works</Button>
+    </div>
+    <div class="accel__spec">
+      <EngagementSpec />
+    </div>
+  </div>
+  <ScheduleTrace caption="fig. 01 · Indicative shape only. Filled nodes are consulting days with your team, open nodes are days your team works alone, and the ringed node is the outcome review. The actual schedule is agreed around your commitments." />
+</HomeSection>
+
+<style>
+  .accel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-6) var(--space-8);
+  }
+  .accel__copy {
+    flex: 1.2 1 min(27em, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+  .accel__spec {
+    flex: 1 1 min(22em, 100%);
+  }
+  .accel__lead {
+    margin: 0;
+    max-width: 30em;
+    font-size: 1.2em;
+    line-height: 1.5;
+  }
+</style>
