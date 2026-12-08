@@ -76,7 +76,7 @@ describe('homepage build output', () => {
     const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
     const hrefs = [...main.matchAll(/<a\s[^>]*?href="([^"]*)"/g)].map((m) => m[1]);
     expect(hrefs.length).toBeGreaterThan(0);
-    const allowed = new Set(['/ai-engineering-accelerator/', '/ai-engineering-accelerator/#examples', '/contact', '#examples']);
+    const allowed = new Set(['/ai-engineering-accelerator/', '/ai-engineering-accelerator/#example-software', '/ai-engineering-accelerator/#example-embedded', '/contact', '#examples']);
     for (const href of hrefs) {
       expect(allowed.has(href as string), `unexpected link: ${href}`).toBe(true);
     }

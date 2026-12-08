@@ -1,0 +1,117 @@
+---
+import type { Example, ExampleDetail } from '../../../content/examples';
+
+interface Props {
+  id: string;
+  kind: 'Software' | 'Embedded';
+  example: Example;
+  detail: ExampleDetail;
+}
+
+const { id, kind, example, detail } = Astro.props;
+const headingId = `${id}-title`;
+---
+<article id={id} aria-labelledby={headingId} class="detail">
+  <img class="detail__photo" src={example.image.src} alt={example.image.alt} width="1200" height="900" loading="lazy" />
+  <p class="cj-eyebrow cj-eyebrow--plain">Illustrative example · {kind}</p>
+  <h3 id={headingId} class="detail__title">{example.title}</h3>
+  <p class="detail__intro">{detail.intro}</p>
+  <ol class="detail__steps">
+    {detail.steps.map((step, i) => (
+      <li>
+        <h4>{i + 1}. {step.title}</h4>
+        <p>{step.text}</p>
+      </li>
+    ))}
+  </ol>
+  <div class="detail__summary">
+    {detail.summary.map((group) => (
+      <div>
+        <p class="detail__label">{group.label}</p>
+        <ul>
+          {group.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <a class="cj-link detail__discuss" href="/contact">Discuss a similar challenge</a>
+</article>
+
+<style>
+  .detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    scroll-margin-top: var(--space-6);
+  }
+  .detail__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    background: var(--photo-ground);
+    display: block;
+  }
+  .detail__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5em, 2.5vw, 2em);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .detail__intro {
+    margin: 0;
+  }
+  .detail__steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .detail__steps li {
+    padding: var(--space-4) 0;
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .detail__steps li:first-child {
+    border-top-color: var(--ink);
+  }
+  .detail__steps h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.15em;
+  }
+  .detail__steps p {
+    margin: var(--space-2) 0 0;
+    font-size: 0.95em;
+    color: var(--slate);
+  }
+  .detail__summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13em, 100%), 1fr));
+    gap: var(--space-4) var(--space-6);
+  }
+  .detail__label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+  }
+  .detail__summary ul {
+    margin: var(--space-2) 0 0;
+    padding-left: var(--space-5);
+    font-size: 0.95em;
+  }
+  .detail__summary ul:has(li:only-child) {
+    list-style: none;
+    padding-left: 0;
+  }
+  .detail__discuss {
+    align-self: flex-start;
+  }
+</style>

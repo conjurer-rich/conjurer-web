@@ -36,6 +36,8 @@ describe('accelerator page build output', () => {
 
   it('wraps both worked examples in the examples section', () => {
     expect(html).toContain('id="examples"');
+    expect(html).toContain('id="example-software"');
+    expect(html).toContain('id="example-embedded"');
     expect(html).toContain('Changing the discount calculation in an established order-entry system.');
     expect(html).toContain('Making progress on firmware while the next board is still on its way.');
     expect(html.match(/Illustrative example/g)).toHaveLength(2);
@@ -56,8 +58,21 @@ describe('accelerator page build output', () => {
     expect(html).not.toContain('£');
   });
 
-  it('hydrates only the example pair', () => {
-    expect(html.match(/<astro-island/g)).toHaveLength(1);
+  it('shows the full worked examples without JavaScript', () => {
+    expect(html).not.toContain('<astro-island');
+    for (const text of ['Your team decides', 'AI helps with', 'Still needs bench verification', 'The simulation can show']) {
+      expect(html, text).toContain(text);
+    }
+    expect(html.match(/Discuss a similar challenge/g)).toHaveLength(2);
+  });
+
+  it('is where every detail link on the homepage lands', () => {
+    const home = readFileSync(fileURLToPath(new URL('../../dist/index.html', import.meta.url)), 'utf8');
+    const fragments = [...home.matchAll(/href="\/ai-engineering-accelerator\/#([^"]+)"/g)].map((m) => m[1] as string);
+    expect(fragments.length).toBeGreaterThan(0);
+    for (const fragment of fragments) {
+      expect(html, `no id="${fragment}" on the accelerator page`).toContain(`id="${fragment}"`);
+    }
   });
 
   it('gives every image alt text', () => {
