@@ -1,27 +1,31 @@
 {
-  "name":  "conjurer-web",
-  "type":  "module",
-  "version":  "0.0.1",
-  "engines":  {
-          "node":  "\u003e=22.23.4"
-        },
-  "scripts":  {
-          "dev":  "astro dev",
-          "build":  "astro build",
-          "preview":  "astro preview",
-          "test":  "vitest run",
-          "astro":  "astro"
-        },
-  "dependencies":  {
-             "@astrojs/react":  "^7.1.9",
-             "@astrojs/sitemap":  "^3.7.7",
-             "@types/react":  "^19.3.3",
-             "@types/react-dom":  "^19.3.0",
-             "astro":  "^7.4.14",
-             "react":  "^19.3.1",
-             "react-dom":  "^19.3.1"
-           },
-  "devDependencies":  {
-              "vitest":  "^5.1.2"
-            }
+  "name": "conjurer-web",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "astro": "astro",
+    "tokens": "tsx scripts/build-tokens.ts",
+    "prebuild": "npm run tokens"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.4.14",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.2"
+  },
+  "private": true
 }
