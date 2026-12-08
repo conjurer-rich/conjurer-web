@@ -1,7 +1,6 @@
 ---
 title: "Terms and Conditions"
 description: "The terms for using this website."
-updated: 2026-12-08
 ---
 
 If you continue to browse and use this website, you are agreeing to comply with and be bound by the following terms and conditions of use, which together with our privacy policy govern Conjurer Solutions Limited's relationship with you in relation to this website.

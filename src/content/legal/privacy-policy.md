@@ -1,7 +1,6 @@
 ---
 title: "Privacy Policy"
 description: "How Conjurer Solutions Ltd collects, uses and protects personal data."
-updated: 2026-12-08
 ---
 
 **Last updated:** June 2026  

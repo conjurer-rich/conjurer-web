@@ -12,13 +12,15 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, description, updated } = entry.data;
-const updatedLabel = updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const updatedLabel = updated?.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <BaseLayout title={title} description={description} path={`/${entry.id}/`}>
   <Section labelledby="legal-title">
     <div class="legal">
       <SectionHeading id="legal-title" level="h1" size="display">{title}</SectionHeading>
-      <p class="legal__updated">Last updated <time datetime={updated.toISOString().slice(0, 10)}>{updatedLabel}</time></p>
+      {updated && (
+        <p class="legal__updated">Last updated <time datetime={updated.toISOString().slice(0, 10)}>{updatedLabel}</time></p>
+      )}
       <div class="legal__body">
         <Content />
       </div>

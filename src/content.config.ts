@@ -7,7 +7,8 @@ const legal = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    updated: z.date(),
+    // Set only when the legal text itself gives no date; never invent one.
+    updated: z.date().optional(),
   }),
 });
 

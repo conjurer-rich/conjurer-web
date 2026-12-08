@@ -36,20 +36,21 @@ describe('contact page', () => {
 });
 
 describe('legal pages', () => {
-  it('privacy policy keeps its heading, body headings and a visible update date', () => {
+  it('privacy policy keeps its heading, body headings and its own update date', () => {
     const html = read('privacy-policy/index.html');
     expect(html).toMatch(/<h1[^>]*>Privacy Policy<\/h1>/);
     expect(html).toContain('1. Introduction');
     expect(html).toContain('12. Contact Us');
     expect(html).toContain('<table');
-    expect(html).toMatch(/Last updated[\s\S]{0,80}8 December 2026/);
+    expect(html).toMatch(/Last updated:[\s\S]{0,20}June 2026/);
+    expect(html.match(/Last updated/g)).toHaveLength(1);
   });
 
-  it('terms and conditions keep their heading and body', () => {
+  it('terms and conditions keep their heading and body, with no invented date', () => {
     const html = read('terms-and-conditions/index.html');
     expect(html).toMatch(/<h1[^>]*>Terms and Conditions<\/h1>/);
     expect(html).toContain('If you disagree with any part of these terms and conditions, please do not use our website.');
-    expect(html).toMatch(/Last updated[\s\S]{0,80}8 December 2026/);
+    expect(html).not.toContain('Last updated');
   });
 });
 
