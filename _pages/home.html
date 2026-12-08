@@ -1,0 +1,236 @@
+---
+permalink: /
+layout: relaunch
+title: "AI-enabled engineering improvement"
+description: "Conjurer helps engineering businesses unlock capacity through practical AI enablement and better working practices. Real engineering work, not generic AI training."
+scripts:
+  - /assets/js/capacity-calculator.js
+
+situations:
+  - title: "Ideas and product improvements that keep getting postponed."
+    body: "The roadmap is full of good intentions that lose to this week’s deliveries."
+  - title: "Existing products that are increasingly difficult to change."
+    body: "Years of fixes and variants have made every modification slower and riskier."
+  - title: "Repetitive testing and slow engineering feedback."
+    body: "Skilled people spend hours re-running checks and waiting to learn whether a change worked."
+  - title: "Dependence on specialist knowledge."
+    body: "One or two people hold how the product really works, and everything queues behind them."
+  - title: "AI experimentation that has not become shared working practice."
+    body: "A few engineers are trying tools on their own. Nothing has changed how the team works."
+
+opportunities:
+  - title: "Develop software without waiting for physical hardware."
+    body: "Simulated devices and stand-in test harnesses, so firmware and application work can start before boards arrive."
+  - title: "Make legacy products easier to understand and change."
+    body: "Recover the intent of code and designs nobody has fully read in years, then protect it with tests."
+  - title: "Reduce repetitive testing and verification."
+    body: "Automate the regression runs, test scripts and reports that currently absorb skilled hours."
+  - title: "Make specialist knowledge more accessible."
+    body: "Turn what lives in a few heads, old documents and ticket history into something the whole team can use."
+  - title: "Turn individual AI experiments into shared team capability."
+    body: "Move from one engineer’s prompts to agreed practices, review habits and guardrails the team trusts."
+  - title: "Make previously unaffordable engineering improvements possible."
+    body: "The refactor, the test rig, the internal tool nobody could justify. The economics have shifted."
+
+stages:
+  - "Understand where engineering time goes."
+  - "Identify and prioritise valuable opportunities."
+  - "Implement improvements alongside the team."
+  - "Evaluate the impact and build lasting capability."
+
+sectors:
+  - title: "Electronics and embedded systems"
+    body: "Firmware, hardware bring-up and the long tail of product variants."
+  - title: "Industrial engineering"
+    body: "Instrumentation, test equipment, control systems and specialist manufacturing."
+  - title: "Software product businesses"
+    body: "Established products with real customers, history and a small team to carry them."
+  - title: "Specialist engineering services"
+    body: "Consultancies and design houses whose capacity is their people’s time."
+
+differences:
+  - title: "Hands-on engineering experience"
+    body: "We have built and shipped products ourselves, so the conversation starts from engineering, not from tools."
+  - title: "Real products and real working practices"
+    body: "The work happens in your codebase, on your bench, within the constraints you actually have."
+  - title: "Outcome-led, evidence-informed improvement"
+    body: "We agree what better looks like first, then capture evidence of what changed."
+  - title: "Human expertise amplified by AI"
+    body: "Your engineers stay in charge of design decisions and quality. AI extends what they can get done."
+  - title: "Sustainable capability that stays with you"
+    body: "Shared practices your team owns and keeps using after we have gone."
+---
+
+<section class="hero">
+  <div class="wrap split split--center">
+    <div class="hero__copy split__wide">
+      <p class="eyebrow">AI-enabled engineering improvement</p>
+      <h1 class="display">Unlock more capacity from your engineering team.</h1>
+      <div class="measure flow">
+        <p class="lede">Turn AI potential into practical improvements in how you develop, test and maintain your products.</p>
+        <p class="muted">We work alongside engineering businesses to make more possible with the expertise they already have.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn--primary" href="#possible">Explore what’s possible</a>
+        <a class="btn btn--secondary" href="{{ '/ai-engineering-accelerator/' | relative_url }}">How we help</a>
+      </div>
+    </div>
+    {% include relaunch/figure.html ratio="5 / 6" alt="an engineer at an electronics workbench" brief="Engineer at a real workbench: prototype board, scope probe, laptop with code. Natural window light, hands in frame." caption="Real engineering work. Not generic AI training." %}
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="h-problem">
+  <div class="wrap stack">
+    <div class="split">
+      <div class="flow">
+        <h2 id="h-problem" class="h2">More things to do than time to do them?</h2>
+        <p class="muted measure">Most established engineering businesses know exactly what they would improve, if the team ever had a clear week. These are the situations we hear most.</p>
+      </div>
+      <ol class="ruled split__wide">
+        {% for item in page.situations %}
+        <li>
+          <span class="ruled__num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
+          <div>
+            <p class="ruled__title">{{ item.title }}</p>
+            <p class="muted small">{{ item.body }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+    <p class="lede-display">AI is changing what an existing engineering team can achieve. <em>The question is how to make that real in your products, with your people.</em></p>
+  </div>
+</section>
+
+<section id="possible" class="section section--petrol on-dark" aria-labelledby="h-possible">
+  <div class="wrap stack">
+    <div class="split split--end">
+      <div class="flow split__wide">
+        <p class="eyebrow">What’s possible</p>
+        <h2 id="h-possible" class="h1">Imagine what you could achieve with more engineering time.</h2>
+      </div>
+      <p class="muted measure">Six kinds of improvement that used to be too slow or too expensive to justify.</p>
+    </div>
+    <ol class="index">
+      {% for item in page.opportunities %}
+      <li>
+        <span class="index__num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
+        <h3 class="index__title">{{ item.title }}</h3>
+        <p class="index__body">{{ item.body }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-accel">
+  <div class="wrap stack">
+    <div class="split split--center">
+      {% include relaunch/figure.html ratio="4 / 3" alt="two engineers reviewing work at a screen beside test equipment" brief="Two engineers working through a problem side by side at a screen, test equipment in the background." %}
+      <div class="hero__copy">
+        <p class="eyebrow">Our flagship engagement</p>
+        <h2 id="h-accel" class="h1">AI engineering accelerator</h2>
+        <p class="lede measure">A focused engagement of around two weeks. We work alongside your engineering team, on your products, to discover, implement and evaluate practical improvements.</p>
+        <p class="muted measure">One or two meaningful changes, made properly, rather than a broad syllabus that nobody applies.</p>
+        <a class="btn btn--primary" href="{{ '/ai-engineering-accelerator/' | relative_url }}">Discover the accelerator</a>
+      </div>
+    </div>
+    <ol class="rail">
+      {% for stage in page.stages %}
+      <li>
+        <span class="rail__label">Stage {{ forloop.index }}</span>
+        <p class="rail__title">{{ stage }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="h-sectors">
+  <div class="wrap stack">
+    <h2 id="h-sectors" class="h1">Built for businesses that build things.</h2>
+    <div class="figure--wide">
+      {% include relaunch/figure.html ratio="16 / 5" alt="wide view of a small engineering workshop" brief="Wide shot of a small engineering workshop: benches, instruments, product enclosures, people at work." %}
+    </div>
+    <div class="columns">
+      {% for item in page.sectors %}
+      <div class="topped">
+        <h3 class="h3">{{ item.title }}</h3>
+        <p class="muted small">{{ item.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="approach" class="section" aria-labelledby="h-diff">
+  <div class="wrap stack">
+    <h2 id="h-diff" class="display">Engineering improvement. <span class="muted">Not just AI training.</span></h2>
+    <div class="columns columns--two points">
+      {% for item in page.differences %}
+      <div>
+        <h3 class="h3">{{ item.title }}</h3>
+        <p class="muted small">{{ item.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div id="about" class="founder">
+      <img src="{{ '/assets/images/profiles/Rich_Allen_Profile_-_Cropped_Square_-no_bg_446x446.png' | relative_url }}" alt="Rich Allen, founder of Conjurer Solutions" width="446" height="446" loading="lazy">
+      <div class="founder__copy">
+        <p class="eyebrow">Founder</p>
+        <p class="founder__statement">Conjurer is led by Rich Allen, whose background spans microelectronics, software development, engineering leadership, sociotechnical architecture and AI-assisted engineering.</p>
+        <p class="muted">You work directly with the person doing the engineering. <a href="https://richallen.info">More about Rich</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="h-calc">
+  <div class="wrap stack">
+    <div class="flow">
+      <p class="eyebrow">Engineering capacity calculator</p>
+      <h2 id="h-calc" class="h2">What might a few recovered hours be worth?</h2>
+      <p class="muted">Use your own assumptions. This is a way to think about capacity, not a forecast.</p>
+    </div>
+    <div class="calc">
+      <form class="calc__inputs" data-calc onsubmit="return false">
+        <div class="calc__field">
+          <div class="calc__row"><label for="calc-engineers">Number of engineers</label><output for="calc-engineers" data-calc-out="engineers">8</output></div>
+          <input id="calc-engineers" name="engineers" type="range" min="2" max="30" step="1" value="8">
+        </div>
+        <div class="calc__field">
+          <div class="calc__row"><label for="calc-hours">Net hours potentially recovered, per engineer per week</label><output for="calc-hours" data-calc-out="hours">3 h</output></div>
+          <input id="calc-hours" name="hours" type="range" min="0.5" max="10" step="0.5" value="3">
+        </div>
+        <div class="calc__field">
+          <div class="calc__row"><label for="calc-cost">Fully loaded cost per engineer, per year</label><output for="calc-cost" data-calc-out="cost">£70,000</output></div>
+          <input id="calc-cost" name="cost" type="range" min="30000" max="150000" step="5000" value="70000">
+        </div>
+        <div class="calc__field">
+          <div class="calc__row"><label for="calc-weeks">Effective working weeks per year</label><output for="calc-weeks" data-calc-out="weeks">44</output></div>
+          <input id="calc-weeks" name="weeks" type="range" min="36" max="48" step="1" value="44">
+        </div>
+        <div class="calc__field">
+          <div class="calc__row"><label for="calc-share">Share of recovered time invested in valuable work</label><output for="calc-share" data-calc-out="share">70%</output></div>
+          <input id="calc-share" name="share" type="range" min="10" max="100" step="5" value="70">
+        </div>
+      </form>
+      <div class="calc__results on-dark" aria-live="polite">
+        <p class="calc__result calc__result--lead"><span>Potential recovered hours per year</span><strong data-calc-out="recovered">1,056</strong></p>
+        <p class="calc__result"><span>Equivalent engineering days</span><strong data-calc-out="days">141</strong></p>
+        <p class="calc__result calc__result--value"><span>Illustrative capacity value per year</span><strong data-calc-out="value">£31,360</strong></p>
+        <p class="calc__caveat"><strong>Capacity value is not a cost saving.</strong> It is the value of engineering time that could be redirected to products, customers and innovation. Actual results depend on your team, products and practices, and nothing here is guaranteed.</p>
+      </div>
+    </div>
+    <p class="note">Method: hours = engineers × hours per week × working weeks. Days assume 7.5 hours. Value = hours × share invested × hourly cost, where hourly cost = annual cost ÷ (working weeks × 37.5).</p>
+  </div>
+</section>
+
+<section class="section section--forest on-dark cta" aria-labelledby="h-cta">
+  <div class="wrap">
+    <p class="eyebrow">Making more possible</p>
+    <h2 id="h-cta" class="display">What would you make possible with more engineering capacity?</h2>
+    <p class="lede">Tell us about your products, your team and the things you would like to achieve.</p>
+    <a class="btn btn--mint" href="{{ '/contact' | relative_url }}">Start a conversation</a>
+  </div>
+</section>
