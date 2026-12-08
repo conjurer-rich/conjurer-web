@@ -1,0 +1,40 @@
+---
+import { Lockup } from '../conjurer';
+
+const year = new Date().getFullYear();
+---
+<footer class="cj-ink site-footer">
+  <Lockup size="large" onInk />
+  <nav class="site-footer__links" aria-label="Legal">
+    <a href="/privacy-policy/">Privacy</a>
+    <a href="/terms-and-conditions/">Terms</a>
+  </nav>
+  <p class="site-footer__legal">© {year} Conjurer Solutions Ltd</p>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5) var(--space-7);
+    padding: var(--space-7) var(--space-8);
+  }
+  .site-footer__links {
+    display: flex;
+    gap: var(--space-5);
+  }
+  .site-footer__links a {
+    color: var(--teal-pale);
+  }
+  .site-footer__links a:hover {
+    color: var(--paper);
+  }
+  .site-footer__legal {
+    flex-basis: 100%;
+    margin: 0;
+    border-top: 1px solid var(--rule-ink);
+    padding-top: var(--space-5);
+  }
+</style>
