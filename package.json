@@ -12,7 +12,8 @@
     "test": "vitest run",
     "astro": "astro",
     "tokens": "tsx scripts/build-tokens.ts",
-    "prebuild": "npm run tokens"
+    "prebuild": "npm run tokens",
+    "check:urls": "tsx scripts/check-urls.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -24,6 +25,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "smol-toml": "^1.9.1",
     "tsx": "^4.23.15",
     "vitest": "^5.1.2"
   },
