@@ -13,7 +13,9 @@
     "astro": "astro",
     "tokens": "tsx scripts/build-tokens.ts",
     "prebuild": "npm run tokens",
-    "check:urls": "tsx scripts/check-urls.ts"
+    "check:urls": "tsx scripts/check-urls.ts",
+    "check": "astro check",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -25,8 +27,12 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "smol-toml": "^1.9.1",
     "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },
   "private": true

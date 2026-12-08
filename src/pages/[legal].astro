@@ -72,9 +72,7 @@ const updatedLabel = updated?.toLocaleDateString('en-GB', { day: 'numeric', mont
     margin: var(--space-5) 0;
   }
   .legal__body :global(table) {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
+    width: 100%;
     border-collapse: collapse;
     margin: 0 0 var(--space-4);
   }
@@ -84,7 +82,6 @@ const updatedLabel = updated?.toLocaleDateString('en-GB', { day: 'numeric', mont
     border: var(--hairline) solid var(--rule);
     text-align: left;
     vertical-align: top;
-    min-width: 8em;
   }
   .legal__body :global(th) {
     background: var(--sand);
