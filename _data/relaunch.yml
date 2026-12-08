@@ -1,0 +1,20 @@
+# Navigation for pages using the "relaunch" layout.
+nav:
+  - title: "How we help"
+    url: /ai-engineering-accelerator/
+  - title: "What’s possible"
+    url: /#possible
+  - title: "Our approach"
+    url: /#approach
+  - title: "About"
+    url: /#about
+
+footer:
+  - title: "AI engineering accelerator"
+    url: /ai-engineering-accelerator/
+  - title: "What’s possible"
+    url: /#possible
+  - title: "Insights"
+    url: /insights
+  - title: "Contact"
+    url: /contact
