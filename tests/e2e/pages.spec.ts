@@ -55,6 +55,16 @@ for (const path of PAGES) {
     expect(scrollWidth).toBeLessThanOrEqual(width);
     await expect(page.locator('header.cj-header').getByRole('link', { name: 'Start a conversation' })).toBeVisible();
   });
+
+  // Fallback fonts differ by OS (Linux CI's is wider than Windows'), so force
+  // wide text everywhere: the layout must not depend on the display font loading.
+  test(`${path} fits the viewport with a wide fallback font`, async ({ page }, info) => {
+    await page.goto(path);
+    await page.addStyleTag({ content: '* { font-family: monospace !important; letter-spacing: 0.05em !important; }' });
+    const width = info.project.use.viewport?.width ?? 1280;
+    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(scrollWidth).toBeLessThanOrEqual(width);
+  });
 }
 
 test.describe('homepage worked examples on a phone', () => {

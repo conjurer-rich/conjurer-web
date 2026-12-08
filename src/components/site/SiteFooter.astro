@@ -26,6 +26,21 @@ const year = new Date().getFullYear();
       padding: var(--space-7) var(--gutter);
     }
   }
+  /* The design system's large lockup (96px mark, 54px wordmark) is wider than
+     a phone once the wordmark falls back to a wide font, so shrink it here. */
+  @media (max-width: 860px) {
+    .site-footer :global(.cj-lockup--large) {
+      gap: var(--space-4);
+    }
+    .site-footer :global(.cj-lockup--large svg),
+    .site-footer :global(.cj-lockup--large img) {
+      width: 64px;
+      height: 64px;
+    }
+    .site-footer :global(.cj-lockup--large .cj-wordmark) {
+      font-size: 40px;
+    }
+  }
   .site-footer__links {
     display: flex;
     gap: var(--space-5);
