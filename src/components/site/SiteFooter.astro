@@ -19,7 +19,12 @@ const year = new Date().getFullYear();
     align-items: center;
     justify-content: space-between;
     gap: var(--space-5) var(--space-7);
-    padding: var(--space-7) var(--space-8);
+    padding: var(--space-7) var(--space-5);
+  }
+  @media (min-width: 861px) {
+    .site-footer {
+      padding: var(--space-7) var(--gutter);
+    }
   }
   .site-footer__links {
     display: flex;
