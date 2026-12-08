@@ -1,17 +1,17 @@
 ---
 import { Button, Eyebrow } from '../../conjurer';
 import { CONTACT_HREF } from '../../../lib/site';
-import HomeSection from './HomeSection.astro';
-import SectionHeading from './SectionHeading.astro';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
 ---
-<HomeSection id="start" labelledby="h-cta" tone="teal">
+<Section id="start" labelledby="h-cta" tone="teal">
   <div class="cta">
     <Eyebrow>Making more possible.</Eyebrow>
     <SectionHeading id="h-cta">Tell us about the work your team has had to postpone.</SectionHeading>
     <p class="cta__text">A first conversation is exploratory and carries no obligation. Bring the product, the team and the change you keep putting off.</p>
     <Button href={CONTACT_HREF} variant="on-ink">Start a conversation</Button>
   </div>
-</HomeSection>
+</Section>
 
 <style>
   .cta {

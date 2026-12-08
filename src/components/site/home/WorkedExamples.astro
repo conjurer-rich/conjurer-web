@@ -1,10 +1,10 @@
 ---
 import { ExamplePair, TraceDivider } from '../../conjurer';
 import { EMBEDDED_EXAMPLE, SOFTWARE_EXAMPLE } from '../../../content/examples';
-import HomeSection from './HomeSection.astro';
-import SectionHeading from './SectionHeading.astro';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
 ---
-<HomeSection id="examples" labelledby="h-examples">
+<Section id="examples" labelledby="h-examples">
   <div class="examples">
     <TraceDivider />
     <div class="examples__head">
@@ -14,7 +14,7 @@ import SectionHeading from './SectionHeading.astro';
     <ExamplePair client:media="(max-width: 860px)" software={SOFTWARE_EXAMPLE} embedded={EMBEDDED_EXAMPLE} />
     <p class="examples__credit">Photographs are illustrative. The people, screens and test readings shown are not Conjurer staff, clients or customer results.</p>
   </div>
-</HomeSection>
+</Section>
 
 <style>
   .examples {

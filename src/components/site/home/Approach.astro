@@ -1,7 +1,7 @@
 ---
 import { Column } from '../../conjurer';
-import HomeSection from './HomeSection.astro';
-import SectionHeading from './SectionHeading.astro';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
 
 const steps = [
   { title: 'We agree what may be used with which tools.', text: 'Code, documents and customer data are covered before anyone opens an editor.' },
@@ -11,7 +11,7 @@ const steps = [
   { title: 'We come back to see what held.', text: 'Four to six weeks later we compare what changed with what you set out to change.' },
 ];
 ---
-<HomeSection id="approach" labelledby="h-approach">
+<Section id="approach" labelledby="h-approach">
   <div class="approach">
     <div class="approach__intro">
       <SectionHeading id="h-approach">What happens on your own product.</SectionHeading>
@@ -37,7 +37,7 @@ const steps = [
       <Column heading="Human oversight">AI output is a draft to be checked. Your engineers decide what is kept.</Column>
     </div>
   </div>
-</HomeSection>
+</Section>
 
 <style>
   .approach {

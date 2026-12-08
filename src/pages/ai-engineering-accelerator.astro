@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AccelHero from '../components/site/accelerator/AccelHero.astro';
+import WhoDecides from '../components/site/accelerator/WhoDecides.astro';
+import TwoWeeks from '../components/site/accelerator/TwoWeeks.astro';
+import AccelExamples from '../components/site/accelerator/AccelExamples.astro';
+import WhatYouKeep from '../components/site/accelerator/WhatYouKeep.astro';
+import Safeguards from '../components/site/accelerator/Safeguards.astro';
+import AccelCta from '../components/site/accelerator/AccelCta.astro';
+---
+<BaseLayout
+  title="AI engineering accelerator"
+  description="Around five consulting days over two weeks, on your own product: one or two improvements built with your engineers, working changes your team keeps, and an outcome review at four to six weeks."
+  path="/ai-engineering-accelerator/"
+  current="accelerator"
+>
+  <AccelHero />
+  <WhoDecides />
+  <TwoWeeks />
+  <AccelExamples />
+  <WhatYouKeep />
+  <Safeguards />
+  <AccelCta />
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+import { Column, Eyebrow } from '../../conjurer';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+
+const outputs = [
+  { heading: 'Working changes', text: 'One or two improvements in place in your own repository, toolchain or test set-up.' },
+  { heading: 'Shared practices', text: 'Agreed ways of working with AI that the whole team understands and can follow.' },
+  { heading: 'A plain record', text: 'What was tried and what changed, to inform your next decision.' },
+  { heading: 'A prioritised list', text: 'The further opportunities we found, in order of value, to pursue with or without us.' },
+];
+---
+<Section labelledby="h-keep">
+  <div class="keep__head">
+    <Eyebrow>What you are left with</Eyebrow>
+    <SectionHeading id="h-keep">Something working, not a slide deck.</SectionHeading>
+  </div>
+  <div class="keep__grid">
+    {outputs.map((o) => <Column heading={o.heading}>{o.text}</Column>)}
+  </div>
+  <div class="keep__review">
+    <p class="keep__review-title">Outcome review after four to six weeks</p>
+    <p class="keep__review-text">Once the changes have had time to bed in, we come back to look at what has held, what has drifted and whether it is worth going further.</p>
+  </div>
+</Section>
+
+<style>
+  .keep__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 52em;
+  }
+  .keep__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16em, 100%), 1fr));
+    gap: var(--space-6) var(--space-7);
+  }
+  .keep__review {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-7);
+    padding: var(--space-5);
+    background: var(--sand);
+    border-radius: var(--radius-md);
+  }
+  .keep__review-title {
+    flex: 1 1 min(17em, 100%);
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.5em;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .keep__review-text {
+    flex: 1.6 1 min(24em, 100%);
+    margin: 0;
+    color: var(--slate);
+  }
+</style>

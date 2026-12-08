@@ -1,10 +1,10 @@
 ---
 import { Button, Eyebrow } from '../../conjurer';
 import { CONTACT_HREF } from '../../../lib/site';
-import HomeSection from './HomeSection.astro';
-import SectionHeading from './SectionHeading.astro';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
 ---
-<HomeSection labelledby="h-hero">
+<Section labelledby="h-hero">
   <div class="hero">
     <Eyebrow>Making more possible.</Eyebrow>
     <SectionHeading id="h-hero" level="h1" size="display">What could your team build if maintaining today’s products took less time?</SectionHeading>
@@ -14,7 +14,7 @@ import SectionHeading from './SectionHeading.astro';
       <Button href={CONTACT_HREF} variant="secondary">Start a conversation</Button>
     </div>
   </div>
-</HomeSection>
+</Section>
 
 <style>
   .hero {

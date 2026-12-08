@@ -1,0 +1,94 @@
+---
+import { ScheduleTrace } from '../../conjurer';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+
+const phases = [
+  { title: 'Discover', text: 'We follow a real change through your process with the engineers who do it: the codebase, the bench, the release steps, the backlog.', output: 'A shared picture of where time goes' },
+  { title: 'Prioritise', text: 'Together we weigh the opportunities by value, effort and risk, and your team chooses one or two worth doing now. The rest go on a list.', output: 'One or two chosen improvements' },
+  { title: 'Implement', text: 'We build the improvement with your engineers on real work. It goes into your repository through your normal review, so it is theirs from the first day.', output: 'Working changes in your environment' },
+  { title: 'Evaluate', text: 'We compare what happened with what you set out to change and write it down plainly: what worked, what did not, and what it suggests doing next.', output: 'A record of what changed' },
+  { title: 'Sustain', text: 'The practices are written down and shared, so the improvement does not depend on us or on one engineer. We return four to six weeks later to see what held.', output: 'Shared practices and an outcome review' },
+];
+---
+<Section id="how" labelledby="h-how">
+  <div class="how__head">
+    <SectionHeading id="h-how">How the two weeks run</SectionHeading>
+    <p class="how__intro">Five phases. The first four happen during the two weeks. The fifth is what your team carries on with.</p>
+  </div>
+  <ScheduleTrace caption="fig. 01 · Indicative shape only. Filled nodes are consulting days with your team, open nodes are days your team works alone, and the ringed node is the outcome review. The actual schedule is agreed around your commitments." />
+  <ol class="phases">
+    {phases.map((phase, i) => (
+      <li class="phase">
+        <div class="phase__title">
+          <span class="phase__num">{String(i + 1).padStart(2, '0')}</span>
+          <SectionHeading level="h3" size="small">{phase.title}</SectionHeading>
+        </div>
+        <p class="phase__text">{phase.text}</p>
+        <p class="phase__output"><span class="phase__label">Output</span><br />{phase.output}</p>
+      </li>
+    ))}
+  </ol>
+</Section>
+
+<style>
+  .how__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5) var(--space-8);
+  }
+  .how__head > :global(h2) {
+    flex: 1.3 1 min(24em, 100%);
+  }
+  .how__intro {
+    flex: 1 1 min(19em, 100%);
+    max-width: 26em;
+    margin: 0;
+    color: var(--slate);
+  }
+  .phases {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .phase {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-7);
+    padding: var(--space-5) 0;
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .phase:first-child {
+    border-top-color: var(--ink);
+  }
+  .phase__title {
+    flex: 0.8 1 min(14em, 100%);
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+  .phase__num,
+  .phase__label {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: var(--teal-deep);
+  }
+  .phase__label {
+    font-size: 0.75em;
+    text-transform: uppercase;
+  }
+  .phase__text {
+    flex: 2 1 min(24em, 100%);
+    margin: 0;
+  }
+  .phase__output {
+    flex: 1 1 min(15em, 100%);
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--slate);
+  }
+</style>

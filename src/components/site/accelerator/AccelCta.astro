@@ -1,0 +1,29 @@
+---
+import { Button, Eyebrow } from '../../conjurer';
+import { CONTACT_HREF } from '../../../lib/site';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+---
+<Section id="enquire" labelledby="h-enq" tone="teal">
+  <div class="cta">
+    <Eyebrow>Making more possible.</Eyebrow>
+    <SectionHeading id="h-enq">Have a change like one of these waiting?</SectionHeading>
+    <p class="cta__text">Tell us about the product, the team and the work you keep postponing. A first conversation is exploratory and carries no obligation.</p>
+    <Button href={CONTACT_HREF} variant="on-ink">Start a conversation</Button>
+  </div>
+</Section>
+
+<style>
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+  .cta__text {
+    margin: 0;
+    max-width: 30em;
+    font-size: 1.2em;
+    line-height: 1.5;
+  }
+</style>

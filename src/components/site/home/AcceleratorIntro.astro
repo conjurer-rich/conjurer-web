@@ -1,9 +1,9 @@
 ---
 import { Button, EngagementSpec, Eyebrow, ScheduleTrace, Statement } from '../../conjurer';
-import HomeSection from './HomeSection.astro';
-import SectionHeading from './SectionHeading.astro';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
 ---
-<HomeSection id="accelerator" labelledby="h-accel" tone="light">
+<Section id="accelerator" labelledby="h-accel" tone="light">
   <div class="accel">
     <div class="accel__copy">
       <Eyebrow>How we start</Eyebrow>
@@ -17,7 +17,7 @@ import SectionHeading from './SectionHeading.astro';
     </div>
   </div>
   <ScheduleTrace caption="fig. 01 · Indicative shape only. Filled nodes are consulting days with your team, open nodes are days your team works alone, and the ringed node is the outcome review. The actual schedule is agreed around your commitments." />
-</HomeSection>
+</Section>
 
 <style>
   .accel {

@@ -1,0 +1,38 @@
+---
+import { Eyebrow, ExamplePair } from '../../conjurer';
+import { EMBEDDED_EXAMPLE, SOFTWARE_EXAMPLE } from '../../../content/examples';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+
+// The homepage links here, so on this page the cards need no link back to it.
+const { detailHref: _software, ...software } = SOFTWARE_EXAMPLE;
+const { detailHref: _embedded, ...embedded } = EMBEDDED_EXAMPLE;
+---
+<Section id="examples" labelledby="h-examples" tone="light">
+  <div class="ex__head">
+    <Eyebrow>Worked examples</Eyebrow>
+    <SectionHeading id="h-examples">What an improvement looks like in practice.</SectionHeading>
+    <p class="ex__note">Both examples are illustrative. They describe the kind of work an accelerator might take on, not a result achieved for a client.</p>
+  </div>
+  <ExamplePair client:media="(max-width: 860px)" software={software} embedded={embedded} />
+  <p class="ex__credit">Photographs are illustrative. The people, screens and test readings shown are not Conjurer staff, clients or customer results.</p>
+</Section>
+
+<style>
+  .ex__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 52em;
+  }
+  .ex__note {
+    margin: 0;
+    color: var(--slate);
+  }
+  .ex__credit {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75em;
+    color: var(--slate);
+  }
+</style>

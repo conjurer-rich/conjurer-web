@@ -1,17 +1,17 @@
 ---
 import { CapacityCalculator, Eyebrow } from '../../conjurer';
 import { CONTACT_HREF } from '../../../lib/site';
-import HomeSection from './HomeSection.astro';
-import SectionHeading from './SectionHeading.astro';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
 ---
-<HomeSection id="calculator" labelledby="h-calc" tone="light">
+<Section id="calculator" labelledby="h-calc" tone="light">
   <div class="calc-intro">
     <Eyebrow>Engineering capacity calculator</Eyebrow>
     <SectionHeading id="h-calc">How much time might come back, and where would it go?</SectionHeading>
     <p class="calc-intro__text">Use your own assumptions. Recovered time is not the same as time that reaches priority work, so the two are shown separately. This is a way to think about capacity, not a forecast.</p>
   </div>
   <CapacityCalculator client:visible contactHref={CONTACT_HREF} />
-</HomeSection>
+</Section>
 
 <style>
   .calc-intro {

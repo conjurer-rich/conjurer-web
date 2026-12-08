@@ -9,25 +9,25 @@ interface Props {
 
 const { id, labelledby, tone = 'paper' } = Astro.props;
 ---
-<section id={id} aria-labelledby={labelledby} class:list={['home-section', `home-section--${tone}`, { 'cj-ink': tone === 'ink' || tone === 'teal' }]}>
-  <div class="home-section__inner">
+<section id={id} aria-labelledby={labelledby} class:list={['site-section', `site-section--${tone}`, { 'cj-ink': tone === 'ink' || tone === 'teal' }]}>
+  <div class="site-section__inner">
     <slot />
   </div>
 </section>
 
 <style>
-  .home-section {
+  .site-section {
     padding: var(--space-7) var(--space-5);
   }
-  .home-section--light {
+  .site-section--light {
     background: var(--paper-light);
     border-top: var(--hairline) solid var(--rule);
   }
-  .home-section--teal {
+  .site-section--teal {
     background: var(--teal-deep);
     color: var(--paper);
   }
-  .home-section__inner {
+  .site-section__inner {
     max-width: var(--measure);
     margin: 0 auto;
     display: flex;
@@ -35,14 +35,14 @@ const { id, labelledby, tone = 'paper' } = Astro.props;
     gap: var(--space-7);
   }
   /* The calm eyebrow colour on teal-deep: teal-pale is too light there. */
-  .home-section--teal :global(.cj-eyebrow) {
+  .site-section--teal :global(.cj-eyebrow) {
     color: var(--paper);
   }
   @media (min-width: 861px) {
-    .home-section {
+    .site-section {
       padding: var(--space-9) var(--gutter);
     }
-    .home-section__inner {
+    .site-section__inner {
       gap: var(--space-8);
     }
   }
