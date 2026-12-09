@@ -1,0 +1,147 @@
+[build]
+command = "npm run build"
+publish = "dist"
+
+# Keep in step with .nvmrc.
+[build.environment]
+NODE_VERSION = "26"
+
+# Retired URLs. Every target is the canonical form, so a retired URL takes one hop.
+
+[[redirects]]
+from = "/our-approach/"
+to = "/ai-engineering-accelerator/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/contact.html"
+to = "/contact/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/privacy"
+to = "/privacy-policy/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/privacy.html"
+to = "/privacy-policy/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/team-topologies-applied"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/team-topologies-applied.html"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/sense-share-solve/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/sense-share-solve/sense-it/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/sense-share-solve/share-it/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/sense-share-solve/solve-it/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/insights/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/insights/articles/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/insights/mini-books/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/insights/resources/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/insights/resources/cheat-sheets/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/insights/resources/guides/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/insights/resources/talks-podcasts/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/insights/resources/videos/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/categories/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/tags/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/posts/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/articles/2025-01-01-stream-line-project-delivery/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/sitemap.xml"
+to = "/sitemap-index.xml"
+status = 301
+force = true

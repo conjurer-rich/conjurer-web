@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import { Column, Eyebrow } from '../../conjurer';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+import richAllen from '../../../assets/photos/rich-allen.png';
+
+const principles = [
+  { heading: 'Hands-on engineering experience', text: 'We have built and shipped products ourselves, so the conversation starts from engineering, not from tools.' },
+  { heading: 'Real products and real working practices', text: 'The work happens in your codebase, on your bench, within the constraints you actually have.' },
+  { heading: 'Outcome-led, evidence-informed improvement', text: 'We agree what better looks like first, then capture evidence of what changed.' },
+  { heading: 'Human expertise amplified by AI', text: 'Your engineers stay in charge of design decisions and quality. AI extends what they can get done.' },
+  { heading: 'Sustainable capability that stays with you', text: 'Shared practices your team owns and keeps using after we have gone.' },
+];
+---
+<Section id="approach" labelledby="h-diff">
+  <SectionHeading id="h-diff">Engineering improvement. <span class="approach__muted">Not just AI training.</span></SectionHeading>
+  <div class="approach__grid">
+    {principles.map((p) => <Column heading={p.heading}>{p.text}</Column>)}
+  </div>
+  <div id="about" class="founder">
+    <Image class="founder__photo" src={richAllen} alt="Rich Allen" width={220} height={220} densities={[1, 2]} />
+    <div class="founder__text">
+      <Eyebrow>Founder</Eyebrow>
+      <p class="founder__statement">Conjurer is led by Rich Allen, whose background spans microelectronics, software development, engineering leadership, sociotechnical architecture and AI-assisted engineering.</p>
+      <p class="founder__note">You work directly with the person doing the engineering. <a class="cj-link" href="https://richallen.info">More about Rich</a></p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .approach__muted {
+    color: var(--slate);
+  }
+  .approach__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(19em, 100%), 1fr));
+    gap: var(--space-6) var(--space-7);
+  }
+  .founder {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5) var(--space-7);
+    padding: var(--space-6) var(--space-5);
+    background: var(--sand);
+    border-radius: var(--radius-md);
+    scroll-margin-top: var(--space-6);
+  }
+  .founder__photo {
+    width: clamp(140px, 17vw, 220px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    background: var(--paper-light);
+  }
+  .founder__text {
+    flex: 1 1 min(24em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .founder__statement {
+    margin: 0;
+    max-width: 30em;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.3em, 2.3vw, 1.75em);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+  .founder__note {
+    margin: 0;
+    color: var(--slate);
+  }
+  @media (min-width: 861px) {
+    .founder {
+      padding: var(--space-7);
+    }
+  }
+</style>

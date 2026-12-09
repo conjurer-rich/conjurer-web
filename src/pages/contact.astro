@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/site/Section.astro';
+import SectionHeading from '../components/site/SectionHeading.astro';
+import { Button } from '../components/conjurer';
+
+const BOOKING_HREF = 'https://app.reclaim.ai/m/richard-allen/high-priority-meeting';
+const EMAIL = 'rich@conjurersolutions.co.uk';
+---
+<BaseLayout
+  title="Contact"
+  description="Book a conversation about a change your team wants to make, or get in touch by email, LinkedIn or Bluesky."
+  path="/contact"
+>
+  <Section labelledby="contact-title">
+    <div class="contact">
+      <SectionHeading id="contact-title" level="h1" size="display">Start a conversation</SectionHeading>
+      <p class="contact__intro">
+        Tell us about a change your team wants to make. We will talk through where you are now and whether an
+        engagement would help. Book a time that suits you, or write to us if you prefer.
+      </p>
+      <div><Button href={BOOKING_HREF}>Book a conversation</Button></div>
+      <ul class="contact__channels" aria-label="Other ways to get in touch">
+        <li>Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/richardallen/">in/richardallen</a></li>
+        <li>Bluesky: <a href="https://bsky.app/profile/richallen.info">@rich-allen.bsky.social</a></li>
+      </ul>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: 40em;
+    min-width: 0;
+  }
+  .contact__intro {
+    margin: 0;
+    font-size: 1.15em;
+    line-height: 1.6;
+  }
+  .contact__channels {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    overflow-wrap: anywhere;
+  }
+  .contact__channels a {
+    color: var(--teal-deep);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+</style>

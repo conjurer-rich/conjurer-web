@@ -1,0 +1,27 @@
+---
+import { CapacityCalculator, Eyebrow } from '../../conjurer';
+import { CONTACT_HREF } from '../../../lib/site';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+---
+<Section id="calculator" labelledby="h-calc" tone="light">
+  <div class="calc-intro">
+    <Eyebrow>Engineering capacity calculator</Eyebrow>
+    <SectionHeading id="h-calc">What might a few recovered hours be worth?</SectionHeading>
+    <p class="calc-intro__text">Use your own assumptions. This is a way to think about capacity, not a forecast.</p>
+  </div>
+  <CapacityCalculator client:visible contactHref={CONTACT_HREF} />
+</Section>
+
+<style>
+  .calc-intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 45em;
+  }
+  .calc-intro__text {
+    margin: 0;
+    color: var(--slate);
+  }
+</style>

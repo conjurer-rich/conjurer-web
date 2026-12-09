@@ -1,0 +1,39 @@
+/* Generated from src/design-system/tokens.json by scripts/build-tokens.ts. Do not edit. */
+:root {
+  --paper: #F5F1E8;
+  --paper-light: #FAF7F0;
+  --sand: #ECE6D8;
+  --rule: #D8D1C1;
+  --ink: #193B38;
+  --slate: #4A5F5C;
+  --teal-deep: #226E6A;
+  --teal-heritage: #32ADAD;
+  --teal-pale: #7AD0CC;
+  --copper: #B97650;
+  --copper-text: #8A4F30;
+  --on-ink: #C7D4D0;
+  --rule-ink: #33534F;
+  --photo-ground: #DDD6C6;
+  --font-display: Manrope, system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 100px;
+  --gutter: 80px;
+  --measure: 1280px;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-pill: 999px;
+  --hairline: 1px;
+  --trace-line: 1.5px;
+  --node-sm: 9px;
+  --node-md: 16px;
+  --node-lg: 26px;
+}

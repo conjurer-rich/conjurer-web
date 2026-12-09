@@ -1,0 +1,26 @@
+---
+import { Column } from '../../conjurer';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+
+const sectors = [
+  { heading: 'Electronics and embedded systems', text: 'Firmware, hardware bring-up and the long tail of product variants.' },
+  { heading: 'Industrial engineering', text: 'Instrumentation, test equipment, control systems and specialist manufacturing.' },
+  { heading: 'Software product businesses', text: 'Established products with real customers, history and a small team to carry them.' },
+  { heading: 'Specialist engineering services', text: 'Consultancies and design houses whose capacity is their people’s time.' },
+];
+---
+<Section labelledby="h-sectors" tone="light">
+  <SectionHeading id="h-sectors">Built for businesses that build things.</SectionHeading>
+  <div class="sectors">
+    {sectors.map((s) => <Column heading={s.heading}>{s.text}</Column>)}
+  </div>
+</Section>
+
+<style>
+  .sectors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15em, 100%), 1fr));
+    gap: var(--space-6) var(--space-7);
+  }
+</style>

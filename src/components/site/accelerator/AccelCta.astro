@@ -1,0 +1,28 @@
+---
+import { Button } from '../../conjurer';
+import { CONTACT_HREF } from '../../../lib/site';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+---
+<Section id="enquire" labelledby="h-enq" tone="teal">
+  <div class="cta">
+    <SectionHeading id="h-enq">Could the accelerator help your team?</SectionHeading>
+    <p class="cta__text">Tell us about your products, your team and the things you would like to achieve. A first conversation is exploratory and carries no obligation.</p>
+    <Button href={CONTACT_HREF} variant="on-ink">Start a conversation</Button>
+  </div>
+</Section>
+
+<style>
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+  .cta__text {
+    margin: 0;
+    max-width: 30em;
+    font-size: 1.2em;
+    line-height: 1.5;
+  }
+</style>

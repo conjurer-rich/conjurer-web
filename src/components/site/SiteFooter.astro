@@ -1,0 +1,86 @@
+---
+import { Lockup } from '../conjurer';
+
+const year = new Date().getFullYear();
+---
+<footer class="cj-ink site-footer">
+  <div class="site-footer__brand">
+    <Lockup size="large" onInk />
+    <p class="site-footer__tagline">AI-enabled engineering improvement for businesses that build things.</p>
+  </div>
+  <nav class="site-footer__links" aria-label="Footer">
+    <a href="/ai-engineering-accelerator/">AI engineering accelerator</a>
+    <a href="/#possible">What’s possible</a>
+    <a href="/#approach">Our approach</a>
+    <a href="/#about">About Conjurer</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <nav class="site-footer__links" aria-label="Related">
+    <a href="https://richallen.info">Rich Allen</a>
+    <a href="https://fastflowtoolkit.com">Fast Flow Toolkit</a>
+  </nav>
+  <nav class="site-footer__links" aria-label="Legal">
+    <a href="/privacy-policy/">Privacy</a>
+    <a href="/terms-and-conditions/">Terms</a>
+  </nav>
+  <p class="site-footer__legal">© {year} Conjurer Solutions Ltd</p>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-5) var(--space-7);
+    padding: var(--space-7) var(--space-5);
+  }
+  @media (min-width: 861px) {
+    .site-footer {
+      padding: var(--space-7) var(--gutter);
+    }
+  }
+  /* The design system's large lockup (96px mark, 54px wordmark) is wider than
+     a phone once the wordmark falls back to a wide font, so shrink it here. */
+  @media (max-width: 860px) {
+    .site-footer :global(.cj-lockup--large) {
+      gap: var(--space-4);
+    }
+    .site-footer :global(.cj-lockup--large svg),
+    .site-footer :global(.cj-lockup--large img) {
+      width: 64px;
+      height: 64px;
+    }
+    .site-footer :global(.cj-lockup--large .cj-wordmark) {
+      font-size: 40px;
+    }
+  }
+  .site-footer__brand {
+    flex: 1 1 min(18em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .site-footer__tagline {
+    margin: 0;
+    max-width: 20em;
+    color: var(--on-ink);
+  }
+  .site-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .site-footer__links a {
+    color: var(--teal-pale);
+  }
+  .site-footer__links a:hover {
+    color: var(--paper);
+  }
+  .site-footer__legal {
+    flex-basis: 100%;
+    margin: 0;
+    border-top: 1px solid var(--rule-ink);
+    padding-top: var(--space-5);
+  }
+</style>

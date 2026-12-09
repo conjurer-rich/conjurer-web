@@ -1,0 +1,89 @@
+---
+import { Eyebrow } from '../../conjurer';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+
+const possibilities = [
+  { title: 'Develop software without waiting for physical hardware.', text: 'Simulated devices and stand-in test harnesses, so firmware and application work can start before boards arrive.' },
+  { title: 'Make legacy products easier to understand and change.', text: 'Recover the intent of code and designs nobody has fully read in years, then protect it with tests.' },
+  { title: 'Reduce repetitive testing and verification.', text: 'Automate the regression runs, test scripts and reports that currently absorb skilled hours.' },
+  { title: 'Make specialist knowledge more accessible.', text: 'Turn what lives in a few heads, old documents and ticket history into something the whole team can use.' },
+  { title: 'Turn individual AI experiments into shared team capability.', text: 'Move from one engineer’s prompts to agreed practices, review habits and guardrails the team trusts.' },
+  { title: 'Make previously unaffordable engineering improvements possible.', text: 'The refactor, the test rig, the internal tool nobody could justify. The economics have shifted.' },
+];
+---
+<Section id="possible" labelledby="h-possible" tone="ink">
+  <div class="possible__head">
+    <div class="possible__title">
+      <Eyebrow>What’s possible</Eyebrow>
+      <SectionHeading id="h-possible">Imagine what you could achieve with more engineering time.</SectionHeading>
+    </div>
+    <p class="possible__intro">Six kinds of improvement that used to be too slow or too expensive to justify. Each is worth a closer look.</p>
+  </div>
+  <ol class="possible__list">
+    {possibilities.map((p, i) => (
+      <li>
+        <span class="possible__num">{String(i + 1).padStart(2, '0')}</span>
+        <p class="possible__item-title">{p.title}</p>
+        <p class="possible__item-text">{p.text}</p>
+      </li>
+    ))}
+  </ol>
+</Section>
+
+<style>
+  .possible__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5) var(--space-8);
+  }
+  .possible__title {
+    flex: 1.4 1 min(30em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .possible__intro {
+    flex: 1 1 min(19em, 100%);
+    max-width: 24em;
+    margin: 0;
+    color: var(--on-ink);
+  }
+  .possible__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: var(--hairline) solid var(--rule-ink);
+  }
+  .possible__list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-7);
+    padding: var(--space-5) 0;
+    border-top: var(--hairline) solid var(--rule-ink);
+  }
+  .possible__num {
+    width: 2em;
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: var(--teal-pale);
+  }
+  .possible__item-title {
+    flex: 1.3 1 min(22em, 100%);
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.25em, 2.1vw, 1.65em);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .possible__item-text {
+    flex: 1 1 min(17em, 100%);
+    margin: 0;
+    font-size: 0.95em;
+    color: var(--on-ink);
+  }
+</style>

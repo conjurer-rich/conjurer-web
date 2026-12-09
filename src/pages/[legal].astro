@@ -1,0 +1,89 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/site/Section.astro';
+import SectionHeading from '../components/site/SectionHeading.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('legal');
+  return entries.map((entry) => ({ params: { legal: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, updated } = entry.data;
+const updatedLabel = updated?.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<BaseLayout title={title} description={description} path={`/${entry.id}/`}>
+  <Section labelledby="legal-title">
+    <div class="legal">
+      <SectionHeading id="legal-title" level="h1" size="display">{title}</SectionHeading>
+      {updated && (
+        <p class="legal__updated">Last updated <time datetime={updated.toISOString().slice(0, 10)}>{updatedLabel}</time></p>
+      )}
+      <div class="legal__body">
+        <Content />
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .legal {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: 48em;
+    min-width: 0;
+  }
+  .legal__updated {
+    margin: 0;
+    color: var(--slate);
+  }
+  .legal__body {
+    overflow-wrap: anywhere;
+  }
+  .legal__body :global(h2) {
+    margin: var(--space-7) 0 var(--space-3);
+    font-family: var(--font-display);
+    font-size: 1.5em;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .legal__body :global(p),
+  .legal__body :global(ul) {
+    margin: 0 0 var(--space-4);
+    line-height: 1.6;
+  }
+  .legal__body :global(ul) {
+    padding-left: var(--space-5);
+  }
+  .legal__body :global(li) {
+    margin-bottom: var(--space-2);
+  }
+  .legal__body :global(a) {
+    color: var(--teal-deep);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .legal__body :global(hr) {
+    border: 0;
+    border-top: var(--hairline) solid var(--rule);
+    margin: var(--space-5) 0;
+  }
+  .legal__body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 var(--space-4);
+  }
+  .legal__body :global(th),
+  .legal__body :global(td) {
+    padding: var(--space-3);
+    border: var(--hairline) solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+  .legal__body :global(th) {
+    background: var(--sand);
+  }
+</style>

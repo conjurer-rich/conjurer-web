@@ -1,0 +1,26 @@
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <span class="wordmark">{% include relaunch/wordmark.html %}</span>
+        <p>AI-enabled engineering improvement for businesses that build things.</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <ul>
+          {% for item in site.data.relaunch.footer %}
+          <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+          {% endfor %}
+        </ul>
+        <ul>
+          <li class="mono-label">Related</li>
+          <li><a href="https://richallen.info">Rich Allen</a></li>
+          <li><a href="https://fastflowtoolkit.com">Fast Flow Toolkit</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__legal">
+      <span>&copy; {{ site.time | date: '%Y' }} Conjurer Solutions Ltd</span>
+      <span class="site-footer__legal-links"><a href="{{ '/privacy-policy' | relative_url }}">Privacy</a><a href="{{ '/terms-and-conditions' | relative_url }}">Terms</a></span>
+    </div>
+  </div>
+</footer>
