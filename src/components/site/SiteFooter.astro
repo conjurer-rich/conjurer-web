@@ -4,7 +4,21 @@ import { Lockup } from '../conjurer';
 const year = new Date().getFullYear();
 ---
 <footer class="cj-ink site-footer">
-  <Lockup size="large" onInk />
+  <div class="site-footer__brand">
+    <Lockup size="large" onInk />
+    <p class="site-footer__tagline">AI-enabled engineering improvement for businesses that build things.</p>
+  </div>
+  <nav class="site-footer__links" aria-label="Footer">
+    <a href="/ai-engineering-accelerator/">AI engineering accelerator</a>
+    <a href="/#possible">What’s possible</a>
+    <a href="/#approach">Our approach</a>
+    <a href="/#about">About Conjurer</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <nav class="site-footer__links" aria-label="Related">
+    <a href="https://richallen.info">Rich Allen</a>
+    <a href="https://fastflowtoolkit.com">Fast Flow Toolkit</a>
+  </nav>
   <nav class="site-footer__links" aria-label="Legal">
     <a href="/privacy-policy/">Privacy</a>
     <a href="/terms-and-conditions/">Terms</a>
@@ -16,7 +30,7 @@ const year = new Date().getFullYear();
   .site-footer {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: var(--space-5) var(--space-7);
     padding: var(--space-7) var(--space-5);
@@ -41,9 +55,21 @@ const year = new Date().getFullYear();
       font-size: 40px;
     }
   }
+  .site-footer__brand {
+    flex: 1 1 min(18em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .site-footer__tagline {
+    margin: 0;
+    max-width: 20em;
+    color: var(--on-ink);
+  }
   .site-footer__links {
     display: flex;
-    gap: var(--space-5);
+    flex-direction: column;
+    gap: var(--space-3);
   }
   .site-footer__links a {
     color: var(--teal-pale);

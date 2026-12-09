@@ -4,16 +4,16 @@ import Section from '../Section.astro';
 import SectionHeading from '../SectionHeading.astro';
 
 const phases = [
-  { title: 'Discover', text: 'We follow a real change through your process with the engineers who do it: the codebase, the bench, the release steps, the backlog.', output: 'A shared picture of where time goes' },
-  { title: 'Prioritise', text: 'Together we weigh the opportunities by value, effort and risk, and your team chooses one or two worth doing now. The rest go on a list.', output: 'One or two chosen improvements' },
-  { title: 'Implement', text: 'We build the improvement with your engineers on real work. It goes into your repository through your normal review, so it is theirs from the first day.', output: 'Working changes in your environment' },
-  { title: 'Evaluate', text: 'We compare what happened with what you set out to change and write it down plainly: what worked, what did not, and what it suggests doing next.', output: 'A record of what changed' },
-  { title: 'Sustain', text: 'The practices are written down and shared, so the improvement does not depend on us or on one engineer. We return four to six weeks later to see what held.', output: 'Shared practices and an outcome review' },
+  { title: 'Discover', text: 'We spend time with your engineers and their work: the codebase, the bench, the release process, the backlog. The aim is an honest picture of where engineering time actually goes.' },
+  { title: 'Prioritise', text: 'Together we weigh the opportunities by value, effort and risk, and choose one or two worth doing now. Everything else goes on a roadmap rather than being attempted badly.' },
+  { title: 'Implement', text: 'We build the improvement with your engineers, in your environment, on real work. They learn by doing it, and the result is theirs from the first day.' },
+  { title: 'Evaluate', text: 'We compare what happened against what we set out to change, and record the evidence plainly: what worked, what did not, and what it suggests doing next.' },
+  { title: 'Sustain', text: 'The practices are written down and shared across the team, so the improvement does not depend on us or on any one engineer. We return for an outcome review four to six weeks later.' },
 ];
 ---
 <Section id="how" labelledby="h-how">
   <div class="how__head">
-    <SectionHeading id="h-how">How the two weeks run</SectionHeading>
+    <SectionHeading id="h-how">How the engagement works</SectionHeading>
     <p class="how__intro">Five phases. The first four happen during the two weeks. The fifth is what your team carries on with.</p>
   </div>
   <ScheduleTrace caption="fig. 01 · Indicative shape only. Filled nodes are consulting days with your team, open nodes are days your team works alone, and the ringed node is the outcome review. The actual schedule is agreed around your commitments." />
@@ -25,7 +25,6 @@ const phases = [
           <SectionHeading level="h3" size="small">{phase.title}</SectionHeading>
         </div>
         <p class="phase__text">{phase.text}</p>
-        <p class="phase__output"><span class="phase__label">Output</span><br />{phase.output}</p>
       </li>
     ))}
   </ol>
@@ -71,24 +70,13 @@ const phases = [
     align-items: baseline;
     gap: var(--space-4);
   }
-  .phase__num,
-  .phase__label {
+  .phase__num {
     font-family: var(--font-mono);
     font-size: 0.8em;
     color: var(--teal-deep);
   }
-  .phase__label {
-    font-size: 0.75em;
-    text-transform: uppercase;
-  }
   .phase__text {
     flex: 2 1 min(24em, 100%);
     margin: 0;
-  }
-  .phase__output {
-    flex: 1 1 min(15em, 100%);
-    margin: 0;
-    font-size: 0.9em;
-    color: var(--slate);
   }
 </style>

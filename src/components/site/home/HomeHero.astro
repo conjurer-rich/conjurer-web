@@ -1,17 +1,19 @@
 ---
 import { Button, Eyebrow } from '../../conjurer';
-import { CONTACT_HREF } from '../../../lib/site';
 import Section from '../Section.astro';
 import SectionHeading from '../SectionHeading.astro';
 ---
 <Section labelledby="h-hero">
   <div class="hero">
-    <Eyebrow>Making more possible.</Eyebrow>
-    <SectionHeading id="h-hero" level="h1" size="display">What could your team build if maintaining today’s products took less time?</SectionHeading>
-    <p class="hero__lead">We work alongside software and embedded engineering teams to use AI where it helps them understand existing systems, test changes and take on work they’ve had to postpone.</p>
+    <Eyebrow>AI-enabled engineering improvement</Eyebrow>
+    <SectionHeading id="h-hero" level="h1" size="display">Unlock more capacity from your engineering team.</SectionHeading>
+    <div class="hero__text">
+      <p class="hero__lead">Turn AI potential into practical improvements in how you develop, test and maintain your products.</p>
+      <p class="hero__sub">We work alongside engineering businesses to make more possible with the expertise they already have.</p>
+    </div>
     <div class="hero__actions">
-      <Button href="/ai-engineering-accelerator/">Explore what’s possible</Button>
-      <Button href={CONTACT_HREF} variant="secondary">Start a conversation</Button>
+      <Button href="#possible">Explore what’s possible</Button>
+      <Button href="/ai-engineering-accelerator/" variant="secondary">How we help</Button>
     </div>
   </div>
 </Section>
@@ -23,11 +25,20 @@ import SectionHeading from '../SectionHeading.astro';
     align-items: flex-start;
     gap: var(--space-5);
   }
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 34em;
+  }
   .hero__lead {
     margin: 0;
-    max-width: 36em;
     font-size: 1.2em;
     line-height: 1.5;
+  }
+  .hero__sub {
+    margin: 0;
+    color: var(--slate);
   }
   .hero__actions {
     display: flex;

@@ -4,13 +4,13 @@ import Section from '../Section.astro';
 import SectionHeading from '../SectionHeading.astro';
 
 const outputs = [
-  { heading: 'Working changes', text: 'One or two improvements in place in your own repository, toolchain or test set-up.' },
+  { heading: 'Working improvements', text: 'One or two changes in place in your real engineering workflow.' },
   { heading: 'Shared practices', text: 'Agreed ways of working with AI that the whole team understands and can follow.' },
-  { heading: 'A plain record', text: 'What was tried and what changed, to inform your next decision.' },
-  { heading: 'A prioritised list', text: 'The further opportunities we found, in order of value, to pursue with or without us.' },
+  { heading: 'Evidence', text: 'A plain record of what was tried and what changed, to inform your next decision.' },
+  { heading: 'A prioritised roadmap', text: 'The further opportunities we found, ordered by value, for you to pursue with or without us.' },
 ];
 ---
-<Section labelledby="h-keep">
+<Section labelledby="h-keep" tone="ink">
   <div class="keep__head">
     <Eyebrow>What you are left with</Eyebrow>
     <SectionHeading id="h-keep">Something working, not a slide deck.</SectionHeading>
@@ -20,7 +20,7 @@ const outputs = [
   </div>
   <div class="keep__review">
     <p class="keep__review-title">Outcome review after four to six weeks</p>
-    <p class="keep__review-text">Once the changes have had time to bed in, we come back to look at what has held, what has drifted and whether it is worth going further.</p>
+    <p class="keep__review-text">Once the changes have had time to bed in, we come back to look at what has held, what has drifted and what the evidence now says. It keeps us honest, and it gives you a clear view of whether to go further.</p>
   </div>
 </Section>
 
@@ -36,13 +36,20 @@ const outputs = [
     grid-template-columns: repeat(auto-fit, minmax(min(16em, 100%), 1fr));
     gap: var(--space-6) var(--space-7);
   }
+  /* The design system's Column has no on-ink variant. */
+  .keep__grid :global(.cj-column) {
+    border-top-color: var(--teal-pale);
+  }
+  .keep__grid :global(.cj-column p) {
+    color: var(--on-ink);
+  }
   .keep__review {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-4) var(--space-7);
     padding: var(--space-5);
-    background: var(--sand);
+    border: var(--hairline) solid var(--rule-ink);
     border-radius: var(--radius-md);
   }
   .keep__review-title {
@@ -57,6 +64,6 @@ const outputs = [
   .keep__review-text {
     flex: 1.6 1 min(24em, 100%);
     margin: 0;
-    color: var(--slate);
+    color: var(--on-ink);
   }
 </style>

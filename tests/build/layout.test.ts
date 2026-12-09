@@ -38,4 +38,12 @@ describe('base layout build output', () => {
   it('links only to pages that exist', () => {
     expect(html).not.toMatch(/<a href="\/(worked-examples|whats-possible|about)/);
   });
+
+  // UTF-8 read as Windows-1252 turns ’ into â€™ and © into Â©.
+  it('has no garbled characters on any page', () => {
+    for (const page of ['index.html', 'ai-engineering-accelerator/index.html', 'contact/index.html', 'privacy-policy/index.html', 'terms-and-conditions/index.html', '404.html']) {
+      const text = readFileSync(fileURLToPath(new URL(`../../dist/${page}`, import.meta.url)), 'utf8');
+      expect(text, page).not.toMatch(/â€|Â/);
+    }
+  });
 });

@@ -3,20 +3,24 @@ import { Button, EngagementSpec, Eyebrow } from '../../conjurer';
 import { CONTACT_HREF } from '../../../lib/site';
 import Section from '../Section.astro';
 import SectionHeading from '../SectionHeading.astro';
+
+const spec = [
+  { label: 'Effort', value: 'About five consulting days' },
+  { label: 'Duration', value: 'Delivered over two weeks' },
+  { label: 'Focus', value: 'One or two improvements' },
+  { label: 'Follow-up', value: 'Review after 4 to 6 weeks' },
+];
 ---
 <Section labelledby="h-top">
   <div class="hero">
     <div class="hero__copy">
       <Eyebrow>AI engineering accelerator</Eyebrow>
-      <SectionHeading id="h-top" level="h1" size="display">Two weeks, one or two improvements, and working changes your team keeps.</SectionHeading>
-      <p class="hero__lead">We work alongside your software or embedded engineers, on your own product, to choose an improvement worth making, build it with them and check what difference it made.</p>
-      <div class="hero__actions">
-        <Button href={CONTACT_HREF}>Start a conversation</Button>
-        <Button href="#examples" variant="secondary">See the worked examples</Button>
-      </div>
+      <SectionHeading id="h-top" level="h1" size="display">Two focused weeks on the engineering work that matters most.</SectionHeading>
+      <p class="hero__lead">We work alongside your engineers, on your real products, to find one or two meaningful improvements, put them into practice and see what difference they make.</p>
+      <Button href={CONTACT_HREF}>Start a conversation</Button>
     </div>
     <div class="hero__spec">
-      <EngagementSpec />
+      <EngagementSpec rows={spec} />
     </div>
   </div>
 </Section>
@@ -40,12 +44,6 @@ import SectionHeading from '../SectionHeading.astro';
     max-width: 32em;
     font-size: 1.2em;
     line-height: 1.5;
-  }
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3) var(--space-4);
   }
   .hero__spec {
     flex: 1 1 min(22em, 100%);

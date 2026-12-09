@@ -6,26 +6,18 @@ import { describe, expect, it } from 'vitest';
 const html = readFileSync(fileURLToPath(new URL('../../dist/index.html', import.meta.url)), 'utf8').replaceAll('<!-- -->', '');
 
 const HEADINGS = [
-  'What could your team build if maintaining today’s products took less time?',
-  'Two worked examples',
+  'Unlock more capacity from your engineering team.',
+  'More things to do than time to do them?',
+  'Imagine what you could achieve with more engineering time.',
   'AI engineering accelerator',
-  'The work that keeps losing to this week’s deliveries.',
-  'What happens on your own product.',
-  'How much time might come back, and where would it go?',
-  'Tell us about the work your team has had to postpone.',
-];
-
-const STEPS = [
-  'Capture existing behaviour',
-  'Agree which outcomes to preserve',
-  'Check the change before release',
-  'Build a simulated device',
-  'Exercise firmware earlier',
-  'Keep a list for the bench',
+  'Built for businesses that build things.',
+  'Engineering improvement.',
+  'What might a few recovered hours be worth?',
+  'What would you make possible with more engineering capacity?',
 ];
 
 describe('homepage build output', () => {
-  it('has the seven section headings in order', () => {
+  it('has the eight section headings in order', () => {
     let from = 0;
     for (const heading of HEADINGS) {
       const at = html.indexOf(heading, from);
@@ -34,16 +26,24 @@ describe('homepage build output', () => {
     }
   });
 
-  it('shows both examples, labelled as illustrative', () => {
-    expect(html.match(/Illustrative example/g)).toHaveLength(2);
-    expect(html).toContain('Changing the discount calculation in an established order-entry system.');
-    expect(html).toContain('Making progress on firmware while the next board is still on its way.');
+  it('lists the five problems, six possibilities and four stages', () => {
+    for (const text of [
+      'Ideas and product improvements that keep getting postponed.',
+      'AI experimentation that has not become shared working practice.',
+      'Develop software without waiting for physical hardware.',
+      'Make previously unaffordable engineering improvements possible.',
+      'Understand where engineering time goes.',
+      'Evaluate the impact and build lasting capability.',
+    ]) {
+      expect(html, text).toContain(text);
+    }
   });
 
-  it('renders all six example steps without JavaScript', () => {
-    for (const step of STEPS) {
-      expect(html, step).toContain(step);
-    }
+  it('introduces the founder with a photo and a link', () => {
+    expect(html).toContain('id="about"');
+    expect(html).toContain('Conjurer is led by Rich Allen');
+    expect(html).toMatch(/<img\b[^>]*alt="Rich Allen"/);
+    expect(html).toContain('href="https://richallen.info"');
   });
 
   it('renders the calculator defaults on the server', () => {
@@ -51,8 +51,8 @@ describe('homepage build output', () => {
     expect(html).toContain('Capacity value is not a cost saving');
   });
 
-  it('hydrates only the example pair and the calculator', () => {
-    expect(html.match(/<astro-island/g)).toHaveLength(2);
+  it('hydrates only the calculator', () => {
+    expect(html.match(/<astro-island/g)).toHaveLength(1);
   });
 
   it('has exactly one h1', () => {
@@ -76,7 +76,7 @@ describe('homepage build output', () => {
     const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
     const hrefs = [...main.matchAll(/<a\s[^>]*?href="([^"]*)"/g)].map((m) => m[1]);
     expect(hrefs.length).toBeGreaterThan(0);
-    const allowed = new Set(['/ai-engineering-accelerator/', '/ai-engineering-accelerator/#example-software', '/ai-engineering-accelerator/#example-embedded', '/contact', '#examples']);
+    const allowed = new Set(['/ai-engineering-accelerator/', '/contact', '#possible', 'https://richallen.info']);
     for (const href of hrefs) {
       expect(allowed.has(href as string), `unexpected link: ${href}`).toBe(true);
     }

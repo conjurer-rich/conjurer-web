@@ -67,37 +67,11 @@ for (const path of PAGES) {
   });
 }
 
-test.describe('homepage worked examples on a phone', () => {
-  test.skip(({ viewport }) => (viewport?.width ?? 1280) > 860, 'phone only');
-
-  test('steps are hidden until their own toggle is pressed', async ({ page }) => {
-    await page.goto('/');
-    const cards = page.locator('article.cj-example');
-    await expect(cards).toHaveCount(2);
-    await expect(cards.nth(0)).toHaveAttribute('data-ready', 'true');
-    await expect(cards.nth(1)).toHaveAttribute('data-ready', 'true');
-
-    const toggles = page.getByRole('button', { name: /Show the steps/ });
-    await expect(toggles).toHaveCount(2);
-    await expect(toggles.first()).toBeVisible();
-    await expect(cards.nth(0).locator('.cj-example__steps')).toBeHidden();
-    await expect(cards.nth(1).locator('.cj-example__steps')).toBeHidden();
-
-    await toggles.first().click();
-    await expect(cards.nth(0).locator('.cj-example__steps')).toBeVisible();
-    await expect(cards.nth(1).locator('.cj-example__steps')).toBeHidden();
-  });
-});
-
 test.describe('homepage without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('shows all six steps and the default capacity value', async ({ page }) => {
+  test('shows the default capacity value', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.cj-example__steps li')).toHaveCount(6);
-    for (const step of await page.locator('.cj-example__steps li').all()) {
-      await expect(step).toBeVisible();
-    }
     await expect(page.getByText('£31,360').first()).toBeVisible();
   });
 });

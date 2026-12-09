@@ -1,113 +1,82 @@
 ---
-import { Column } from '../../conjurer';
+import { Image } from 'astro:assets';
+import { Column, Eyebrow } from '../../conjurer';
 import Section from '../Section.astro';
 import SectionHeading from '../SectionHeading.astro';
+import richAllen from '../../../assets/photos/rich-allen.png';
 
-const steps = [
-  { title: 'We agree what may be used with which tools.', text: 'Code, documents and customer data are covered before anyone opens an editor.' },
-  { title: 'We follow a real change through your process.', text: 'From ticket to release, sitting with the engineers who do it, to see where the time goes.' },
-  { title: 'Your team chooses one or two improvements.', text: 'Weighed by value, effort and risk. Everything else goes on a list for later.' },
-  { title: 'We build them with your engineers.', text: 'The tests, harness or simulation go into your repository through your normal review.' },
-  { title: 'We come back to see what held.', text: 'Four to six weeks later we compare what changed with what you set out to change.' },
+const principles = [
+  { heading: 'Hands-on engineering experience', text: 'We have built and shipped products ourselves, so the conversation starts from engineering, not from tools.' },
+  { heading: 'Real products and real working practices', text: 'The work happens in your codebase, on your bench, within the constraints you actually have.' },
+  { heading: 'Outcome-led, evidence-informed improvement', text: 'We agree what better looks like first, then capture evidence of what changed.' },
+  { heading: 'Human expertise amplified by AI', text: 'Your engineers stay in charge of design decisions and quality. AI extends what they can get done.' },
+  { heading: 'Sustainable capability that stays with you', text: 'Shared practices your team owns and keeps using after we have gone.' },
 ];
 ---
-<Section id="approach" labelledby="h-approach">
-  <div class="approach">
-    <div class="approach__intro">
-      <SectionHeading id="h-approach">What happens on your own product.</SectionHeading>
-      <p class="approach__lead">The work is done in your repository and at your bench, on a change your team already needs to make.</p>
-    </div>
-    <ol class="approach__steps">
-      {steps.map((step, i) => (
-        <li>
-          <span class="approach__num">{String(i + 1).padStart(2, '0')}</span>
-          <div>
-            <p class="approach__step-title">{step.title}</p>
-            <p class="approach__step-text">{step.text}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+<Section id="approach" labelledby="h-diff">
+  <SectionHeading id="h-diff">Engineering improvement. <span class="approach__muted">Not just AI training.</span></SectionHeading>
+  <div class="approach__grid">
+    {principles.map((p) => <Column heading={p.heading}>{p.text}</Column>)}
   </div>
-  <div class="safeguards">
-    <h2 id="h-safeguards" class="safeguards__label">Quality safeguards</h2>
-    <div class="safeguards__columns">
-      <Column heading="Customer confidentiality">Tool use follows your policies and your obligations to your own customers.</Column>
-      <Column heading="Engineering quality">AI-assisted work goes through the same review, testing and release practices as any other change.</Column>
-      <Column heading="Human oversight">AI output is a draft to be checked. Your engineers decide what is kept.</Column>
+  <div id="about" class="founder">
+    <Image class="founder__photo" src={richAllen} alt="Rich Allen" width={220} height={220} densities={[1, 2]} />
+    <div class="founder__text">
+      <Eyebrow>Founder</Eyebrow>
+      <p class="founder__statement">Conjurer is led by Rich Allen, whose background spans microelectronics, software development, engineering leadership, sociotechnical architecture and AI-assisted engineering.</p>
+      <p class="founder__note">You work directly with the person doing the engineering. <a class="cj-link" href="https://richallen.info">More about Rich</a></p>
     </div>
   </div>
 </Section>
 
 <style>
-  .approach {
+  .approach__muted {
+    color: var(--slate);
+  }
+  .approach__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(19em, 100%), 1fr));
+    gap: var(--space-6) var(--space-7);
+  }
+  .founder {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-7) var(--space-8);
+    align-items: center;
+    gap: var(--space-5) var(--space-7);
+    padding: var(--space-6) var(--space-5);
+    background: var(--sand);
+    border-radius: var(--radius-md);
+    scroll-margin-top: var(--space-6);
   }
-  .approach__intro {
-    flex: 1 1 min(22em, 100%);
+  .founder__photo {
+    width: clamp(140px, 17vw, 220px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    background: var(--paper-light);
+  }
+  .founder__text {
+    flex: 1 1 min(24em, 100%);
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
-  .approach__lead {
+  .founder__statement {
     margin: 0;
-    max-width: 26em;
-    color: var(--slate);
-  }
-  .approach__steps {
-    flex: 1.5 1 min(30em, 100%);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-bottom: var(--hairline) solid var(--rule);
-  }
-  .approach__steps li {
-    display: flex;
-    gap: var(--space-5);
-    padding: var(--space-5) 0;
-    border-top: var(--hairline) solid var(--rule);
-  }
-  .approach__steps li:first-child {
-    border-top-color: var(--ink);
-  }
-  .approach__num {
-    font-family: var(--font-mono);
-    font-size: 0.8em;
-    line-height: 2.2;
-    color: var(--teal-deep);
-  }
-  .approach__step-title {
-    margin: 0;
+    max-width: 30em;
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.25em;
+    font-weight: 500;
+    font-size: clamp(1.3em, 2.3vw, 1.75em);
     line-height: 1.3;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
-  .approach__step-text {
-    margin: var(--space-2) 0 0;
-    font-size: 0.95em;
+  .founder__note {
+    margin: 0;
     color: var(--slate);
   }
-  .safeguards {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-  }
-  .safeguards__label {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-weight: 400;
-    font-size: 0.8em;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--teal-deep);
-  }
-  .safeguards__columns {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(18em, 100%), 1fr));
-    gap: var(--space-6) var(--space-7);
+  @media (min-width: 861px) {
+    .founder {
+      padding: var(--space-7);
+    }
   }
 </style>

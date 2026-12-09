@@ -3,52 +3,32 @@ import { Eyebrow } from '../../conjurer';
 import Section from '../Section.astro';
 import SectionHeading from '../SectionHeading.astro';
 
-interface Item {
-  title: string;
-  text: string;
-}
-
-const software: Item[] = [
-  { title: 'Understand code nobody has read in years', text: 'Recover what a module does and why, before anyone has to change it.' },
-  { title: 'Put tests around behaviour customers rely on', text: 'Record what the product does today, so changes stop being a gamble.' },
-  { title: 'Shorten the wait to learn whether a change worked', text: 'Replace manual regression passes with checks that run on every change.' },
-];
-
-const embedded: Item[] = [
-  { title: 'Start firmware work before hardware arrives', text: 'Simulated devices and test harnesses that let logic be exercised early.' },
-  { title: 'Keep product variants under control', text: 'See what differs between builds and test each one without repeating the work by hand.' },
-  { title: 'Save bench time for what needs the bench', text: 'Move repeatable checks off the bench and keep it for timing and electrical verification.' },
-];
-
-const groups = [
-  { heading: 'For software teams', items: software },
-  { heading: 'For embedded teams', items: embedded },
+const possibilities = [
+  { title: 'Develop software without waiting for physical hardware.', text: 'Simulated devices and stand-in test harnesses, so firmware and application work can start before boards arrive.' },
+  { title: 'Make legacy products easier to understand and change.', text: 'Recover the intent of code and designs nobody has fully read in years, then protect it with tests.' },
+  { title: 'Reduce repetitive testing and verification.', text: 'Automate the regression runs, test scripts and reports that currently absorb skilled hours.' },
+  { title: 'Make specialist knowledge more accessible.', text: 'Turn what lives in a few heads, old documents and ticket history into something the whole team can use.' },
+  { title: 'Turn individual AI experiments into shared team capability.', text: 'Move from one engineer’s prompts to agreed practices, review habits and guardrails the team trusts.' },
+  { title: 'Make previously unaffordable engineering improvements possible.', text: 'The refactor, the test rig, the internal tool nobody could justify. The economics have shifted.' },
 ];
 ---
 <Section id="possible" labelledby="h-possible" tone="ink">
   <div class="possible__head">
     <div class="possible__title">
       <Eyebrow>What’s possible</Eyebrow>
-      <SectionHeading id="h-possible">The work that keeps losing to this week’s deliveries.</SectionHeading>
+      <SectionHeading id="h-possible">Imagine what you could achieve with more engineering time.</SectionHeading>
     </div>
-    <p class="possible__intro">Established products need constant attention. These are the improvements teams most often tell us they have postponed.</p>
+    <p class="possible__intro">Six kinds of improvement that used to be too slow or too expensive to justify. Each is worth a closer look.</p>
   </div>
-  <div class="possible__groups">
-    {groups.map((group) => (
-      <div class="possible__group">
-        <SectionHeading level="h3" size="small">{group.heading}</SectionHeading>
-        <ul class="possible__list">
-          {group.items.map((item) => (
-            <li>
-              <p class="possible__item-title">{item.title}</p>
-              <p class="possible__item-text">{item.text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
+  <ol class="possible__list">
+    {possibilities.map((p, i) => (
+      <li>
+        <span class="possible__num">{String(i + 1).padStart(2, '0')}</span>
+        <p class="possible__item-title">{p.title}</p>
+        <p class="possible__item-text">{p.text}</p>
+      </li>
     ))}
-  </div>
-  <p class="possible__both">For both: knowledge held by one or two people can become something the whole team can use, and individual AI experiments can become a way of working the team has agreed. <a class="cj-link" href="#examples">See the two worked examples</a></p>
+  </ol>
 </Section>
 
 <style>
@@ -71,16 +51,6 @@ const groups = [
     margin: 0;
     color: var(--on-ink);
   }
-  .possible__groups {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(25em, 100%), 1fr));
-    gap: var(--space-7) var(--space-7);
-  }
-  .possible__group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
   .possible__list {
     margin: 0;
     padding: 0;
@@ -88,23 +58,32 @@ const groups = [
     border-bottom: var(--hairline) solid var(--rule-ink);
   }
   .possible__list li {
-    padding: var(--space-4) 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-7);
+    padding: var(--space-5) 0;
     border-top: var(--hairline) solid var(--rule-ink);
   }
+  .possible__num {
+    width: 2em;
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: var(--teal-pale);
+  }
   .possible__item-title {
+    flex: 1.3 1 min(22em, 100%);
     margin: 0;
+    font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.05em;
+    font-size: clamp(1.25em, 2.1vw, 1.65em);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
   }
   .possible__item-text {
-    margin: var(--space-1) 0 0;
+    flex: 1 1 min(17em, 100%);
+    margin: 0;
     font-size: 0.95em;
     color: var(--on-ink);
-  }
-  .possible__both {
-    margin: 0;
-    max-width: 40em;
-    font-size: 1.2em;
-    line-height: 1.5;
   }
 </style>

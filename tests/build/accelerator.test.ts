@@ -7,12 +7,12 @@ const html = readFileSync(fileURLToPath(new URL('../../dist/ai-engineering-accel
 const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
 
 const HEADINGS = [
-  'Two weeks, one or two improvements, and working changes your team keeps.',
-  'How the two weeks run',
-  'What an improvement looks like in practice.',
+  'Two focused weeks on the engineering work that matters most.',
+  'Who it’s for',
+  'How the engagement works',
   'Something working, not a slide deck.',
   'Your products, your standards, your decisions.',
-  'Have a change like one of these waiting?',
+  'Could the accelerator help your team?',
 ];
 
 describe('accelerator page build output', () => {
@@ -34,17 +34,14 @@ describe('accelerator page build output', () => {
     }
   });
 
-  it('wraps both worked examples in the examples section', () => {
-    expect(html).toContain('id="examples"');
-    expect(html).toContain('id="example-software"');
-    expect(html).toContain('id="example-embedded"');
-    expect(html).toContain('Changing the discount calculation in an established order-entry system.');
-    expect(html).toContain('Making progress on firmware while the next board is still on its way.');
-    expect(html.match(/Illustrative example/g)).toHaveLength(2);
+  it('lists who it is for', () => {
+    expect(main).toContain('You may recognise some of this');
+    expect(main).toContain('The improvements you most want to make never reach the top of the list.');
+    expect(main).toContain('Some engineers use AI tools and some do not, and nobody has agreed how the team should.');
   });
 
   it('states the effort and the follow-up in the fixed wording', () => {
-    expect(html).toMatch(/around five consulting days/i);
+    expect(html).toMatch(/about five consulting days/i);
     expect(html).toMatch(/four to six weeks/i);
     expect(html).toContain('Your engineers make the design decisions and approve every change.');
   });
@@ -58,29 +55,8 @@ describe('accelerator page build output', () => {
     expect(html).not.toContain('£');
   });
 
-  it('shows the full worked examples without JavaScript', () => {
+  it('needs no JavaScript', () => {
     expect(html).not.toContain('<astro-island');
-    for (const text of ['Your team decides', 'AI helps with', 'Still needs bench verification', 'The simulation can show']) {
-      expect(html, text).toContain(text);
-    }
-    expect(html.match(/Discuss a similar challenge/g)).toHaveLength(2);
-  });
-
-  it('is where every detail link on the homepage lands', () => {
-    const home = readFileSync(fileURLToPath(new URL('../../dist/index.html', import.meta.url)), 'utf8');
-    const fragments = [...home.matchAll(/href="\/ai-engineering-accelerator\/#([^"]+)"/g)].map((m) => m[1] as string);
-    expect(fragments.length).toBeGreaterThan(0);
-    for (const fragment of fragments) {
-      expect(html, `no id="${fragment}" on the accelerator page`).toContain(`id="${fragment}"`);
-    }
-  });
-
-  it('gives every image alt text', () => {
-    const images = html.match(/<img\b[^>]*>/g) ?? [];
-    expect(images.length).toBeGreaterThan(0);
-    for (const img of images) {
-      expect(img).toMatch(/\balt="[^"]+"/);
-    }
   });
 
   it('keeps the company name to the footer', () => {
@@ -90,7 +66,7 @@ describe('accelerator page build output', () => {
   it('links only to pages that exist', () => {
     const hrefs = [...main.matchAll(/<a\s[^>]*?href="([^"]*)"/g)].map((m) => m[1]);
     expect(hrefs.length).toBeGreaterThan(0);
-    const allowed = new Set(['/', '/ai-engineering-accelerator/', '/contact', '#examples']);
+    const allowed = new Set(['/contact']);
     for (const href of hrefs) {
       expect(allowed.has(href as string), `unexpected link: ${href}`).toBe(true);
     }
