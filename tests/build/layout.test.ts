@@ -31,6 +31,14 @@ describe('base layout build output', () => {
     expect(html).toContain('name="description"');
   });
 
+  it('links icons and a web manifest that exist', () => {
+    const icons = [...html.matchAll(/<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*href="(\/[^"]+)"/g)].map((m) => m[1]!);
+    expect(icons).toEqual(expect.arrayContaining(['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png', '/site.webmanifest']));
+    for (const icon of icons) expect(existsSync(`${DIST}${icon.slice(1)}`), icon).toBe(true);
+    const manifest = JSON.parse(readFileSync(`${DIST}site.webmanifest`, 'utf8')) as { icons: { src: string }[] };
+    for (const { src } of manifest.icons) expect(existsSync(`${DIST}${src.slice(1)}`), src).toBe(true);
+  });
+
   it('loads Google Fonts', () => {
     expect(html).toContain('fonts.googleapis.com');
   });
