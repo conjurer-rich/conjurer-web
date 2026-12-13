@@ -1,0 +1,14 @@
+{%- comment -%}
+  Photograph slot. Params: image (path, optional), alt, brief (art direction shown
+  until a real photograph is supplied), ratio (CSS aspect-ratio), caption (optional).
+{%- endcomment -%}
+<figure class="figure">
+  {% if include.image %}
+  <img class="figure__img" src="{{ include.image | relative_url }}" alt="{{ include.alt }}" style="aspect-ratio: {{ include.ratio | default: '4 / 3' }}" loading="lazy">
+  {% else %}
+  <div class="figure__placeholder" role="img" aria-label="Photograph to be supplied: {{ include.alt }}" style="aspect-ratio: {{ include.ratio | default: '4 / 3' }}">
+    <span class="figure__brief">[PHOTO] {{ include.brief }}</span>
+  </div>
+  {% endif %}
+  {% if include.caption %}<figcaption class="figure__caption">{{ include.caption }}</figcaption>{% endif %}
+</figure>

@@ -1,0 +1,172 @@
+---
+permalink: /ai-engineering-accelerator/
+layout: relaunch
+title: "AI engineering accelerator"
+description: "A focused two-week engagement: around five consulting days working alongside your engineers on real products, to discover, implement and evaluate one or two meaningful improvements."
+
+facts:
+  - label: "Effort"
+    value: "About five consulting days"
+  - label: "Duration"
+    value: "Delivered over two weeks"
+  - label: "Focus"
+    value: "One or two improvements"
+  - label: "Follow-up"
+    value: "Review after 4 to 6 weeks"
+
+situations:
+  - "The improvements you most want to make never reach the top of the list."
+  - "An older product earns its keep, but every change to it takes longer than the last."
+  - "Testing is manual, repetitive and done by the people you can least spare."
+  - "Critical knowledge sits with one or two people, and they are always busy."
+  - "Some engineers use AI tools and some do not, and nobody has agreed how the team should."
+
+phases:
+  - title: "Discover"
+    body: "We spend time with your engineers and their work: the codebase, the bench, the release process, the backlog. The aim is an honest picture of where engineering time actually goes."
+  - title: "Prioritise"
+    body: "Together we weigh the opportunities by value, effort and risk, and choose one or two worth doing now. Everything else goes on a roadmap rather than being attempted badly."
+  - title: "Implement"
+    body: "We build the improvement with your engineers, in your environment, on real work. They learn by doing it, and the result is theirs from the first day."
+  - title: "Evaluate"
+    body: "We compare what happened against what we set out to change, and record the evidence plainly: what worked, what did not, and what it suggests doing next."
+  - title: "Sustain"
+    body: "The practices are written down and shared across the team, so the improvement does not depend on us or on any one engineer. We return for an outcome review four to six weeks later."
+
+deliverables:
+  - title: "Working improvements"
+    body: "One or two changes in place in your real engineering workflow."
+  - title: "Shared practices"
+    body: "Agreed ways of working with AI that the whole team understands and can follow."
+  - title: "Evidence"
+    body: "A plain record of what was tried and what changed, to inform your next decision."
+  - title: "A prioritised roadmap"
+    body: "The further opportunities we found, ordered by value, for you to pursue with or without us."
+
+safeguards:
+  - title: "Customer confidentiality"
+    body: "We agree which code, documents and data may be used with which tools, in line with your policies and your obligations to your own customers."
+  - title: "Engineering quality"
+    body: "AI-assisted work goes through the same review, testing and release practices as any other change. Where those are thin, strengthening them is often the first improvement."
+  - title: "Human oversight"
+    body: "Your engineers make the design decisions and approve every change. AI output is a draft to be checked, never an authority."
+
+# Indicative shape of the two weeks: 1 = consulting day with the team.
+schedule:
+  - [1, 1, 0, 1, 0]
+  - [0, 1, 0, 0, 1]
+---
+
+<section class="hero">
+  <div class="wrap stack">
+    <div class="hero__copy">
+      <p class="eyebrow">AI engineering accelerator</p>
+      <h1 class="display">Two focused weeks on the engineering work that matters most.</h1>
+      <p class="lede" style="max-width: 680px">We work alongside your engineers, on your real products, to find one or two meaningful improvements, put them into practice and see what difference they make.</p>
+      <a class="btn btn--primary" href="{{ '/contact' | relative_url }}">Start a conversation</a>
+    </div>
+    <dl class="facts">
+      {% for fact in page.facts %}
+      <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="h-who">
+  <div class="wrap split">
+    <div class="flow">
+      <h2 id="h-who" class="h2">Who it’s for</h2>
+      <p class="lede">Established engineering businesses with valuable products, deep specialist knowledge and an engineering team of roughly two to thirty people who are already fully committed.</p>
+      <p class="muted">It suits managing directors, founders and technical directors who can see that AI matters, and want to find out what it can do for their own products without betting the roadmap on it.</p>
+      {% include relaunch/figure.html ratio="3 / 2" alt="close view of a product on a test bench" brief="Close view of a real product on a test bench: enclosure open, instrument leads attached." %}
+    </div>
+    <div class="split__wide">
+      <h3 class="eyebrow" style="margin-bottom: 20px">You may recognise some of this</h3>
+      <ul class="ruled ruled--plain">
+        {% for item in page.situations %}
+        <li><p class="ruled__title">{{ item }}</p></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-how">
+  <div class="wrap stack">
+    <div class="split split--end">
+      <h2 id="h-how" class="h1 split__wide">How the engagement works</h2>
+      <p class="muted measure">Five phases. The first four happen during the two weeks. The fifth is what your team carries on with.</p>
+    </div>
+
+    <figure class="figure">
+      <div class="schedule" aria-hidden="true">
+        {% for week in page.schedule %}
+        <div class="schedule__week">Week {{ forloop.index }}
+          <div class="schedule__days">{% for day in week %}<span{% if day == 1 %} class="is-on"{% endif %}></span>{% endfor %}</div>
+        </div>
+        {% endfor %}
+        <div class="schedule__gap">Your team continues<span></span></div>
+        <div class="schedule__review">Weeks 4 to 6<span></span></div>
+      </div>
+      <figcaption class="figure__caption">Indicative shape only. Filled days are consulting days with your team; the mint block is the outcome review. The actual schedule is agreed around your commitments.</figcaption>
+    </figure>
+
+    <ol class="phases">
+      {% for phase in page.phases %}
+      <li>
+        <div class="phases__head"><span class="ruled__num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span><h3>{{ phase.title }}</h3></div>
+        <p>{{ phase.body }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--petrol on-dark" aria-labelledby="h-leave">
+  <div class="wrap stack">
+    <div class="flow">
+      <p class="eyebrow">What you are left with</p>
+      <h2 id="h-leave" class="h1">Something working, not a slide deck.</h2>
+    </div>
+    <div class="columns">
+      {% for item in page.deliverables %}
+      <div class="topped">
+        <h3 class="h3">{{ item.title }}</h3>
+        <p class="muted small">{{ item.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="callout">
+      <p class="callout__title">Outcome review after four to six weeks</p>
+      <p class="callout__body">Once the changes have had time to bed in, we come back to look at what has held, what has drifted and what the evidence now says. It keeps us honest, and it gives you a clear view of whether to go further.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-safe">
+  <div class="wrap split">
+    <div class="flow">
+      <h2 id="h-safe" class="h2">Your products, your standards, your decisions.</h2>
+      <p class="muted measure">Bringing AI into engineering work raises fair questions. These are settled before any work begins.</p>
+    </div>
+    <ul class="ruled split__wide">
+      {% for item in page.safeguards %}
+      <li>
+        <div>
+          <h3 class="ruled__title">{{ item.title }}</h3>
+          <p class="muted">{{ item.body }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--forest on-dark cta" aria-labelledby="h-enq">
+  <div class="wrap">
+    <h2 id="h-enq" class="display">Could the accelerator help your team?</h2>
+    <p class="lede">Tell us about your products, your team and the things you would like to achieve. A first conversation is exploratory.</p>
+    <a class="btn btn--mint" href="{{ '/contact' | relative_url }}">Start a conversation</a>
+  </div>
+</section>
