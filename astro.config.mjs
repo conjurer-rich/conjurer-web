@@ -9,5 +9,6 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
-  integrations: [react(), sitemap()],
+  // The enquiry form's no-JavaScript confirmation page is not for search engines.
+  integrations: [react(), sitemap({ filter: (page) => !page.includes('/contact/thank-you/') })],
 });

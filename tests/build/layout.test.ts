@@ -1,8 +1,17 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-const html = readFileSync(fileURLToPath(new URL('../../dist/index.html', import.meta.url)), 'utf8');
+const DIST = fileURLToPath(new URL('../../dist/', import.meta.url));
+const html = readFileSync(`${DIST}index.html`, 'utf8');
+const BUILT_PAGES = (readdirSync(DIST, { recursive: true }) as string[]).filter((f) => f.endsWith('.html'));
+
+/** Whether an internal path resolves to a built file, as Netlify serves them. */
+function resolves(path: string): boolean {
+  const clean = decodeURI(path.split(/[?#]/)[0]!).replace(/^\//, '');
+  if (clean === '') return true;
+  return [clean, `${clean}.html`, `${clean.replace(/\/$/, '')}/index.html`].some((f) => existsSync(`${DIST}${f}`));
+}
 
 describe('base layout build output', () => {
   it('renders the document shell', () => {
@@ -35,14 +44,20 @@ describe('base layout build output', () => {
     expect(html).not.toContain('googletagmanager');
   });
 
-  it('links only to pages that exist', () => {
-    expect(html).not.toMatch(/<a href="\/(worked-examples|whats-possible|about)/);
+  it('links only to pages that exist, from every page', () => {
+    expect(BUILT_PAGES.length).toBeGreaterThan(5);
+    for (const page of BUILT_PAGES) {
+      const text = readFileSync(`${DIST}${page}`, 'utf8');
+      for (const [, href] of text.matchAll(/<a[^>]*\shref="(\/[^"]*)"/g)) {
+        expect(resolves(href!), `${page} links to ${href}`).toBe(true);
+      }
+    }
   });
 
   // UTF-8 read as Windows-1252 turns ’ into â€™ and © into Â©.
   it('has no garbled characters on any page', () => {
-    for (const page of ['index.html', 'ai-engineering-accelerator/index.html', 'contact/index.html', 'privacy-policy/index.html', 'terms-and-conditions/index.html', '404.html']) {
-      const text = readFileSync(fileURLToPath(new URL(`../../dist/${page}`, import.meta.url)), 'utf8');
+    for (const page of BUILT_PAGES) {
+      const text = readFileSync(`${DIST}${page}`, 'utf8');
       expect(text, page).not.toMatch(/â€|Â/);
     }
   });

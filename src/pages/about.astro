@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/site/shared/PageHero.astro';
+import PageCta from '../components/site/shared/PageCta.astro';
+import Story from '../components/site/about/Story.astro';
+import Founder from '../components/site/about/Founder.astro';
+import OwnEngineering from '../components/site/about/OwnEngineering.astro';
+import Roots from '../components/site/about/Roots.astro';
+import { ROUTES } from '../lib/site';
+---
+<BaseLayout
+  title="About"
+  fullTitle="About Conjurer Solutions | Engineering expertise and practical AI enablement"
+  description="Meet Conjurer Solutions, a Dorset-based engineering improvement business combining hands-on engineering experience with practical AI-enabled working practices."
+  path={ROUTES.about}
+  current="about"
+>
+  <PageHero eyebrow="About Conjurer" title="Rooted in engineering." accent="Focused on what’s possible.">
+    <p>Conjurer brings together decades of engineering experience, a deep understanding of how teams work and the new possibilities created by AI.</p>
+    <p slot="aside">Technology has changed considerably since Conjurer began. Our belief that businesses can achieve more by helping their people work more effectively hasn’t.</p>
+  </PageHero>
+  <Story />
+  <Founder />
+  <OwnEngineering />
+  <Roots />
+  <PageCta heading="Let’s see what we could make possible together." secondary={{ label: 'How we help', href: ROUTES.accelerator }} />
+</BaseLayout>

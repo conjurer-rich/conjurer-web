@@ -1,0 +1,119 @@
+---
+import { Emblem, Statement } from '../../conjurer';
+import Section from '../Section.astro';
+import SplitHead from '../shared/SplitHead.astro';
+import Figure from '../shared/Figure.astro';
+import Node from '../shared/Node.astro';
+
+const capabilities = [
+  { name: 'Human expertise', text: 'Experience, judgement and engineering decisions.', kind: 'open' },
+  { name: 'Artificial intelligence', text: 'Exploration, interpretation and generation.', kind: 'ringed' },
+  { name: 'Deterministic automation', text: 'Repeatable execution, testing and validation.', kind: 'filled' },
+] as const;
+---
+<Section labelledby="h-people">
+  <SplitHead id="h-people" eyebrow="People, AI and automation">
+    <Fragment slot="heading">Not everything needs AI</Fragment>
+    <p>Dependable engineering combines human expertise, artificial intelligence and conventional automation. Each has a different contribution to make.</p>
+  </SplitHead>
+  <Figure number="02" caption="Three complementary capabilities, each doing what it does best." frame="plain">
+    <div class="caps">
+      <ul class="caps__list">
+        {capabilities.map((c) => (
+          <li>
+            <Node kind={c.kind} size="lg" />
+            <h3>{c.name}</h3>
+            <p>{c.text}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="caps__join" aria-hidden="true"></div>
+      <p class="caps__result">
+        <Emblem variant="monogram" tone="heritage-teal" size={26} />
+        <span><span class="visually-hidden">Together they make </span>Dependable engineering workflows</span>
+      </p>
+    </div>
+  </Figure>
+  <Statement>Use intelligence where intelligence adds value. Use automation where predictability matters. Keep human judgement where judgement is needed.</Statement>
+</Section>
+
+<style>
+  .caps {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .caps__list {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+  .caps__list li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding-bottom: var(--space-6);
+    text-align: center;
+  }
+  .caps__list li :global(.node) {
+    margin-bottom: var(--space-2);
+  }
+  /* A drop from each capability to the join below. */
+  .caps__list li::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: var(--hairline);
+    height: var(--space-6);
+    background: var(--ink);
+  }
+  .caps__list h3 {
+    margin: 0;
+    font: 600 clamp(1.15em, 1.9vw, 1.55em) / 1.2 var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  .caps__list p {
+    margin: 0;
+    max-width: 16em;
+    color: var(--slate);
+    font-size: 0.95em;
+  }
+  /* The horizontal join runs from the first column's centre to the last's. */
+  .caps__join {
+    width: calc(200% / 3 + var(--space-5) * 2 / 3);
+    height: var(--space-5);
+    border-top: var(--hairline) solid var(--ink);
+    background: linear-gradient(var(--ink), var(--ink)) center / var(--hairline) 100% no-repeat;
+  }
+  .caps__result {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-pill);
+    background: var(--ink);
+    color: var(--paper);
+    font: 600 clamp(1em, 1.6vw, 1.3em) / 1.3 var(--font-display);
+    text-align: center;
+  }
+  @media (max-width: 860px) {
+    .caps__list {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .caps__join {
+      display: none;
+    }
+    .caps__list li {
+      padding-bottom: var(--space-6);
+    }
+  }
+</style>

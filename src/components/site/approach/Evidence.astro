@@ -1,0 +1,126 @@
+---
+import { Eyebrow } from '../../conjurer';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+import Figure from '../shared/Figure.astro';
+---
+<Section labelledby="h-evidence" tone="light">
+  <div class="evidence">
+    <div class="evidence__text">
+      <Eyebrow>Evidence of progress</Eyebrow>
+      <SectionHeading id="h-evidence">Make improvement visible</SectionHeading>
+      <p class="evidence__lead">We agree what an improvement should achieve, introduce changes in manageable steps and observe whether they make a meaningful difference. What we learn informs the next decision.</p>
+      <p class="evidence__tool">We use <a class="evidence__link" href="https://fastflowtoolkit.com">Fast Flow Toolkit</a> to connect engineering challenges, improvement decisions and business outcomes — creating a shared picture of progress throughout the engagement.</p>
+    </div>
+    <div class="evidence__fig">
+      <Figure number="03" caption="An ongoing learning cycle, taken in manageable steps." frame="plain">
+        <ol class="visually-hidden">
+          <li>Understand</li>
+          <li>Decide</li>
+          <li>Improve</li>
+          <li>Observe, then back to Understand: what we learn informs the next decision.</li>
+        </ol>
+        <svg class="cycle" viewBox="0 0 640 260" aria-hidden="true">
+          <path class="cycle__track" d="M 170 60 H 470 A 70 70 0 0 1 470 200 H 170 A 70 70 0 0 1 170 60 Z" />
+          <path class="cycle__arrow" d="M 316 55 L 326 60 L 316 65 Z" />
+          <path class="cycle__arrow" d="M 535 125 L 540 135 L 545 125 Z" />
+          <path class="cycle__arrow" d="M 324 195 L 314 200 L 324 205 Z" />
+          <path class="cycle__arrow" d="M 95 135 L 100 125 L 105 135 Z" />
+          <circle class="cycle__node" cx="180" cy="60" r="8" />
+          <circle class="cycle__node" cx="460" cy="60" r="8" />
+          <circle class="cycle__node" cx="460" cy="200" r="8" />
+          <circle class="cycle__node" cx="180" cy="200" r="8" />
+          <text class="cycle__step" x="180" y="36">Understand</text>
+          <text class="cycle__step" x="460" y="36">Decide</text>
+          <text class="cycle__step" x="460" y="236">Improve</text>
+          <text class="cycle__step" x="180" y="236">Observe</text>
+          <text class="cycle__note" x="320" y="135">What we learn informs the next decision</text>
+        </svg>
+        <p class="cycle__note-narrow" aria-hidden="true">What we learn informs the next decision</p>
+      </Figure>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .evidence {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6) var(--space-8);
+  }
+  .evidence__text {
+    flex: 1 1 min(22em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 34em;
+  }
+  .evidence__lead {
+    margin: 0;
+    line-height: 1.65;
+  }
+  .evidence__tool {
+    margin: 0;
+    padding-top: var(--space-4);
+    border-top: var(--hairline) solid var(--rule);
+    color: var(--slate);
+    font-size: 0.95em;
+    line-height: 1.6;
+  }
+  .evidence__link {
+    color: var(--teal-deep);
+    text-underline-offset: 3px;
+  }
+  .evidence__fig {
+    flex: 1.2 1 min(26em, 100%);
+    min-width: 0;
+  }
+  .cycle {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .cycle__track {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1;
+  }
+  .cycle__arrow {
+    fill: var(--ink);
+  }
+  .cycle__node {
+    fill: var(--teal-deep);
+  }
+  .cycle__step {
+    font: 600 17px var(--font-body);
+    fill: var(--ink);
+    text-anchor: middle;
+  }
+  .cycle__note {
+    font: 400 12px var(--font-mono);
+    fill: var(--slate);
+    text-anchor: middle;
+  }
+  .cycle__note-narrow {
+    display: none;
+  }
+  /* The diagram scales with its column: on a phone, enlarge the step labels
+     and set the centre note as text below, where it stays legible. */
+  @media (max-width: 560px) {
+    .cycle__step {
+      font-size: 28px;
+    }
+    .cycle__note {
+      display: none;
+    }
+    .cycle__note-narrow {
+      display: block;
+      margin: var(--space-3) 0 0;
+      text-align: center;
+      font: 400 12px/1.5 var(--font-mono);
+      color: var(--slate);
+    }
+  }
+</style>

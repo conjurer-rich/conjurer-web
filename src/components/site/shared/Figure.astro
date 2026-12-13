@@ -1,0 +1,47 @@
+---
+interface Props {
+  /** The figure number, e.g. "01". Leave empty for an unnumbered figure. */
+  number?: string;
+  caption: string;
+  /** boxed: on a paper panel with a rule. plain: no panel. */
+  frame?: 'boxed' | 'plain';
+}
+
+const { number, caption, frame = 'boxed' } = Astro.props;
+---
+<figure class:list={['fig', `fig--${frame}`]}>
+  <div class="fig__body"><slot /></div>
+  <figcaption class="fig__caption">{number ? `fig. ${number} · ${caption}` : caption}</figcaption>
+</figure>
+
+<style>
+  .fig {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+  .fig--boxed {
+    padding: var(--space-5);
+    background: var(--paper);
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-md);
+  }
+  .fig__caption {
+    padding-top: var(--space-4);
+    border-top: var(--hairline) solid var(--rule);
+    font: 400 13px/1.5 var(--font-mono);
+    color: var(--slate);
+  }
+  .fig--plain .fig__caption {
+    border-top: 0;
+    padding-top: 0;
+    text-align: center;
+  }
+  @media (min-width: 861px) {
+    .fig--boxed {
+      padding: var(--space-6);
+    }
+  }
+</style>

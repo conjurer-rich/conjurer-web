@@ -1,0 +1,81 @@
+---
+import { Eyebrow } from '../../conjurer';
+import SectionHeading from '../SectionHeading.astro';
+
+interface Props {
+  eyebrow: string;
+  /** The first line of the title. */
+  title: string;
+  /** An optional ending, set in teal: on its own line, or running on with inline. */
+  accent?: string;
+  inline?: boolean;
+}
+
+const { eyebrow, title, accent, inline = false } = Astro.props;
+---
+<section class="page-hero" aria-labelledby="h-top">
+  <div class="page-hero__inner">
+    <Eyebrow>{eyebrow}</Eyebrow>
+    <SectionHeading id="h-top" level="h1" size="display">
+      {title}{accent && <>{inline ? ' ' : <br />}<span class="page-hero__accent">{accent}</span></>}
+    </SectionHeading>
+    <div class="page-hero__text">
+      <div class="page-hero__lead"><slot /></div>
+      {Astro.slots.has('aside') && <div class="page-hero__aside"><slot name="aside" /></div>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding: var(--space-7) var(--space-5);
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .page-hero__inner {
+    max-width: var(--measure);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .page-hero :global(.heading--display) {
+    max-width: none;
+  }
+  .page-hero__accent {
+    color: var(--teal-deep);
+  }
+  .page-hero__text {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-8);
+  }
+  .page-hero__lead {
+    flex: 1 1 min(28em, 100%);
+    max-width: 34em;
+    font-size: 1.2em;
+    line-height: 1.55;
+  }
+  .page-hero__aside {
+    flex: 1 1 min(22em, 100%);
+    max-width: 30em;
+    color: var(--slate);
+    line-height: 1.65;
+  }
+  .page-hero__lead :global(p),
+  .page-hero__aside :global(p) {
+    margin: 0 0 0.8em;
+  }
+  .page-hero__lead :global(p:last-child),
+  .page-hero__aside :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  @media (min-width: 861px) {
+    .page-hero {
+      padding: var(--space-9) var(--gutter) var(--space-8);
+    }
+    .page-hero__inner {
+      gap: var(--space-6);
+    }
+  }
+</style>

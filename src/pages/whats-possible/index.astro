@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/site/shared/PageHero.astro';
+import PageCta from '../../components/site/shared/PageCta.astro';
+import Library from '../../components/site/possible/Library.astro';
+import WiderPerspective from '../../components/site/possible/WiderPerspective.astro';
+import { Statement } from '../../components/conjurer';
+import { ROUTES } from '../../lib/site';
+---
+<BaseLayout
+  title="What’s possible"
+  description="Practical examples of how AI, automation and better working practices could change what your engineering team can achieve — from developing without hardware to modernising legacy firmware."
+  path={ROUTES.possible}
+  current="possible"
+>
+  <PageHero eyebrow="The opportunity library" title="What could your engineering team" accent="achieve differently?" inline>
+    <p>Many of the constraints engineering businesses have accepted for years are becoming possible to challenge.</p>
+    <p>Explore practical examples of how AI, automation and better working practices could change what’s possible within your business.</p>
+    <div slot="aside" class="library-aside"><Statement>The opportunity isn’t simply to do the same work faster. It’s to make previously difficult or uneconomic things possible.</Statement></div>
+  </PageHero>
+  <Library />
+  <WiderPerspective />
+  <PageCta heading="Recognise something in your own business?" secondary={{ label: 'Explore the AI engineering accelerator', href: ROUTES.accelerator }}>
+    <p>These are just some of the opportunities we help engineering businesses explore. Your products, circumstances and ambitions will determine what’s possible for you.</p>
+    <p>We can help you understand where the opportunities exist and take the first steps towards making them real.</p>
+  </PageCta>
+</BaseLayout>
+
+<style>
+  .library-aside {
+    color: var(--ink);
+    align-self: flex-end;
+  }
+  .library-aside :global(.cj-statement) {
+    font-size: clamp(1.15em, 1.9vw, 1.5em);
+  }
+</style>

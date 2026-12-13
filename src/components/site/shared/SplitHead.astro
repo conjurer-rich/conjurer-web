@@ -1,0 +1,48 @@
+---
+import { Eyebrow } from '../../conjurer';
+import SectionHeading from '../SectionHeading.astro';
+
+interface Props {
+  /** The heading's id, which the section is labelled by. */
+  id: string;
+  eyebrow?: string;
+  /** Section-title size by default; small for a lighter heading. */
+  size?: 'large' | 'small';
+}
+
+/** A section's eyebrow and heading on the left, its introduction on the right. */
+const { id, eyebrow, size = 'large' } = Astro.props;
+---
+<div class="split-head">
+  <div class="split-head__title">
+    {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+    <SectionHeading id={id} size={size}><slot name="heading" /></SectionHeading>
+  </div>
+  <div class="split-head__body"><slot /></div>
+</div>
+
+<style>
+  .split-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-5) var(--space-8);
+  }
+  .split-head__title {
+    flex: 1 1 min(24em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .split-head__body {
+    flex: 1 1 min(24em, 100%);
+    max-width: 38em;
+    line-height: 1.65;
+  }
+  .split-head__body :global(p) {
+    margin: 0 0 0.9em;
+  }
+  .split-head__body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

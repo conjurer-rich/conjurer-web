@@ -1,0 +1,75 @@
+---
+import { Button, Eyebrow } from '../../conjurer';
+import { CONTACT_HREF } from '../../../lib/site';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+
+interface Props {
+  heading: string;
+  /** A secondary link beside "Start a conversation". */
+  secondary?: { label: string; href: string };
+  eyebrow?: string;
+}
+
+const { heading, secondary, eyebrow = 'Making more possible.' } = Astro.props;
+---
+<Section id="start" labelledby="h-cta" tone="teal">
+  <div class="cta">
+    {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+    <SectionHeading id="h-cta">{heading}</SectionHeading>
+    {Astro.slots.has('default') && <div class="cta__text"><slot /></div>}
+    <div class="cta__actions">
+      <Button href={CONTACT_HREF} variant="on-ink">Start a conversation</Button>
+      {secondary && <a class="cta__secondary" href={secondary.href}>{secondary.label}</a>}
+    </div>
+  </div>
+</Section>
+
+<style>
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+  .cta :global(.heading) {
+    max-width: 15em;
+  }
+  .cta__text {
+    max-width: 34em;
+    font-size: 1.2em;
+    line-height: 1.55;
+  }
+  .cta__text :global(p) {
+    margin: 0 0 0.8em;
+  }
+  .cta__text :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  /* An outlined button on teal: the design system has no outline-on-ink variant. */
+  .cta__secondary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 14px 28px;
+    border: 1px solid var(--paper);
+    border-radius: var(--radius-pill);
+    color: var(--paper);
+    font: 600 16px/1.2 var(--font-body);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .cta__secondary:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .cta__secondary:focus-visible {
+    outline: 3px solid var(--teal-pale);
+    outline-offset: 3px;
+  }
+</style>

@@ -1,0 +1,147 @@
+---
+import { TraceDivider } from '../../conjurer';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+import OpportunityCard from './OpportunityCard.astro';
+import EvidenceBadge from './EvidenceBadge.astro';
+import { CATEGORIES, EVIDENCE, OPPORTUNITIES, countText, type Evidence } from '../../../lib/opportunities';
+
+const total = OPPORTUNITIES.length;
+---
+<Section labelledby="h-browse">
+  <div class="library" data-library data-total={total}>
+    <TraceDivider />
+    <div class="library__head">
+      <SectionHeading id="h-browse" size="small">Browse by what you want to change</SectionHeading>
+      <p class="library__count" aria-live="polite" data-count>{countText(total, total, 'all')}</p>
+    </div>
+    {/* The filter needs JavaScript; without it every opportunity shows. */}
+    <div class="library__filters" role="group" aria-label="Filter opportunities" data-filters hidden>
+      <button type="button" aria-pressed="true" data-category="all">All opportunities</button>
+      {CATEGORIES.map((c) => <button type="button" aria-pressed="false" data-category={c.id}>{c.label}</button>)}
+    </div>
+    <div class="library__list">
+      {OPPORTUNITIES.map((o) => <OpportunityCard opportunity={o} />)}
+    </div>
+    <div class="library__legend">
+      <p class="library__legend-title">How we label evidence</p>
+      <ul>
+        {(Object.keys(EVIDENCE) as Evidence[]).map((e) => <li><EvidenceBadge evidence={e} withMeaning /></li>)}
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<script>
+  import { countText, type CategoryId } from '../../../lib/opportunities';
+
+  const library = document.querySelector<HTMLElement>('[data-library]');
+  if (library) {
+    const filters = library.querySelector<HTMLElement>('[data-filters]')!;
+    const count = library.querySelector<HTMLElement>('[data-count]')!;
+    const cards = [...library.querySelectorAll<HTMLElement>('[data-categories]')];
+    const total = Number(library.dataset.total);
+    filters.hidden = false;
+    filters.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-category]');
+      if (!button) return;
+      const category = button.dataset.category as CategoryId | 'all';
+      filters.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      let shown = 0;
+      for (const card of cards) {
+        const match = category === 'all' || card.dataset.categories!.split(' ').includes(category);
+        card.hidden = !match;
+        if (match) shown++;
+      }
+      count.textContent = countText(shown, total, category);
+    });
+  }
+</script>
+
+<style>
+  .library {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .library__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+  }
+  .library__count {
+    margin: 0;
+    font: 400 13px/1.4 var(--font-mono);
+    color: var(--slate);
+  }
+  .library__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-bottom: var(--space-5);
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .library__filters[hidden] {
+    display: none;
+  }
+  .library__filters button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: 8px 20px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--ink);
+    font: 500 15px/1.2 var(--font-body);
+    cursor: pointer;
+  }
+  .library__filters button:hover {
+    border-color: var(--teal-deep);
+    color: var(--teal-deep);
+  }
+  /* Selected is ink with a node, so it does not rely on colour. */
+  .library__filters button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .library__filters button[aria-pressed='true']::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--teal-heritage);
+  }
+  .library__filters button:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .library__list {
+    display: flex;
+    flex-direction: column;
+  }
+  .library__legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3) var(--space-6);
+  }
+  .library__legend-title {
+    margin: 0;
+    font: 400 12px/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+  }
+  .library__legend ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+  }
+</style>

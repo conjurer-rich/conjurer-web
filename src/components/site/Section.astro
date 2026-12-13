@@ -34,6 +34,10 @@ const { id, labelledby, tone = 'paper' } = Astro.props;
     flex-direction: column;
     gap: var(--space-7);
   }
+  /* A pulled statement reads best at a short measure. */
+  .site-section__inner > :global(.cj-statement) {
+    max-width: 26em;
+  }
   /* The calm eyebrow colour on teal-deep: teal-pale is too light there. */
   .site-section--teal :global(.cj-eyebrow) {
     color: var(--paper);

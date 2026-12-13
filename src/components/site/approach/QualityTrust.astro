@@ -1,0 +1,68 @@
+---
+import { Eyebrow } from '../../conjurer';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+import RuledList from '../shared/RuledList.astro';
+
+const emphasis = [
+  'Clear expectations and effective verification.',
+  'Appropriate human oversight and engineering judgement.',
+  'Protection of your knowledge and intellectual property.',
+  'Working practices your team can maintain independently.',
+];
+---
+<Section labelledby="h-quality" tone="ink">
+  <div class="quality">
+    <div class="quality__head">
+      <Eyebrow>Quality and trust</Eyebrow>
+      <SectionHeading id="h-quality">Confidence is engineered, not assumed</SectionHeading>
+      <p class="quality__intro">Producing engineering work more quickly is only valuable if you can trust the results.</p>
+    </div>
+    <div class="quality__body">
+      <p class="quality__label">Our approach emphasises</p>
+      <RuledList items={emphasis} size="large" label="Our approach emphasises" />
+      <p class="quality__close">New capabilities should strengthen your existing engineering quality and approval processes, not bypass them.</p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .quality {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6) var(--space-8);
+  }
+  .quality__head {
+    flex: 1 1 min(22em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .quality__head :global(.heading) {
+    max-width: 9em;
+  }
+  .quality__intro {
+    margin: 0;
+    max-width: 24em;
+    font-size: 1.15em;
+    line-height: 1.55;
+    color: var(--on-ink);
+  }
+  .quality__body {
+    flex: 1 1 min(24em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .quality__label {
+    margin: 0;
+    font: 400 12px/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal-pale);
+  }
+  .quality__close {
+    margin: var(--space-2) 0 0;
+    font-weight: 500;
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import { EVIDENCE, type Evidence } from '../../../lib/opportunities';
+
+interface Props {
+  evidence: Evidence;
+  /** Spell out what the status means, for the legend. */
+  withMeaning?: boolean;
+}
+
+/** Open node: to explore. Ringed: demonstrated. Filled: applied. The words carry the meaning, not the shape. */
+const { evidence, withMeaning = false } = Astro.props;
+const { label, legend } = EVIDENCE[evidence];
+---
+<span class:list={['evidence', `evidence--${evidence}`, { 'evidence--legend': withMeaning }]}>
+  <span class="evidence__node" aria-hidden="true"></span>
+  {withMeaning ? <span>{legend}</span> : <span>Evidence: {label}</span>}
+</span>
+
+<style>
+  .evidence {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font: 400 12px/1.4 var(--font-mono);
+    color: var(--slate);
+  }
+  .evidence--legend {
+    font: 400 15px/1.5 var(--font-body);
+  }
+  .evidence__node {
+    flex: none;
+    width: 11px;
+    height: 11px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 1.5px solid var(--teal-deep);
+  }
+  .evidence--demonstrated .evidence__node {
+    background: radial-gradient(circle, var(--teal-deep) 0 30%, transparent 34%);
+  }
+  .evidence--applied .evidence__node {
+    background: var(--teal-deep);
+  }
+</style>

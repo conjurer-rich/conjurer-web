@@ -1,0 +1,75 @@
+---
+import { ROUTES } from '../../../lib/site';
+import { opportunityHref, type Opportunity } from '../../../lib/opportunities';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+
+interface Props {
+  related: readonly Opportunity[];
+}
+
+const { related } = Astro.props;
+---
+<Section labelledby="h-related">
+  <div class="related">
+    <div class="related__head">
+      <SectionHeading id="h-related" size="small">Related opportunities</SectionHeading>
+      <a class="cj-link" href={ROUTES.possible}>See the complete opportunity library</a>
+    </div>
+    <ul class="related__list">
+      {related.map((o) => (
+        <li>
+          <span class="related__num">{o.number}</span>
+          {o.hasPage ? <a class="related__title" href={opportunityHref(o)}>{o.title}</a> : <span class="related__title">{o.title}</span>}
+          {!o.hasPage && <span class="related__planned">Page in preparation</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5) var(--space-8);
+  }
+  .related__head {
+    flex: 1 1 min(16em, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .related__list {
+    flex: 2 1 min(26em, 100%);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .related__list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-4) 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .related__num {
+    font: 400 12px/1.4 var(--font-mono);
+    color: var(--teal-deep);
+  }
+  .related__title {
+    flex: 1 1 14em;
+    font: 600 clamp(1.15em, 1.8vw, 1.5em) / 1.25 var(--font-display);
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .related__planned {
+    padding: 3px 11px;
+    border-radius: var(--radius-pill);
+    background: var(--sand);
+    font: 400 12px/1.5 var(--font-mono);
+  }
+</style>

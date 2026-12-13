@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import { Button } from '../../conjurer';
+import { CONTACT_HREF } from '../../../lib/site';
+import { opportunityHref, type Opportunity } from '../../../lib/opportunities';
+import CategoryChips from './CategoryChips.astro';
+import EvidenceBadge from './EvidenceBadge.astro';
+import photo from '../../../assets/photos/engineer-circuit-board.jpg';
+
+interface Props {
+  opportunity: Opportunity;
+}
+
+/** A featured opportunity has its own page and a photograph; the others are planned, text only, and not linked. */
+const { opportunity: o } = Astro.props;
+const href = opportunityHref(o);
+const titleId = `opp-${o.number}`;
+---
+<article class:list={['opp', { 'opp--featured': o.hasPage }]} data-categories={o.categories.join(' ')} aria-labelledby={titleId}>
+  {o.hasPage && (
+    <figure class="opp__figure">
+      <a href={href} tabindex="-1" aria-hidden="true">
+        <Image class="opp__photo" src={photo} alt="An engineer probing a circuit board beside a laptop showing signal traces and an oscilloscope" widths={[480, 760, 1134]} sizes="(min-width: 861px) 46vw, 100vw" />
+      </a>
+      <figcaption>Illustrative image, not a Conjurer customer.</figcaption>
+    </figure>
+  )}
+  <div class="opp__body">
+    <div class="opp__meta">
+      <span class="opp__num">{o.number}{o.hasPage && ' · Featured'}</span>
+      <CategoryChips categories={o.categories} />
+    </div>
+    <h3 id={titleId} class="opp__title">{o.hasPage ? <a href={href}>{o.title}</a> : o.title}</h3>
+    <p class="opp__question">{o.question}</p>
+    <p class="opp__desc">{o.description}</p>
+    <p class="opp__benefit"><span class="opp__benefit-label">What it could give you</span>{o.benefit}</p>
+    <div class="opp__actions">
+      {o.hasPage ? (
+        <Button href={href}>Explore this opportunity</Button>
+      ) : (
+        <>
+          <span class="opp__planned">Full article in preparation</span>
+          <a class="cj-link" href={CONTACT_HREF}>Discuss this opportunity<span class="visually-hidden">: {o.title}</span></a>
+        </>
+      )}
+      <EvidenceBadge evidence={o.evidence} />
+    </div>
+  </div>
+</article>
+
+<style>
+  .opp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5) var(--space-7);
+    padding: var(--space-6) 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .opp[hidden] {
+    display: none;
+  }
+  .opp__figure {
+    flex: 1 1 min(26em, 100%);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .opp__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    background: var(--photo-ground);
+  }
+  .opp__figure figcaption {
+    font: 400 12px/1.5 var(--font-mono);
+    color: var(--slate);
+  }
+  .opp__body {
+    flex: 1 1 min(24em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 44em;
+  }
+  .opp__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+  .opp__num {
+    font: 400 13px/1.4 var(--font-mono);
+    color: var(--teal-deep);
+  }
+  .opp__title {
+    margin: 0;
+    font: 600 clamp(1.35em, 2.2vw, 1.75em) / 1.2 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .opp--featured .opp__title {
+    font-size: clamp(1.7em, 3vw, 2.6em);
+    line-height: 1.1;
+  }
+  .opp__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .opp__title a:hover {
+    color: var(--teal-deep);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .opp__title a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .opp__question {
+    margin: 0;
+    font: 500 clamp(1.05em, 1.6vw, 1.25em) / 1.35 var(--font-display);
+    color: var(--teal-deep);
+  }
+  .opp__desc {
+    margin: 0;
+    color: var(--slate);
+  }
+  .opp__benefit {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .opp__benefit-label {
+    font: 400 12px/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .opp__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-2);
+  }
+  .opp__planned {
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--sand);
+    font: 400 12px/1.5 var(--font-mono);
+  }
+</style>

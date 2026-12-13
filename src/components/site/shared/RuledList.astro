@@ -1,0 +1,63 @@
+---
+interface Props {
+  items: readonly string[];
+  /** filled: a teal dot. open: an open copper node, for situations to recognise. */
+  marker?: 'filled' | 'open';
+  /** large: display type, for a short list that carries a section. */
+  size?: 'default' | 'large';
+  label?: string;
+}
+
+const { items, marker = 'filled', size = 'default', label } = Astro.props;
+---
+<ul class:list={['ruled', `ruled--${marker}`, `ruled--${size}`]} aria-label={label}>
+  {items.map((item) => <li>{item}</li>)}
+</ul>
+
+<style>
+  .ruled {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .ruled li {
+    position: relative;
+    padding: var(--space-4) 0 var(--space-4) 1.6em;
+    border-bottom: var(--hairline) solid var(--rule);
+    line-height: 1.5;
+  }
+  .ruled li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(var(--space-4) + 0.75em - 4px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    box-sizing: border-box;
+  }
+  .ruled--filled li::before {
+    background: var(--teal-deep);
+  }
+  .ruled--open li::before {
+    border: 1.5px solid var(--copper);
+  }
+  .ruled--large li {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.15em, 1.9vw, 1.45em);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  :global(.cj-ink) .ruled,
+  :global(.cj-ink) .ruled li {
+    border-color: var(--rule-ink);
+  }
+  :global(.cj-ink) .ruled--filled li::before {
+    background: var(--teal-heritage);
+  }
+  :global(.cj-ink) .ruled--open li::before {
+    border-color: var(--teal-heritage);
+  }
+</style>

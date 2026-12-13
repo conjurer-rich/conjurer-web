@@ -1,0 +1,30 @@
+---
+import { categoryLabel, type CategoryId } from '../../../lib/opportunities';
+
+interface Props {
+  categories: readonly CategoryId[];
+}
+
+const { categories } = Astro.props;
+---
+<ul class="chips" aria-label="Categories">
+  {categories.map((c) => <li>{categoryLabel(c)}</li>)}
+</ul>
+
+<style>
+  .chips {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .chips li {
+    padding: 3px 11px;
+    border: var(--hairline) solid var(--teal-deep);
+    border-radius: var(--radius-pill);
+    font: 400 12px/1.5 var(--font-mono);
+    color: var(--teal-deep);
+  }
+</style>

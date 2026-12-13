@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/site/Section.astro';
+import SectionHeading from '../../components/site/SectionHeading.astro';
+import RuledList from '../../components/site/shared/RuledList.astro';
+import OppHero from '../../components/site/opportunity/OppHero.astro';
+import Workflows from '../../components/site/opportunity/Workflows.astro';
+import Outcomes from '../../components/site/opportunity/Outcomes.astro';
+import Demonstration from '../../components/site/opportunity/Demonstration.astro';
+import Related from '../../components/site/opportunity/Related.astro';
+import { Button, Eyebrow } from '../../components/conjurer';
+import { CONTACT_HREF } from '../../lib/site';
+import { OPPORTUNITIES, opportunityHref } from '../../lib/opportunities';
+import photo from '../../assets/photos/engineer-circuit-board.jpg';
+
+const opportunity = OPPORTUNITIES.find((o) => o.slug === 'develop-software-without-waiting-for-hardware')!;
+const related = ['03', '02'].map((n) => OPPORTUNITIES.find((o) => o.number === n)!);
+
+const situations = [
+  'Engineers regularly wait for access to test equipment.',
+  'Software development is delayed until new hardware arrives.',
+  'Every small software change requires another round of physical testing.',
+  'Creating a simulator has always been too expensive to justify.',
+];
+
+const outcomes = [
+  { title: 'More engineering capacity', text: 'Spend less time waiting for equipment and repeating manual tests.' },
+  { title: 'Faster feedback', text: 'Discover software problems earlier and explore more operating conditions.' },
+  { title: 'Greater independence', text: 'Allow engineers to work in parallel, even before new hardware arrives.' },
+];
+---
+<BaseLayout
+  title="Develop software without waiting for hardware"
+  description="Simulation, virtual test environments and automated verification can reduce your engineers’ dependence on physical products and test equipment. AI is making them worth reconsidering."
+  path={opportunityHref(opportunity)}
+  current="possible"
+>
+  <OppHero
+    opportunity={opportunity}
+    image={photo}
+    alt="An engineer probing a circuit board beside a laptop showing signal traces and an oscilloscope"
+    caption="Illustrative image. The person and equipment shown are not a Conjurer customer."
+  />
+
+  <Section labelledby="h-familiar" tone="light">
+    <div class="familiar">
+      <SectionHeading id="h-familiar">Sound familiar?</SectionHeading>
+      <RuledList items={situations} marker="open" label="Recognisable situations" />
+    </div>
+  </Section>
+
+  <Section labelledby="h-different">
+    <div class="different">
+      <div class="different__text">
+        <Eyebrow>A different way of working</Eyebrow>
+        <SectionHeading id="h-different">What if the hardware didn’t have to be there?</SectionHeading>
+        <p>Virtual devices and automated tests allow engineers to verify selected software behaviours without needing physical equipment for every change.</p>
+      </div>
+      <div class="different__fig"><Workflows /></div>
+    </div>
+  </Section>
+
+  <Section labelledby="h-why" tone="ink">
+    <div class="why">
+      <div class="why__head">
+        <Eyebrow>Why now?</Eyebrow>
+        <SectionHeading id="h-why">The technique isn’t new. <span class="why__accent">The economics are changing.</span></SectionHeading>
+      </div>
+      <div class="why__body">
+        <p>Simulation has existed for decades. But creating and maintaining virtual test environments has often been difficult for smaller engineering businesses to justify.</p>
+        <p class="why__lead">AI can help reduce the effort involved in understanding existing software, developing simulators and creating automated tests — making previously uneconomic improvements worth reconsidering.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section labelledby="h-outcomes" tone="light">
+    <SectionHeading id="h-outcomes">What could this make possible?</SectionHeading>
+    <Outcomes
+      outcomes={outcomes}
+      consideration={{ title: 'Physical testing still matters.', text: 'Simulations must be validated, and real-world behaviour still requires appropriate physical verification. The aim is to make better use of hardware, not eliminate it.' }}
+    />
+  </Section>
+
+  <Demonstration />
+
+  <Section labelledby="h-cta" tone="teal">
+    <div class="opp-cta">
+      <div class="opp-cta__text">
+        <SectionHeading id="h-cta">Could this work for your business?</SectionHeading>
+        <p>Let’s explore whether reducing hardware dependencies could make a meaningful difference to your engineering team.</p>
+      </div>
+      <Button href={CONTACT_HREF} variant="on-ink">Start a conversation</Button>
+    </div>
+  </Section>
+
+  <Related related={related} />
+</BaseLayout>
+
+<style>
+  .familiar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5) var(--space-8);
+  }
+  .familiar > :global(.heading) {
+    flex: 1 1 min(12em, 100%);
+  }
+  .familiar > :global(.ruled) {
+    flex: 2.2 1 min(26em, 100%);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16em, 100%), 1fr));
+    column-gap: var(--space-7);
+    border-top: 0;
+  }
+  .familiar > :global(.ruled li) {
+    border-top: var(--hairline) solid var(--rule);
+    border-bottom: 0;
+  }
+  .different {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6) var(--space-8);
+  }
+  .different__text {
+    flex: 1 1 min(22em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 32em;
+  }
+  .different__text p {
+    margin: 0;
+    font-size: 1.1em;
+    line-height: 1.6;
+  }
+  .different__fig {
+    flex: 1.2 1 min(26em, 100%);
+    min-width: 0;
+  }
+  .why {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-5) var(--space-8);
+  }
+  .why__head {
+    flex: 1 1 min(22em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .why__accent {
+    color: var(--teal-pale);
+  }
+  .why__body {
+    flex: 1 1 min(22em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 34em;
+  }
+  .why__body p {
+    margin: 0;
+    color: var(--on-ink);
+    line-height: 1.65;
+  }
+  .why__body .why__lead {
+    font-size: 1.2em;
+    line-height: 1.55;
+    color: var(--paper);
+  }
+  .opp-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5) var(--space-7);
+  }
+  .opp-cta__text {
+    flex: 1 1 min(24em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .opp-cta__text p {
+    margin: 0;
+    max-width: 32em;
+    font-size: 1.2em;
+    line-height: 1.55;
+  }
+</style>
