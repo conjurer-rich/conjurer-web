@@ -3,7 +3,7 @@
 Imported from the Conjurer design system.
 
 - Artifact: `b104f6c0-fabb-4947-98e4-4114f2cb0665`
-- Version: `1797156853-aa02`
+- Version: `1797157134-f2fb`
 - Copied: 2026-12-13
 
 The files in this folder, `src/styles/bundle.css` and `src/styles/tokens.css`
