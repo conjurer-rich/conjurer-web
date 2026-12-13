@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Eyebrow } from '../components/conjurer';
+import SectionHeading from '../components/site/SectionHeading.astro';
+import { CONTACT_EMAIL, RECLAIM_BOOKING_URL, ROUTES } from '../lib/site';
+---
+<BaseLayout
+  title="Book a call"
+  fullTitle="Book a call | Conjurer Solutions"
+  description="Book an informal, 30-minute introductory conversation with Conjurer about your engineering challenges and what you’d like to make possible."
+  path={ROUTES.bookACall}
+>
+  <section class="booking" aria-labelledby="h-top">
+    <div class="booking__inner">
+      <div class="booking__intro">
+        <Eyebrow>Let’s talk</Eyebrow>
+        <SectionHeading id="h-top" level="h1" size="display">Book a call</SectionHeading>
+        <p class="booking__lead text-lead">Choose a time for an informal, 30-minute introductory conversation. There’s no obligation to proceed.</p>
+      </div>
+      {/* Reclaim's scheduling widget, added as Reclaim supplies it. */}
+      <div class="booking__widget">
+        <script is:inline src="https://meet.reclaimai.com/scripts/embed-scheduling-link.0.x.x.js" data-id="9d572ef6-550c-4e3e-8271-a028036dd26e" data-redirect="NONE"></script>
+      </div>
+      {/* Reclaim's widget adds an <object> with no name; screen readers need one. */}
+      <script is:inline>
+        (() => {
+          const box = document.querySelector('.booking__widget');
+          if (!box) return;
+          const name = () => box.querySelectorAll('object:not([title])').forEach((o) => o.setAttribute('title', 'Book a meeting with Rich Allen'));
+          name();
+          new MutationObserver(name).observe(box, { childList: true, subtree: true });
+        })();
+      </script>
+      <p class="booking__fallback">
+        Calendar not showing? <a class="cj-link" href={RECLAIM_BOOKING_URL}>Book on Reclaim</a> or email us: <a class="cj-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .booking {
+    padding: var(--space-7) var(--space-5);
+  }
+  .booking__inner {
+    max-width: var(--measure);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  .booking__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 40em;
+  }
+  .booking__intro :global(.heading--display) {
+    font-size: clamp(2em, 4.6vw, 4em);
+  }
+  .booking__lead {
+    margin: var(--space-2) 0 0;
+  }
+  .booking__widget {
+    min-width: 0;
+  }
+  .booking__fallback {
+    margin: 0;
+    color: var(--slate);
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 861px) {
+    .booking {
+      padding: var(--space-8) var(--gutter);
+    }
+  }
+</style>

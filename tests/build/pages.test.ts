@@ -16,6 +16,7 @@ const PAGES = [
   'whats-possible/develop-software-without-waiting-for-hardware/index.html',
   'contact/index.html',
   'contact/thank-you/index.html',
+  'book-a-call/index.html',
   'privacy-policy/index.html',
   'terms-and-conditions/index.html',
   '404.html',
@@ -42,9 +43,13 @@ describe('contact page', () => {
   const html = read('contact/index.html');
   const form = html.slice(html.indexOf('<form'), html.indexOf('</form>'));
 
-  it('links to the booking page and email', () => {
-    expect(html).toContain('href="https://app.reclaim.ai/m/richard-allen/high-priority-meeting"');
+  it('links to the book-a-call page and email', () => {
+    expect(html).toMatch(/<a[^>]*href="\/book-a-call\/"[^>]*>Book an introductory conversation<\/a>/);
     expect(html).toContain('href="mailto:rich@conjurersolutions.co.uk"');
+  });
+
+  it('does not embed the scheduling widget', () => {
+    expect(html).not.toContain('reclaimai.com');
   });
 
   it('registers the enquiry form with Netlify Forms, with a honeypot and a no-JavaScript confirmation page', () => {
@@ -66,6 +71,31 @@ describe('contact page', () => {
   it('leaves out credentials and the company name outside the footer', () => {
     const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
     expect(main).not.toMatch(/Team Topologies|TTVP|founder|Conjurer Solutions/i);
+  });
+});
+
+describe('book-a-call page', () => {
+  const html = read('book-a-call/index.html');
+
+  it('has its own title, canonical address and heading', () => {
+    expect(html).toContain('<title>Book a call | Conjurer Solutions</title>');
+    expect(html).toContain('<link rel="canonical" href="https://conjurersolutions.co.uk/book-a-call/">');
+    expect(html).toMatch(/<h1[^>]*>[^<]*Book a call/);
+  });
+
+  it('embeds the Reclaim scheduling widget as written, not bundled', () => {
+    expect(html).toMatch(
+      /<div class="booking__widget"[^>]*>\s*<script src="https:\/\/meet\.reclaimai\.com\/scripts\/embed-scheduling-link\.0\.x\.x\.js" data-id="9d572ef6-550c-4e3e-8271-a028036dd26e" data-redirect="NONE"><\/script>\s*<\/div>/,
+    );
+  });
+
+  it('links straight to Reclaim and offers email for when the widget does not load', () => {
+    expect(html).toMatch(/href="https:\/\/app\.reclaim\.ai\/m\/richard-allen\/high-priority-meeting"[^>]*>Book on Reclaim<\/a> or email us:/);
+    expect(html).toContain('href="mailto:rich@conjurersolutions.co.uk"');
+  });
+
+  it('is listed in the sitemap', () => {
+    expect(read('sitemap-0.xml')).toContain('https://conjurersolutions.co.uk/book-a-call/');
   });
 });
 

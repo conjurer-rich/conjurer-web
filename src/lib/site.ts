@@ -6,6 +6,7 @@ export const ROUTES = {
   approach: '/our-approach/',
   about: '/about/',
   contact: '/contact',
+  bookACall: '/book-a-call/',
 } as const;
 
 export type Section = 'accelerator' | 'possible' | 'approach' | 'about';
@@ -20,7 +21,9 @@ export const NAV_LINKS: readonly { label: string; href: string; section: Section
 
 export const CONTACT_HREF = ROUTES.contact;
 
-export const BOOKING_HREF = 'https://app.reclaim.ai/m/richard-allen/high-priority-meeting';
+export const BOOKING_HREF = ROUTES.bookACall;
+/** Reclaim's own booking page: the way to book when the embedded widget does not load. */
+export const RECLAIM_BOOKING_URL = 'https://app.reclaim.ai/m/richard-allen/high-priority-meeting';
 export const CONTACT_EMAIL = 'rich@conjurersolutions.co.uk';
 
 export function analyticsEnabled(env: { CONTEXT?: string | undefined }): boolean {

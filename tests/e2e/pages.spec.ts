@@ -11,6 +11,7 @@ const PAGES = [
   '/about/',
   '/contact',
   '/contact/thank-you/',
+  '/book-a-call/',
   '/privacy-policy/',
   '/terms-and-conditions/',
   '/404.html',
