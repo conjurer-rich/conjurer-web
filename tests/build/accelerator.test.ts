@@ -48,6 +48,7 @@ describe('accelerator page build output', () => {
 
   it('leads with meaningful improvements, not a count of them', () => {
     expect(main).toContain('to find meaningful improvements, put them into practice');
+    expect(main).toContain('and choose something worth doing now.');
   });
 
   it('states the effort and the follow-up in the fixed wording', () => {
