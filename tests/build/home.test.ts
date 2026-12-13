@@ -51,6 +51,11 @@ describe('homepage build output', () => {
     expect(html).toContain('Capacity value is not a cost saving');
   });
 
+  it('ends the calculator with its method, leaving the question to the closing section', () => {
+    expect(html).toContain('Method: gross hours');
+    expect(html).not.toContain('cj-calc__ask');
+  });
+
   it('hydrates only the calculator', () => {
     expect(html.match(/<astro-island/g)).toHaveLength(1);
   });

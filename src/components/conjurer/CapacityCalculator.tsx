@@ -39,8 +39,8 @@ export interface CapacityCalculatorProps {
   defaults?: Partial<CapacityInputs>;
   /** Where “Start a conversation” goes. */
   contactHref?: string;
-  /** The question asked under the result. */
-  question?: string;
+  /** The question asked under the result, with a “Start a conversation” button. Pass null to leave both out. */
+  question?: string | null;
 }
 
 const n = (x: number) => Math.round(x).toLocaleString('en-GB');
@@ -103,10 +103,12 @@ export function CapacityCalculator({
           </p>
         </div>
       </div>
-      <div className="cj-calc__ask">
-        <p className="cj-calc__question">{question}</p>
-        <Button href={contactHref}>Start a conversation</Button>
-      </div>
+      {question !== null && (
+        <div className="cj-calc__ask">
+          <p className="cj-calc__question">{question}</p>
+          <Button href={contactHref}>Start a conversation</Button>
+        </div>
+      )}
       <p className="cj-calc__method">
         Method: gross hours = engineers × hours per week × working weeks. Days assume 7.5 hours. Redirected days = gross days × share. Value = gross
         hours × share × hourly cost, where hourly cost = annual cost ÷ (working weeks × 37.5).
