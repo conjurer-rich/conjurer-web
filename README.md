@@ -1,46 +1,34 @@
 # conjurersolutions.co.uk
 
----
+The website for Conjurer Solutions Ltd, built with [Astro](https://astro.build) and hosted on Netlify.
 
-The website for Conjurer Solutions Ltd
+## Setup
 
-## Development
+Use the Node version in `.nvmrc`, then install dependencies:
 
----
-
-### Setup environment
-
-Install Docker Desktop on Windows:
-
-```pwsh
-\$ winget install -e --id Docker.DockerDesktop
+```sh
+npm ci
 ```
 
-Install Docker Desktop on MacOS:
+## Day-to-day development
 
-```fish
-\$ brew install --cask docker
+```sh
+npm run dev       # local dev server
+npm run build     # build the site into dist/
+npm run preview   # serve the built site
 ```
 
-Ensure Ruby, Ruby Devkit and Jekyll gems are all installed. Also ensure you run the following to be sure the latest gems are installed.
+## Checks
 
-```pwsh
-bundle update
+These run in CI on every pull request (`.github/workflows/site-checks.yml`):
+
+```sh
+npm run check       # Astro and TypeScript type check
+npm test            # unit and build-output tests (needs a build first)
+npm run check:urls  # every old URL resolves in dist/ (needs a build first)
+npm run test:e2e    # browser and accessibility tests
 ```
 
-### Day-to-day Development
+## Deployment
 
-To run a server locally:
-
-```fish
-\$ docker compose up
-```
-
-Or open the project as a dev container and directly start the server:
-
-```fish
-\$ bundle exec jekyll serve
-```
-
-Configuration
-The Minimal Mistakes skin was customized by copying the original main.scss file to assets\css. Any changes to the theme's Sass variables must be made before the any @importlines.
+Netlify builds a deploy preview for each pull request and deploys `main` to production. Build settings and the 301 redirects for old URLs live in `netlify.toml`.
