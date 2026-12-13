@@ -1,7 +1,7 @@
 import React from 'react';
 
 export interface ScheduleTraceProps {
-  /** One array per week, one entry per working day: true is a consulting day, false a day the team works alone. */
+  /** One array per week, one entry per working day: true is a day on site, false a day the team works alone. */
   weeks?: boolean[][];
   /** Label for the dashed run after the last week. */
   continuesLabel?: string;
@@ -22,8 +22,8 @@ export function ScheduleTrace({
   weeks = DEFAULT_WEEKS,
   continuesLabel = 'Your team continues',
   reviewLabel = 'Weeks 4 to 6',
-  caption = 'fig. 01 · Indicative shape only. Filled nodes are consulting days with your team, open nodes are days your team works alone, and the ringed node is the outcome review.',
-  label = 'Schedule diagram: five consulting days spread across two working weeks, then the team continues alone, then an outcome review in weeks four to six',
+  caption = 'fig. 01 · Indicative shape only. Filled nodes are days on site with your team, open nodes are days your team works alone, and the ringed node is the outcome review.',
+  label = 'Schedule diagram: five days on site spread across two working weeks, then the team continues alone, then an outcome review in weeks four to six',
 }: ScheduleTraceProps): React.ReactElement {
   return (
     <figure className="cj-schedule">
@@ -32,9 +32,9 @@ export function ScheduleTrace({
           <div className="cj-schedule__part" key={w}>
             <span className="cj-schedule__label">Week {w + 1}</span>
             <div className="cj-schedule__days">
-              {days.map((consulting, d) => (
+              {days.map((onSite, d) => (
                 <React.Fragment key={d}>
-                  <span className={'cj-node cj-node--md cj-node--teal' + (consulting ? '' : ' cj-node--open')} />
+                  <span className={'cj-node cj-node--md cj-node--teal' + (onSite ? '' : ' cj-node--open')} />
                   <span className="cj-schedule__line" />
                 </React.Fragment>
               ))}

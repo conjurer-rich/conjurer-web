@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import { ROUTES } from '../../../lib/site';
 import type { Opportunity } from '../../../lib/opportunities';
 import CategoryChips from '../possible/CategoryChips.astro';
-import EvidenceBadge from '../possible/EvidenceBadge.astro';
 import SectionHeading from '../SectionHeading.astro';
 
 interface Props {
@@ -23,7 +22,6 @@ const { opportunity: o, image, alt, caption } = Astro.props;
         <CategoryChips categories={o.categories} />
         <SectionHeading id="h-top" level="h1" size="display">{o.title}</SectionHeading>
         <p class="opp-hero__question display-subhead">{o.question}</p>
-        <EvidenceBadge evidence={o.evidence} />
       </div>
       <figure class="opp-hero__figure">
         <Image class="opp-hero__photo" src={image} alt={alt} widths={[480, 760, 1134]} sizes="(min-width: 861px) 40vw, 100vw" loading="eager" />

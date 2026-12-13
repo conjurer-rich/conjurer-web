@@ -29,6 +29,15 @@ describe.each(PAGES)('%s', (path) => {
   });
 });
 
+describe.each([...PAGES, 'index.html', 'ai-engineering-accelerator/index.html'])('%s', (path) => {
+  it('does not name or link our own products', () => {
+    const html = read(path);
+    for (const product of ['fastflowtoolkit.com', 'Fast Flow Toolkit', 'leavewizard.com', 'LeaveWizard']) {
+      expect(html, product).not.toContain(product);
+    }
+  });
+});
+
 describe('contact page', () => {
   const html = read('contact/index.html');
   const form = html.slice(html.indexOf('<form'), html.indexOf('</form>'));
@@ -110,6 +119,11 @@ describe("what's possible library", () => {
   it('hides the category filter until its script runs', () => {
     expect(html).toMatch(/<div[^>]*data-filters[^>]*hidden/);
   });
+
+  it('shows no evidence labels or evidence key', () => {
+    expect(html).not.toContain('How we label evidence');
+    expect(html).not.toContain('Evidence:');
+  });
 });
 
 describe('opportunity 01 page', () => {
@@ -118,6 +132,10 @@ describe('opportunity 01 page', () => {
   it('links back to the library and marks it as the current section', () => {
     expect(html).toMatch(/href="\/whats-possible\/"[^>]*>[\s\S]{0,200}All opportunities/);
     expect(html).toMatch(/<a[^>]*href="\/whats-possible\/"[^>]*aria-current="page"/);
+  });
+
+  it('shows no evidence label', () => {
+    expect(html).not.toContain('Evidence:');
   });
 
   it('labels the image as illustrative', () => {

@@ -4,7 +4,6 @@ import { Button } from '../../conjurer';
 import { CONTACT_HREF } from '../../../lib/site';
 import { opportunityHref, type Opportunity } from '../../../lib/opportunities';
 import CategoryChips from './CategoryChips.astro';
-import EvidenceBadge from './EvidenceBadge.astro';
 import photo from '../../../assets/photos/engineer-circuit-board.jpg';
 
 interface Props {
@@ -43,7 +42,6 @@ const titleId = `opp-${o.number}`;
           <a class="cj-link" href={CONTACT_HREF}>Discuss this opportunity<span class="visually-hidden">: {o.title}</span></a>
         </>
       )}
-      <EvidenceBadge evidence={o.evidence} />
     </div>
   </div>
 </article>
