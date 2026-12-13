@@ -7,9 +7,9 @@ export interface EngagementSpecProps {
 }
 
 export const ACCELERATOR_SPEC: { label: string; value: string }[] = [
-  { label: 'Effort', value: 'Around five consulting days' },
+  { label: 'Time on site', value: 'About five days' },
   { label: 'Duration', value: 'Spread over two weeks' },
-  { label: 'Focus', value: 'One or two improvements' },
+  { label: 'Scope', value: 'Focused improvements' },
   { label: 'Setting', value: 'Your product, repository and bench' },
   { label: 'You keep', value: 'Working changes, owned by your team' },
   { label: 'Follow-up', value: 'Outcome review at four to six weeks' },
