@@ -99,7 +99,7 @@ export function CapacityCalculator({
           </div>
           <p className="cj-calc__note">
             <strong>Capacity value is not a cost saving.</strong> It is the cost of the engineering time that could go to products, customers and new
-            work. Actual results depend on your team, products and practices, and nothing here is guaranteed.
+            work. Actual results depend on your team, products and practices.
           </p>
         </div>
       </div>
