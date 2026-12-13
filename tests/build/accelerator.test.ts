@@ -50,6 +50,7 @@ describe('accelerator page build output', () => {
     expect(main).toContain('to find meaningful improvements, put them into practice');
     expect(main).toContain('and choose something worth doing now.');
     expect(main).toContain('Meaningful changes in place in your real engineering workflow.');
+    expect(main).toContain('It holds us to account, and it gives you a clear view of whether to go further.');
   });
 
   it('states the effort and the follow-up in the fixed wording', () => {
