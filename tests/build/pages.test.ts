@@ -38,6 +38,12 @@ describe('contact page', () => {
     expect(html).toContain('href="mailto:rich@conjurersolutions.co.uk"');
   });
 
+  it('embeds the Reclaim scheduling widget as written, not bundled', () => {
+    expect(html).toMatch(
+      /<div class="direct__booking"[^>]*>\s*<script src="https:\/\/meet\.reclaimai\.com\/scripts\/embed-scheduling-link\.0\.x\.x\.js" data-id="9d572ef6-550c-4e3e-8271-a028036dd26e" data-redirect="NONE"><\/script>\s*<\/div>/,
+    );
+  });
+
   it('registers the enquiry form with Netlify Forms, with a honeypot and a no-JavaScript confirmation page', () => {
     expect(form).toMatch(/<form[^>]*name="enquiry"[^>]*method="POST"[^>]*action="\/contact\/thank-you\/"[^>]*data-netlify="true"[^>]*netlify-honeypot="company-website"/);
     expect(form).toContain('<input type="hidden" name="form-name" value="enquiry"');
