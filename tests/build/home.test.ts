@@ -43,7 +43,12 @@ describe('homepage build output', () => {
     expect(html).toContain('id="about"');
     expect(html).toContain('Conjurer is led by Rich Allen');
     expect(html).toMatch(/<img\b[^>]*alt="Rich Allen"/);
-    expect(html).toContain('href="https://richallen.info"');
+    expect(html).toMatch(/<a\b[^>]*href="\/about\/#rich-allen"[^>]*>More about Rich<\/a>/);
+  });
+
+  it('describes our engineering experience in decades', () => {
+    expect(html).toContain('We have decades of experience building and shipping products ourselves');
+    expect(html).not.toContain('We have built and shipped products ourselves');
   });
 
   it('renders the calculator defaults on the server', () => {
@@ -82,7 +87,7 @@ describe('homepage build output', () => {
     const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
     const hrefs = [...main.matchAll(/<a\s[^>]*?href="([^"]*)"/g)].map((m) => m[1]);
     expect(hrefs.length).toBeGreaterThan(0);
-    const allowed = new Set(['/ai-engineering-accelerator/', '/contact', '#possible', 'https://richallen.info']);
+    const allowed = new Set(['/ai-engineering-accelerator/', '/contact', '#possible', '/about/#rich-allen']);
     for (const href of hrefs) {
       expect(allowed.has(href as string), `unexpected link: ${href}`).toBe(true);
     }

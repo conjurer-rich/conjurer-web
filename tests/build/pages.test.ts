@@ -86,6 +86,10 @@ describe('about page', () => {
     expect(html).toMatch(/<a[^>]*href="\/about\/"[^>]*aria-current="page"/);
   });
 
+  it('gives the founder section the anchor the homepage links to', () => {
+    expect(html).toMatch(/<section\b[^>]*id="rich-allen"[^>]*aria-labelledby="h-founder"/);
+  });
+
   it('introduces the founder with a described photo', () => {
     expect(html).toContain('Rich Allen');
     expect(html).toMatch(/<img[^>]*alt="[^"]+"/);
