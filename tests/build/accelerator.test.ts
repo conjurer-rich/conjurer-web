@@ -10,7 +10,7 @@ const HEADINGS = [
   'Two focused weeks on the engineering work that matters most.',
   'Who it’s for',
   'How the engagement works',
-  'Something working, not a slide deck.',
+  'Something working, not just a presentation.',
   'Your products, your standards, your decisions.',
   'Could the accelerator help your team?',
 ];
