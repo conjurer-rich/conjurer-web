@@ -40,6 +40,12 @@ describe('accelerator page build output', () => {
     expect(main).toContain('Some engineers use AI tools and some do not, and nobody has agreed how the team should.');
   });
 
+  it('sets out the engagement specification', () => {
+    for (const text of ['Time on site', 'About five days', 'Duration', 'Delivered over two weeks', 'Scope', 'Focused improvements', 'Follow-up', 'Review after 4 to 6 weeks']) {
+      expect(main, text).toContain(text);
+    }
+  });
+
   it('states the effort and the follow-up in the fixed wording', () => {
     expect(html).toMatch(/about five consulting days/i);
     expect(html).toMatch(/four to six weeks/i);
