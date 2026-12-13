@@ -2,19 +2,19 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/site/Section.astro';
 import SectionHeading from '../../components/site/SectionHeading.astro';
-import RuledList from '../../components/site/shared/RuledList.astro';
 import OppHero from '../../components/site/opportunity/OppHero.astro';
 import Workflows from '../../components/site/opportunity/Workflows.astro';
 import Outcomes from '../../components/site/opportunity/Outcomes.astro';
 import Demonstration from '../../components/site/opportunity/Demonstration.astro';
 import Related from '../../components/site/opportunity/Related.astro';
-import { Button, Eyebrow } from '../../components/conjurer';
-import { CONTACT_HREF } from '../../lib/site';
+import Familiar from '../../components/site/opportunity/Familiar.astro';
+import OppCta from '../../components/site/opportunity/OppCta.astro';
+import { Eyebrow } from '../../components/conjurer';
 import { OPPORTUNITIES, opportunityHref } from '../../lib/opportunities';
 import photo from '../../assets/photos/engineer-circuit-board.jpg';
 
 const opportunity = OPPORTUNITIES.find((o) => o.slug === 'develop-software-without-waiting-for-hardware')!;
-const related = ['03', '02'].map((n) => OPPORTUNITIES.find((o) => o.number === n)!);
+const related = ['06', '03', '02'].map((n) => OPPORTUNITIES.find((o) => o.number === n)!);
 
 const situations = [
   'Engineers regularly wait for access to test equipment.',
@@ -42,12 +42,7 @@ const outcomes = [
     caption="Illustrative image. The person and equipment shown are not a Conjurer customer."
   />
 
-  <Section labelledby="h-familiar" tone="light">
-    <div class="familiar">
-      <SectionHeading id="h-familiar">Sound familiar?</SectionHeading>
-      <RuledList items={situations} marker="open" label="Recognisable situations" />
-    </div>
-  </Section>
+  <Familiar situations={situations} />
 
   <Section labelledby="h-different">
     <div class="different">
@@ -83,39 +78,14 @@ const outcomes = [
 
   <Demonstration />
 
-  <Section labelledby="h-cta" tone="teal">
-    <div class="opp-cta">
-      <div class="opp-cta__text text-lead">
-        <SectionHeading id="h-cta">Could this work for your business?</SectionHeading>
-        <p>Let’s explore whether reducing hardware dependencies could make a meaningful difference to your engineering team.</p>
-      </div>
-      <Button href={CONTACT_HREF} variant="on-ink">Start a conversation</Button>
-    </div>
-  </Section>
+  <OppCta heading="Could this work for your business?">
+    <p>Let’s explore whether reducing hardware dependencies could make a meaningful difference to your engineering team.</p>
+  </OppCta>
 
   <Related related={related} />
 </BaseLayout>
 
 <style>
-  .familiar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-5) var(--space-8);
-  }
-  .familiar > :global(.heading) {
-    flex: 1 1 min(12em, 100%);
-  }
-  .familiar > :global(.ruled) {
-    flex: 2.2 1 min(26em, 100%);
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(16em, 100%), 1fr));
-    column-gap: var(--space-7);
-    border-top: 0;
-  }
-  .familiar > :global(.ruled li) {
-    border-top: var(--hairline) solid var(--rule);
-    border-bottom: 0;
-  }
   .different {
     display: flex;
     flex-wrap: wrap;
@@ -167,22 +137,5 @@ const outcomes = [
   }
   .why__body .why__lead {
     color: var(--paper);
-  }
-  .opp-cta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-5) var(--space-7);
-  }
-  .opp-cta__text {
-    flex: 1 1 min(24em, 100%);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-  .opp-cta__text p {
-    margin: 0;
-    max-width: 32em;
   }
 </style>

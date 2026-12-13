@@ -1,0 +1,42 @@
+---
+import { Button } from '../../conjurer';
+import { CONTACT_HREF } from '../../../lib/site';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+
+interface Props {
+  heading: string;
+}
+
+/** The opportunity page's one invitation: a heading, its copy as children, and a single button. */
+const { heading } = Astro.props;
+---
+<Section labelledby="h-cta" tone="teal">
+  <div class="opp-cta">
+    <div class="opp-cta__text text-lead">
+      <SectionHeading id="h-cta">{heading}</SectionHeading>
+      <slot />
+    </div>
+    <Button href={CONTACT_HREF} variant="on-ink">Start a conversation</Button>
+  </div>
+</Section>
+
+<style>
+  .opp-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5) var(--space-7);
+  }
+  .opp-cta__text {
+    flex: 1 1 min(24em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .opp-cta__text :global(p) {
+    margin: 0;
+    max-width: 32em;
+  }
+</style>

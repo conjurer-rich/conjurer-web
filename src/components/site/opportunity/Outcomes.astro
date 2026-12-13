@@ -2,12 +2,14 @@
 interface Props {
   outcomes: readonly { title: string; text: string }[];
   consideration: { title: string; text: string };
+  /** Two to a row at most, so four outcomes sit two by two on a wide screen. */
+  pairs?: boolean;
 }
 
-const { outcomes, consideration } = Astro.props;
+const { outcomes, consideration, pairs = false } = Astro.props;
 ---
 <div class="outcomes">
-  <ol class="outcomes__list">
+  <ol class:list={['outcomes__list', { 'outcomes__list--pairs': pairs }]}>
     {outcomes.map((o, i) => (
       <li>
         <span class="outcomes__num mono-figure" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -35,6 +37,9 @@ const { outcomes, consideration } = Astro.props;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(16em, 100%), 1fr));
     gap: var(--space-6) var(--space-7);
+  }
+  .outcomes__list--pairs {
+    grid-template-columns: repeat(auto-fit, minmax(min(max(16em, 40%), 100%), 1fr));
   }
   .outcomes__list li {
     display: flex;

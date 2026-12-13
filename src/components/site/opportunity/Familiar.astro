@@ -1,0 +1,56 @@
+---
+import RuledList from '../shared/RuledList.astro';
+import SectionHeading from '../SectionHeading.astro';
+import Section from '../Section.astro';
+
+interface Props {
+  situations: readonly string[];
+}
+
+/** "Sound familiar?": situations to recognise, with any child as a closing statement. */
+const { situations } = Astro.props;
+---
+<Section labelledby="h-familiar" tone="light">
+  <div class="familiar">
+    <SectionHeading id="h-familiar">Sound familiar?</SectionHeading>
+    <div class="familiar__body">
+      <RuledList items={situations} marker="open" label="Recognisable situations" />
+      {Astro.slots.has('default') && <div class="familiar__close"><slot /></div>}
+    </div>
+  </div>
+</Section>
+
+<style>
+  .familiar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5) var(--space-8);
+  }
+  .familiar > :global(.heading) {
+    flex: 1 1 min(12em, 100%);
+  }
+  .familiar__body {
+    flex: 2.2 1 min(26em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .familiar__body > :global(.ruled) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16em, 100%), 1fr));
+    column-gap: var(--space-7);
+    border-top: 0;
+  }
+  .familiar__body > :global(.ruled li) {
+    border-top: var(--hairline) solid var(--rule);
+    border-bottom: 0;
+  }
+  .familiar__close {
+    max-width: 36em;
+  }
+  .familiar__close :global(p) {
+    margin: 0;
+    font-size: 1.1em;
+    line-height: 1.6;
+  }
+</style>

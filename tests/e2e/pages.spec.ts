@@ -7,6 +7,7 @@ const PAGES = [
   '/ai-engineering-accelerator/',
   '/whats-possible/',
   '/whats-possible/develop-software-without-waiting-for-hardware/',
+  '/whats-possible/make-previously-unaffordable-engineering-improvements-possible/',
   '/our-approach/',
   '/about/',
   '/contact',
@@ -190,5 +191,43 @@ test('the demonstration verifies both implementations', async ({ page }) => {
   await expect(page.getByText('improved implementation · 4 of 4 passed')).toBeVisible();
   await toggle.click();
   await expect(page.locator('#demo-panel')).toBeHidden();
+  await expect(toggle).toBeFocused();
+});
+
+test('the viability calculator compares the two scenarios and handles bad input', async ({ page }) => {
+  await page.goto('/whats-possible/make-previously-unaffordable-engineering-improvements-possible/');
+  const toggle = page.locator('button[aria-controls="viability-panel"]');
+  await expect(toggle).toHaveText('Explore the calculator');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  const panel = page.locator('#viability-panel');
+  await expect(panel.getByText('This is an illustrative scenario, not a forecast.', { exact: false })).toBeVisible();
+  const cell = (row: string, col: number) => panel.locator(`[data-row="${row}"] td`).nth(col);
+  await expect(cell('investment', 0)).toHaveText('£13,500');
+  await expect(cell('investment', 1)).toHaveText('£5,400');
+  await expect(cell('annual', 0)).toHaveText('£10,650');
+  await expect(cell('annual', 1)).toHaveText('£10,650');
+  await expect(cell('payback', 0)).toHaveText('15.2 months');
+  await expect(cell('payback', 1)).toHaveText('6.1 months');
+
+  const revised = panel.getByLabel('Revised estimated implementation effort');
+  await revised.fill('6');
+  await expect(cell('investment', 1)).toHaveText('£2,700');
+  await expect(cell('payback', 1)).toHaveText('3.0 months');
+
+  await revised.fill('-2');
+  await expect(revised).toHaveAttribute('aria-invalid', 'true');
+  await expect(panel.locator('#calc-revisedDays-error')).toHaveText('Enter zero or a positive number.');
+  await expect(panel.locator('#calc-revisedDays-error')).toBeVisible();
+  await expect(cell('payback', 1)).toHaveText('—');
+  await revised.fill('12');
+  await expect(revised).not.toHaveAttribute('aria-invalid', 'true');
+
+  await panel.getByLabel('Annual maintenance effort').fill('40');
+  await expect(cell('payback', 0)).toHaveText('Not recovered');
+  await expect(panel.getByText('does not recover its cost through the modelled capacity benefits', { exact: false })).toBeVisible();
+
+  await toggle.click();
+  await expect(panel).toBeHidden();
   await expect(toggle).toBeFocused();
 });
