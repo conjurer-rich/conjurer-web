@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/site/Section.astro';
+import SectionHeading from '../../components/site/SectionHeading.astro';
+import { ROUTES } from '../../lib/site';
+---
+{/* Netlify Forms lands here when the enquiry form is sent without JavaScript. */}
+<BaseLayout
+  title="Thank you"
+  description="Thank you for getting in touch with Conjurer."
+  path={`${ROUTES.contact}/thank-you/`}
+  noindex
+>
+  <Section labelledby="h-top">
+    <div class="thanks">
+      <SectionHeading id="h-top" level="h1" size="display">Thank you for getting in touch.</SectionHeading>
+      <p class="thanks__text">We’re looking forward to hearing more about your business and exploring what might be possible. We’ll be in touch to arrange a conversation.</p>
+      <p><a class="cj-link" href="/">Back to the homepage</a></p>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .thanks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: 40em;
+  }
+  .thanks p {
+    margin: 0;
+  }
+  .thanks__text {
+    font-size: 1.2em;
+    line-height: 1.55;
+  }
+</style>

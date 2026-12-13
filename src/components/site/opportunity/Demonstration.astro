@@ -1,0 +1,626 @@
+---
+import { IMPLEMENTATIONS, SCENARIOS, verify } from '../../../lib/virtual-instrument';
+
+const initial = verify(0, 'basic');
+---
+{/* The demonstration needs JavaScript, so without it the whole section stays hidden. */}
+<section class="demo" aria-labelledby="h-demo" data-demo hidden>
+  <div class="demo__inner">
+    <div class="demo__preview">
+      <div class="demo__mini" aria-hidden="true">
+        <div class="demo__mini-head"><span>Virtual instrument</span><span class="demo__mini-ready">Ready</span></div>
+        <div class="demo__mini-screen">23.6<small>units</small></div>
+        <p>application → MEAS?<br /><span>instrument → MEAS:23.6</span></p>
+      </div>
+      <div class="demo__intro">
+        <p class="demo__kicker">See the idea in action · optional</p>
+        <h2 id="h-demo" class="demo__title">Virtual instrument demonstration</h2>
+        <p>Choose how a fictional measuring instrument behaves, then see how two versions of an application respond. An illustration of the idea, not a customer result.</p>
+        <button class="demo__toggle" type="button" aria-expanded="false" aria-controls="demo-panel" data-demo-toggle>Explore the demonstration</button>
+      </div>
+    </div>
+
+    <div class="demo__open" id="demo-panel" data-demo-panel hidden>
+      <div class="demo__panel">
+        <div class="demo__bar"><span>Illustrative demonstration · Virtual device testing</span><span>Fictional instrument · valid range 0 to 100 units</span></div>
+        <div class="demo__body">
+          <div class="demo__controls">
+            <fieldset>
+              <legend>1 · Device behaviour</legend>
+              {SCENARIOS.map((s, i) => (
+                <label class="demo__option">
+                  <input type="radio" name="demo-scenario" value={i} checked={i === 0} />
+                  <span><span class="demo__option-label">{s.label}</span><span class="demo__option-note">{s.note}</span></span>
+                </label>
+              ))}
+            </fieldset>
+            <fieldset>
+              <legend>2 · Application implementation</legend>
+              {IMPLEMENTATIONS.map((m, i) => (
+                <label class="demo__option">
+                  <input type="radio" name="demo-impl" value={m.id} checked={i === 0} />
+                  <span><span class="demo__option-label">{m.label}</span><span class="demo__option-note">{m.note}</span></span>
+                </label>
+              ))}
+            </fieldset>
+            <div class="demo__run">
+              <button class="cj-btn cj-btn--primary" type="button" data-run>Run verification</button>
+              <button class="cj-btn cj-btn--secondary" type="button" data-run-all>Run all scenarios</button>
+            </div>
+          </div>
+
+          <div class="demo__results">
+            <div class="demo__rig">
+              <div class="demo__app">
+                <p class="demo__rig-label">Engineering application · <span data-impl-short>basic</span></p>
+                <div class="demo__app-screen">
+                  <p class="demo__app-head">Measurement</p>
+                  <p class="demo__app-value" data-app-display>—</p>
+                  <p class="demo__app-status" data-app-status>Run a verification to see the result</p>
+                </div>
+              </div>
+              <div class="demo__messages">
+                <p class="demo__rig-label">Messages</p>
+                <p class="demo__msg-none" data-msg-none>No test run yet</p>
+                <p class="demo__msg demo__msg--out" data-msg-out hidden>application asks: MEAS? →</p>
+                <p class="demo__msg demo__msg--in" data-msg-in hidden></p>
+              </div>
+              <div class="demo__instrument">
+                <p class="demo__rig-label">Virtual instrument</p>
+                <div class="demo__device">
+                  <p class="demo__device-name">VM-100 · 0 to 100 units</p>
+                  <p class="demo__device-screen" data-instrument>READY</p>
+                  <div class="demo__device-foot" aria-hidden="true"><span></span><span></span><i></i><b data-led></b></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo__verdict" aria-live="polite">
+              <div class="demo__compare">
+                <div><p class="demo__rig-label">Expected behaviour</p><p data-expected>{initial.expected}</p></div>
+                <div><p class="demo__rig-label">Actual behaviour</p><p data-actual>Not run yet</p></div>
+              </div>
+              <p class="demo__result" data-result-wrap><span class="demo__result-mark" data-mark aria-hidden="true">○</span> <strong data-verdict>Not run yet</strong> <span class="demo__result-why" data-explain>Choose a device behaviour and an implementation, then run the verification.</span></p>
+            </div>
+
+            <div class="demo__report" data-report hidden>
+              <table>
+                <caption>Test report · <span data-report-summary></span></caption>
+                <thead><tr><th scope="col">Scenario</th><th scope="col">Expected</th><th scope="col">Actual</th><th scope="col">Result</th></tr></thead>
+                <tbody data-report-rows></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="demo__note">This is a simplified educational simulation of a fictional instrument. It illustrates the principles of virtual device testing, not the verification of a real product or a measured customer outcome.</p>
+      <button class="demo__toggle" type="button" data-demo-close>Close the demonstration</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { SCENARIOS, explain, report, verify, type Implementation } from '../../../lib/virtual-instrument';
+
+  const demo = document.querySelector<HTMLElement>('[data-demo]');
+  if (demo) {
+    demo.hidden = false;
+    const $ = <T extends HTMLElement = HTMLElement>(sel: string) => demo.querySelector<T>(sel)!;
+    const toggle = $<HTMLButtonElement>('[data-demo-toggle]');
+    const panel = $('[data-demo-panel]');
+
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Close the demonstration' : 'Explore the demonstration';
+      if (!open) toggle.focus();
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    $('[data-demo-close]').addEventListener('click', () => setOpen(false));
+
+    const scenario = () => Number(demo.querySelector<HTMLInputElement>('input[name="demo-scenario"]:checked')!.value);
+    const impl = () => demo.querySelector<HTMLInputElement>('input[name="demo-impl"]:checked')!.value as Implementation;
+
+    const reset = () => {
+      $('[data-app-display]').textContent = '—';
+      $('[data-app-status]').textContent = 'Run a verification to see the result';
+      $('[data-msg-none]').hidden = false;
+      $('[data-msg-out]').hidden = true;
+      $('[data-msg-in]').hidden = true;
+      $('[data-instrument]').textContent = 'READY';
+      $('[data-led]').classList.remove('is-fault');
+      $('[data-expected]').textContent = verify(scenario(), impl()).expected;
+      $('[data-actual]').textContent = 'Not run yet';
+      $('[data-mark]').textContent = '○';
+      $('[data-verdict]').textContent = 'Not run yet';
+      $('[data-explain]').textContent = 'Choose a device behaviour and an implementation, then run the verification.';
+      $('[data-result-wrap]').className = 'demo__result';
+    };
+
+    const run = () => {
+      const sc = scenario();
+      const v = verify(sc, impl());
+      $('[data-impl-short]').textContent = impl();
+      $('[data-app-display]').textContent = v.outcome.display;
+      $('[data-app-status]').textContent = v.outcome.status;
+      $('[data-msg-none]').hidden = true;
+      $('[data-msg-out]').hidden = false;
+      const reply = $('[data-msg-in]');
+      reply.hidden = false;
+      reply.textContent = v.response === null ? '← instrument: no response' : `← instrument replies: ${v.response}`;
+      reply.classList.toggle('is-silent', v.response === null);
+      $('[data-instrument]').textContent = SCENARIOS[sc]!.display || '— —';
+      $('[data-led]').classList.toggle('is-fault', v.response === null);
+      $('[data-expected]').textContent = v.expected;
+      $('[data-actual]').textContent = `${v.outcome.display} (${v.outcome.status.toLowerCase()})`;
+      $('[data-mark]').textContent = v.pass ? '✓' : '✕';
+      $('[data-verdict]').textContent = v.pass ? 'Verification passed' : 'Verification failed';
+      $('[data-explain]').textContent = explain(v);
+      $('[data-result-wrap]').className = `demo__result ${v.pass ? 'is-pass' : 'is-fail'}`;
+    };
+
+    const runAll = () => {
+      run();
+      const r = report(impl());
+      $('[data-report-summary]').textContent = r.summary;
+      const body = $('[data-report-rows]');
+      body.replaceChildren(
+        ...r.rows.map((row) => {
+          const tr = document.createElement('tr');
+          const cells = [row.name, row.expected, row.actual, `${row.pass ? '✓ Pass' : '✕ Fail'}`];
+          cells.forEach((text, i) => {
+            const cell = document.createElement(i === 0 ? 'th' : 'td');
+            if (i === 0) cell.setAttribute('scope', 'row');
+            if (i === 3) cell.className = row.pass ? 'is-pass' : 'is-fail';
+            cell.textContent = text;
+            tr.append(cell);
+          });
+          return tr;
+        }),
+      );
+      $('[data-report]').hidden = false;
+    };
+
+    demo.addEventListener('change', (event) => {
+      const target = event.target as HTMLInputElement;
+      if (target.name === 'demo-impl') {
+        $('[data-impl-short]').textContent = impl();
+        $('[data-report]').hidden = true;
+      }
+      reset();
+    });
+    $('[data-run]').addEventListener('click', run);
+    $('[data-run-all]').addEventListener('click', runAll);
+  }
+</script>
+
+<style>
+  .demo {
+    padding: var(--space-7) var(--space-5);
+    background: var(--paper);
+  }
+  .demo[hidden],
+  .demo [hidden] {
+    display: none !important;
+  }
+  .demo__inner {
+    max-width: var(--measure);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .demo__preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5) var(--space-7);
+    padding: var(--space-5);
+    background: var(--paper-light);
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-md);
+  }
+  .demo__mini {
+    flex: 1 1 min(18em, 100%);
+    max-width: 28em;
+    padding: var(--space-4) var(--space-5);
+    background: var(--ink);
+    color: var(--on-ink);
+    border-radius: var(--radius-sm);
+    font: 400 12px/1.6 var(--font-mono);
+  }
+  .demo__mini-head {
+    display: flex;
+    justify-content: space-between;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .demo__mini-ready::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--teal-heritage);
+  }
+  .demo__mini-screen {
+    margin: var(--space-3) 0;
+    padding: var(--space-3) var(--space-4);
+    border: var(--hairline) solid var(--rule-ink);
+    border-radius: var(--radius-sm);
+    font-size: 36px;
+    line-height: 1.1;
+    color: var(--teal-pale);
+  }
+  .demo__mini-screen small {
+    margin-left: 8px;
+    font-size: 12px;
+    color: var(--on-ink);
+  }
+  .demo__mini p {
+    margin: 0;
+  }
+  .demo__mini p span {
+    color: var(--teal-pale);
+  }
+  .demo__intro {
+    flex: 1.3 1 min(22em, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  .demo__intro p {
+    margin: 0;
+    max-width: 36em;
+  }
+  .demo__kicker {
+    font: 400 12px/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+  }
+  .demo__title {
+    margin: 0;
+    font: 600 clamp(1.5em, 2.6vw, 2.1em) / 1.15 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .demo__toggle {
+    margin-top: var(--space-2);
+    min-height: 44px;
+    padding: 10px 24px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--ink);
+    font: 600 16px/1.2 var(--font-body);
+    cursor: pointer;
+    align-self: flex-start;
+  }
+  .demo__toggle:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .demo__toggle:focus-visible,
+  .demo__option:focus-within {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .demo__open {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .demo__panel {
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-sm);
+    background: var(--paper-light);
+    overflow: hidden;
+  }
+  .demo__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    background: var(--ink);
+    color: var(--paper);
+    font: 400 12px/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .demo__body {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .demo__controls {
+    flex: 1 1 min(20em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    border-right: var(--hairline) solid var(--rule);
+  }
+  .demo__controls fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .demo__controls legend {
+    margin-bottom: var(--space-2);
+    padding: 0;
+    font: 400 12px/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+  }
+  .demo__option {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    background: var(--paper-light);
+    cursor: pointer;
+  }
+  .demo__option:has(input:checked) {
+    border-color: var(--ink);
+    background: var(--paper);
+  }
+  .demo__option input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    accent-color: var(--teal-deep);
+  }
+  .demo__option input:focus-visible {
+    outline: none;
+  }
+  .demo__option-label {
+    display: block;
+    font-weight: 600;
+  }
+  .demo__option-note {
+    display: block;
+    font: 400 12px/1.5 var(--font-mono);
+    color: var(--slate);
+  }
+  .demo__run {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .demo__results {
+    flex: 2 1 min(30em, 100%);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+  .demo__rig {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(11em, 100%), 1fr));
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--ink);
+    color: var(--on-ink);
+    border-radius: var(--radius-sm);
+  }
+  .demo__rig p {
+    margin: 0;
+  }
+  .demo__rig-label {
+    font: 400 12px/1.4 var(--font-mono);
+    margin-bottom: var(--space-2) !important;
+  }
+  .demo__verdict .demo__rig-label,
+  .demo__results > .demo__verdict p.demo__rig-label {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .demo__app-screen {
+    background: var(--paper-light);
+    color: var(--ink);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .demo__app-head {
+    padding: 4px 10px;
+    background: var(--sand);
+    font: 400 11px/1.6 var(--font-mono);
+  }
+  .demo__app-value {
+    padding: var(--space-2) 10px 0;
+    font: 400 26px/1.2 var(--font-mono);
+    overflow-wrap: anywhere;
+  }
+  .demo__app-status {
+    padding: 2px 10px var(--space-3);
+    font-size: 13px;
+    color: var(--slate);
+  }
+  .demo__messages {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font: 400 12px/1.5 var(--font-mono);
+  }
+  .demo__msg {
+    padding: 4px 8px;
+    border-radius: 3px;
+  }
+  .demo__msg--out {
+    background: var(--teal-pale);
+    color: var(--ink);
+    align-self: flex-start;
+  }
+  .demo__msg--in {
+    border: 1px solid var(--teal-pale);
+    color: var(--teal-pale);
+    align-self: flex-end;
+  }
+  .demo__msg--in.is-silent {
+    border-style: dashed;
+    color: var(--on-ink);
+  }
+  .demo__device {
+    padding: var(--space-3);
+    border: 1px solid var(--teal-heritage);
+    border-radius: var(--radius-sm);
+  }
+  .demo__device-name {
+    font: 400 11px/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .demo__device-screen {
+    margin: var(--space-2) 0 !important;
+    padding: var(--space-2) var(--space-3);
+    background: #112f2c;
+    border-radius: 3px;
+    font: 400 26px/1.2 var(--font-mono);
+    color: var(--teal-pale);
+    overflow-wrap: anywhere;
+  }
+  .demo__device-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .demo__device-foot span {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--on-ink);
+    border-radius: 50%;
+  }
+  .demo__device-foot i {
+    flex: 1;
+    height: 1px;
+    background: var(--teal-heritage);
+  }
+  .demo__device-foot b {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--teal-heritage);
+  }
+  .demo__device-foot b.is-fault {
+    background: var(--copper);
+  }
+  .demo__verdict {
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+  }
+  .demo__compare {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14em, 100%), 1fr));
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .demo__compare > div {
+    padding: var(--space-4);
+  }
+  .demo__compare > div + div {
+    border-left: var(--hairline) solid var(--rule);
+  }
+  .demo__compare p {
+    margin: 0;
+  }
+  .demo__compare p + p {
+    font-weight: 500;
+  }
+  .demo__result {
+    margin: 0;
+    padding: var(--space-4);
+    color: var(--slate);
+  }
+  .demo__result strong {
+    font: 600 1.2em var(--font-display);
+    color: var(--ink);
+  }
+  .demo__result-mark {
+    font-weight: 700;
+  }
+  .demo__result.is-pass .demo__result-mark,
+  .demo__result.is-pass strong {
+    color: var(--teal-deep);
+  }
+  .demo__result.is-fail .demo__result-mark,
+  .demo__result.is-fail strong {
+    color: var(--copper-text);
+  }
+  .demo__report {
+    overflow-x: auto;
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+  }
+  .demo__report table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92em;
+  }
+  .demo__report caption {
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    font: 400 12px/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--slate);
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  /* Body rows are built by the script, so they carry no scoped attribute. */
+  .demo__report :global(th),
+  .demo__report :global(td) {
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    vertical-align: top;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .demo__report thead th {
+    font: 400 12px/1.4 var(--font-mono);
+    color: var(--slate);
+  }
+  .demo__report :global(tbody th) {
+    font-weight: 600;
+  }
+  .demo__report :global(.is-pass),
+  .demo__report :global(.is-fail) {
+    white-space: nowrap;
+  }
+  .demo__report :global(.is-pass) {
+    color: var(--teal-deep);
+    font-weight: 600;
+  }
+  .demo__report :global(.is-fail) {
+    color: var(--copper-text);
+    font-weight: 600;
+  }
+  .demo__note {
+    margin: 0;
+    max-width: 52em;
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--copper);
+    color: var(--slate);
+    font-size: 0.95em;
+  }
+  @media (max-width: 860px) {
+    .demo__controls {
+      border-right: 0;
+      border-bottom: var(--hairline) solid var(--rule);
+    }
+  }
+  @media (min-width: 861px) {
+    .demo {
+      padding: var(--space-8) var(--gutter);
+    }
+  }
+</style>

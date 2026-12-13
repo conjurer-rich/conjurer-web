@@ -1,0 +1,48 @@
+---
+import Section from '../Section.astro';
+import SplitHead from '../shared/SplitHead.astro';
+import RuledList from '../shared/RuledList.astro';
+
+const ruledOut = [
+  'A simulator that would take too long to develop.',
+  'A legacy product that would cost too much to modernise.',
+  'A repetitive process that has never justified the investment in automation.',
+];
+---
+<Section labelledby="h-wider" tone="ink">
+  <SplitHead id="h-wider" eyebrow="A wider perspective">
+    <Fragment slot="heading">What if the things you’ve ruled out are worth reconsidering?</Fragment>
+    <div class="wider">
+      <p class="wider__intro">Engineering businesses accumulate years of decisions about what is and isn’t commercially viable.</p>
+      <RuledList items={ruledOut} marker="open" size="large" label="Decisions often ruled out" />
+      <p>Those decisions may have been entirely reasonable when they were made.</p>
+      <p>But AI is changing the economics of engineering improvement.</p>
+      <p class="wider__close">Perhaps it’s time to revisit some of them.</p>
+    </div>
+  </SplitHead>
+</Section>
+
+<style>
+  .wider {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    color: var(--on-ink);
+  }
+  .wider p {
+    margin: 0 !important;
+  }
+  .wider__intro {
+    font-size: 1.15em;
+    line-height: 1.55;
+  }
+  .wider :global(.ruled) {
+    color: var(--paper);
+  }
+  .wider__close {
+    margin-top: var(--space-2) !important;
+    font: 600 clamp(1.3em, 2.2vw, 1.75em) / 1.25 var(--font-display);
+    letter-spacing: -0.015em;
+    color: var(--paper);
+  }
+</style>

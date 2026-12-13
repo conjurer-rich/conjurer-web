@@ -1,0 +1,325 @@
+---
+import { ENQUIRY_FORM_NAME } from '../../../lib/enquiry';
+import { ROUTES } from '../../../lib/site';
+
+const fields = [
+  { id: 'name', label: 'Your name', type: 'text', autocomplete: 'name' },
+  { id: 'company', label: 'Company name', type: 'text', autocomplete: 'organization' },
+  { id: 'email', label: 'Work email', type: 'email', autocomplete: 'email' },
+] as const;
+---
+<div class="enquiry" data-enquiry>
+  <form
+    class="enquiry__form"
+    name={ENQUIRY_FORM_NAME}
+    method="POST"
+    action={`${ROUTES.contact}/thank-you/`}
+    data-netlify="true"
+    netlify-honeypot="company-website"
+    aria-labelledby="h-form"
+  >
+    <h2 id="h-form" class="enquiry__title">Start a conversation</h2>
+    <input type="hidden" name="form-name" value={ENQUIRY_FORM_NAME} />
+    <p class="enquiry__trap">
+      <label>Leave this empty if you are a person: <input name="company-website" tabindex="-1" autocomplete="off" /></label>
+    </p>
+
+    <div class="enquiry__alert" role="alert" data-failure hidden>
+      <p class="enquiry__alert-title">Sorry, we couldn’t send your enquiry.</p>
+      <p>Your details are still here. Please try again in a moment.</p>
+    </div>
+    <p class="enquiry__summary" role="alert" data-summary hidden></p>
+
+    {fields.map((f) => (
+      <div class="enquiry__field">
+        <div class="enquiry__label-row">
+          <label for={`f-${f.id}`}>{f.label}</label>
+          <span class="enquiry__need" aria-hidden="true">required</span>
+        </div>
+        <input id={`f-${f.id}`} name={f.id} type={f.type} autocomplete={f.autocomplete} required spellcheck={f.type === 'email' ? 'false' : undefined} />
+        <p class="enquiry__error" id={`e-${f.id}`} data-error={f.id} hidden></p>
+      </div>
+    ))}
+
+    <div class="enquiry__field">
+      <div class="enquiry__label-row">
+        <label for="f-message">What would you like to explore?</label>
+        <span class="enquiry__need">optional</span>
+      </div>
+      <textarea id="f-message" name="message" rows="5" placeholder="An engineering challenge, an idea you’ve been considering, or simply curiosity about what’s possible..."></textarea>
+    </div>
+
+    <p class="enquiry__privacy">We’ll only use your information to respond to your enquiry. Please don’t include confidential or commercially sensitive information. <a href="/privacy-policy/">Privacy notice</a></p>
+
+    <button class="cj-btn cj-btn--primary enquiry__send" type="submit" data-send>
+      <span class="enquiry__spinner" aria-hidden="true"></span>
+      <span data-send-label>Send enquiry</span>
+    </button>
+  </form>
+
+  <div class="enquiry__sent" data-sent hidden>
+    <span class="enquiry__tick" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </span>
+    <h2 id="h-sent" class="enquiry__sent-title" tabindex="-1">Thank you for getting in touch.</h2>
+    <p>We’re looking forward to hearing more about your business and exploring what might be possible. We’ll be in touch to arrange a conversation.</p>
+  </div>
+</div>
+
+<script>
+  import { REQUIRED_FIELDS, checkEnquiry, encodeEnquiry, errorSummary, type EnquiryValues } from '../../../lib/enquiry';
+
+  const root = document.querySelector<HTMLElement>('[data-enquiry]');
+  const form = root?.querySelector<HTMLFormElement>('form');
+  if (root && form) {
+    // With the script running, validation is ours: messages next to each field, nothing cleared.
+    form.noValidate = true;
+    const summary = root.querySelector<HTMLElement>('[data-summary]')!;
+    const failure = root.querySelector<HTMLElement>('[data-failure]')!;
+    const sent = root.querySelector<HTMLElement>('[data-sent]')!;
+    const send = root.querySelector<HTMLButtonElement>('[data-send]')!;
+    const sendLabel = root.querySelector<HTMLElement>('[data-send-label]')!;
+    const input = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
+    let sending = false;
+
+    const values = (): EnquiryValues => ({
+      name: input('name').value,
+      company: input('company').value,
+      email: input('email').value,
+      message: input('message').value,
+    });
+
+    const showError = (field: string, message: string | undefined) => {
+      const el = input(field);
+      const note = root.querySelector<HTMLElement>(`[data-error="${field}"]`)!;
+      note.textContent = message ? `Error: ${message}` : '';
+      note.hidden = !message;
+      el.setAttribute('aria-invalid', message ? 'true' : 'false');
+      if (message) el.setAttribute('aria-describedby', note.id);
+      else el.removeAttribute('aria-describedby');
+    };
+
+    const setSending = (on: boolean) => {
+      sending = on;
+      send.setAttribute('aria-disabled', String(on));
+      send.classList.toggle('is-sending', on);
+      sendLabel.textContent = on ? 'Sending…' : 'Send enquiry';
+    };
+
+    // Correcting a field clears its message; editing after a failure clears the failure.
+    form.addEventListener('input', (event) => {
+      const target = event.target as HTMLInputElement;
+      if ((REQUIRED_FIELDS as readonly string[]).includes(target.name)) showError(target.name, undefined);
+      const left = REQUIRED_FIELDS.filter((f) => input(f).getAttribute('aria-invalid') === 'true').length;
+      if (left === 0) summary.hidden = true;
+      else summary.textContent = errorSummary(left);
+      failure.hidden = true;
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (sending) return;
+      if (input('company-website').value) return;
+      const current = values();
+      const errors = checkEnquiry(current);
+      REQUIRED_FIELDS.forEach((f) => showError(f, errors[f]));
+      const bad = REQUIRED_FIELDS.filter((f) => errors[f]);
+      failure.hidden = true;
+      if (bad.length) {
+        summary.textContent = errorSummary(bad.length);
+        summary.hidden = false;
+        input(bad[0]!).focus();
+        return;
+      }
+      summary.hidden = true;
+      setSending(true);
+      try {
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: encodeEnquiry(current),
+        });
+        if (!response.ok) throw new Error(`Enquiry not accepted: ${response.status}`);
+        form.hidden = true;
+        sent.hidden = false;
+        sent.querySelector<HTMLElement>('#h-sent')!.focus();
+      } catch {
+        failure.hidden = false;
+      } finally {
+        setSending(false);
+      }
+    });
+  }
+</script>
+
+<style>
+  .enquiry {
+    padding: var(--space-5);
+    background: var(--paper-light);
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-md);
+  }
+  .enquiry__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .enquiry__title {
+    margin: 0;
+    font: 600 clamp(1.5em, 2.4vw, 2em) / 1.2 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .enquiry__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .enquiry__alert {
+    padding: var(--space-4);
+    border: 2px solid var(--copper-text);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+  }
+  .enquiry__alert p {
+    margin: 0;
+  }
+  .enquiry__alert-title {
+    font-weight: 600;
+    color: var(--copper-text);
+    margin-bottom: var(--space-2) !important;
+  }
+  .enquiry__summary {
+    margin: 0;
+    font-weight: 600;
+    color: var(--copper-text);
+  }
+  .enquiry__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .enquiry__label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+  .enquiry__label-row label {
+    font-weight: 600;
+  }
+  .enquiry__need {
+    font: 400 12px/1.4 var(--font-mono);
+    color: var(--slate);
+  }
+  .enquiry input:not([type='hidden']),
+  .enquiry textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-sm);
+    background: var(--paper-light);
+    color: var(--ink);
+    font: 400 17px/1.4 var(--font-body);
+  }
+  .enquiry textarea {
+    resize: vertical;
+  }
+  .enquiry textarea::placeholder {
+    color: var(--slate);
+  }
+  .enquiry input:focus-visible,
+  .enquiry textarea:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .enquiry [aria-invalid='true'] {
+    border: 2px solid var(--copper-text);
+  }
+  .enquiry__error {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.92em;
+    color: var(--copper-text);
+  }
+  .enquiry__privacy {
+    margin: 0;
+    font-size: 0.92em;
+    color: var(--slate);
+  }
+  .enquiry__privacy a {
+    color: var(--teal-deep);
+    text-underline-offset: 3px;
+  }
+  .enquiry__send {
+    align-self: flex-start;
+    gap: var(--space-3);
+  }
+  .enquiry__spinner {
+    display: none;
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: enquiry-spin 0.8s linear infinite;
+  }
+  .enquiry__send.is-sending {
+    opacity: 0.75;
+    cursor: progress;
+  }
+  .enquiry__send.is-sending .enquiry__spinner {
+    display: inline-block;
+  }
+  @keyframes enquiry-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .enquiry__spinner {
+      animation: none;
+    }
+  }
+  .enquiry__sent {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .enquiry [hidden],
+  .enquiry[hidden] {
+    display: none !important;
+  }
+  .enquiry__tick {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--teal-deep);
+    color: var(--paper);
+  }
+  .enquiry__sent-title {
+    margin: 0;
+    font: 600 clamp(1.8em, 3.4vw, 2.6em) / 1.1 var(--font-display);
+    letter-spacing: -0.025em;
+  }
+  .enquiry__sent-title:focus {
+    outline: none;
+  }
+  .enquiry__sent p {
+    margin: 0;
+    font-size: 1.1em;
+    line-height: 1.55;
+  }
+  @media (min-width: 861px) {
+    .enquiry {
+      padding: var(--space-6);
+    }
+  }
+</style>

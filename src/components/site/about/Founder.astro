@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import { Eyebrow } from '../../conjurer';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+import richAllen from '../../../assets/photos/rich-allen.png';
+---
+<Section labelledby="h-founder">
+  <div class="founder">
+    <Image class="founder__photo" src={richAllen} alt="Rich Allen, founder of Conjurer" width={460} widths={[300, 460, 892]} sizes="(min-width: 861px) 460px, 100vw" />
+    <div class="founder__text">
+      <Eyebrow>Meet our founder</Eyebrow>
+      <div class="founder__name">
+        <SectionHeading id="h-founder">Rich Allen</SectionHeading>
+        <p class="founder__role">Founder and engineering practitioner</p>
+      </div>
+      <p class="founder__lead">With a background in microelectronics and computing and more than 20 years of engineering experience, Rich understands the realities of developing products and running technology businesses.</p>
+      <p class="founder__more">His experience spans hands-on software development, technical leadership, product development and helping organisations improve how their engineering teams work.</p>
+      <ul class="founder__creds" aria-label="Background">
+        <li>Degree in microelectronics and computing.</li>
+        <li>Founder and CTO experience.</li>
+        <li>Author of <cite>User Needs Mapping: Aligning Teams Around What Matters</cite>.</li>
+        <li>Team Topologies Valued Practitioner.</li>
+        <li>Active AI-assisted engineering practitioner.</li>
+      </ul>
+      <ul class="founder__links">
+        <li><a class="cj-link" href="https://richallen.info">richallen.info</a> — further professional background</li>
+        <li><a class="cj-link" href="https://userneedsmapping.com">userneedsmapping.com</a> — the published book</li>
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .founder {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-6) var(--space-8);
+  }
+  .founder__photo {
+    flex: 0 1 min(28em, 100%);
+    width: min(28em, 100%);
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    background: var(--sand);
+  }
+  .founder__text {
+    flex: 1 1 min(24em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 40em;
+  }
+  .founder__name {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .founder__role {
+    margin: 0;
+    font: 400 14px/1.4 var(--font-mono);
+    color: var(--slate);
+  }
+  .founder__lead {
+    margin: 0;
+    font-size: 1.2em;
+    line-height: 1.5;
+  }
+  .founder__more {
+    margin: 0;
+    color: var(--slate);
+    line-height: 1.65;
+  }
+  .founder__creds {
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .founder__creds li {
+    position: relative;
+    padding: var(--space-3) 0 var(--space-3) 1.4em;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .founder__creds li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(var(--space-3) + 0.8em - 4px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal-deep);
+  }
+  .founder__links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    color: var(--slate);
+  }
+  .founder__links .cj-link {
+    font-weight: 500;
+    text-underline-offset: 3px;
+  }
+</style>

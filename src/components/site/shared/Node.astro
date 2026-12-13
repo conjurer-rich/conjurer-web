@@ -1,0 +1,36 @@
+---
+interface Props {
+  /** open: a ring. ringed: a ring with a dot. filled: a solid node. */
+  kind: 'open' | 'ringed' | 'filled';
+  size?: 'md' | 'lg';
+}
+
+/** The design system's node in its three states, used to show progression. */
+const { kind, size = 'md' } = Astro.props;
+---
+<span class:list={['node', `node--${kind}`, `node--${size}`]} aria-hidden="true"></span>
+
+<style>
+  .node {
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 2px solid var(--teal-deep);
+    background: var(--paper-light);
+  }
+  .node--md {
+    width: 18px;
+    height: 18px;
+  }
+  .node--lg {
+    width: 30px;
+    height: 30px;
+  }
+  .node--ringed {
+    background: radial-gradient(circle, var(--teal-deep) 0 30%, var(--paper-light) 32%);
+  }
+  .node--filled {
+    background: var(--teal-deep);
+  }
+</style>

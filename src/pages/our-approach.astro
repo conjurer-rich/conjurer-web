@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/site/shared/PageHero.astro';
+import PageCta from '../components/site/shared/PageCta.astro';
+import WholeSystem from '../components/site/approach/WholeSystem.astro';
+import PeopleAi from '../components/site/approach/PeopleAi.astro';
+import QualityTrust from '../components/site/approach/QualityTrust.astro';
+import Evidence from '../components/site/approach/Evidence.astro';
+import { ROUTES } from '../lib/site';
+---
+<BaseLayout
+  title="Our approach"
+  description="How Conjurer thinks about AI in engineering work: start with the work, improve the whole system, combine people, AI and automation, and make improvement visible."
+  path={ROUTES.approach}
+  current="approach"
+>
+  <PageHero eyebrow="Our approach" title="Start with the work." accent="Not the technology.">
+    <p>Your products, people and business priorities should determine how AI becomes part of your working practices — not the other way around.</p>
+    <p slot="aside">We start by understanding how your engineering work happens, where your constraints lie and what meaningful improvement would look like.</p>
+  </PageHero>
+  <WholeSystem />
+  <PeopleAi />
+  <QualityTrust />
+  <Evidence />
+  <PageCta heading="Let’s explore what’s possible for your business." secondary={{ label: 'How we help', href: ROUTES.accelerator }}>
+    <p>You don’t need an AI strategy to get started. Just an engineering challenge or an ambition you’d like to explore.</p>
+  </PageCta>
+</BaseLayout>

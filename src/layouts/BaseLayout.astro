@@ -4,23 +4,25 @@ import '../styles/bundle.css';
 import { Header } from '../components/conjurer';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import Analytics from '../components/site/Analytics.astro';
-import { CONTACT_HREF, NAV_LINKS, SITE_URL, analyticsEnabled } from '../lib/site';
+import { CONTACT_HREF, NAV_LINKS, SITE_URL, analyticsEnabled, type Section } from '../lib/site';
 
 interface Props {
   title: string;
+  /** A complete title tag, used as given instead of "<title> · Conjurer". */
+  fullTitle?: string;
   description: string;
   path: string;
-  current?: 'accelerator';
+  /** The navigation section this page belongs to, marked as current in the header. */
+  current?: Section;
+  /** Keep the page out of search results, e.g. a form's confirmation page. */
+  noindex?: boolean;
 }
 
-const { title, description, path, current } = Astro.props;
+const { title, fullTitle: givenTitle, description, path, current, noindex = false } = Astro.props;
 const HOME_TITLE = 'Conjurer · Making more possible.';
-const fullTitle = path === '/' ? HOME_TITLE : `${title} · Conjurer`;
+const fullTitle = givenTitle ?? (path === '/' ? HOME_TITLE : `${title} · Conjurer`);
 const url = SITE_URL + path;
-const links = NAV_LINKS.map((link) => ({
-  ...link,
-  current: current === 'accelerator' && link.href === '/ai-engineering-accelerator/',
-}));
+const links = NAV_LINKS.map(({ label, href, section }) => ({ label, href, current: section === current }));
 const analytics = analyticsEnabled(process.env);
 ---
 <html lang="en-GB">
@@ -31,6 +33,7 @@ const analytics = analyticsEnabled(process.env);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
@@ -60,6 +63,25 @@ const analytics = analyticsEnabled(process.env);
 </html>
 
 <style>
+  /* The page sits on paper edge to edge, as in the designs. */
+  :global(html) {
+    background: var(--paper);
+  }
+  :global(body) {
+    margin: 0;
+  }
+  /* Read by screen readers, not shown. */
+  :global(.visually-hidden) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
   .skip-link {
     position: absolute;
     left: var(--space-4);

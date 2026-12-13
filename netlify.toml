@@ -9,12 +9,6 @@ NODE_VERSION = "26"
 # Retired URLs. Every target is the canonical form, so a retired URL takes one hop.
 
 [[redirects]]
-from = "/our-approach/"
-to = "/ai-engineering-accelerator/"
-status = 301
-force = true
-
-[[redirects]]
 from = "/contact.html"
 to = "/contact/"
 status = 301

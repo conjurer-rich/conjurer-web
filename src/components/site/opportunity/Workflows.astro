@@ -1,0 +1,121 @@
+---
+import Figure from '../shared/Figure.astro';
+
+/** A wait is a possible wait (dashed copper); automated is filled teal; repeat closes the loop. */
+type Step = { label: string; kind?: 'wait' | 'automated' | 'repeat' };
+
+const conventional: Step[] = [{ label: 'Change' }, { label: 'Build' }, { label: 'Wait for hardware', kind: 'wait' }, { label: 'Test' }, { label: 'Repeat', kind: 'repeat' }];
+const simulated: Step[] = [{ label: 'Change' }, { label: 'Build' }, { label: 'Virtual test', kind: 'automated' }, { label: 'Repeat', kind: 'repeat' }];
+const rows = [
+  { label: 'Conventional workflow', steps: conventional },
+  { label: 'Simulation-supported workflow', steps: simulated },
+];
+---
+<Figure number="" caption="Illustrative workflows.">
+  {rows.map((row, r) => (
+    <div class="wf">
+      <p class="wf__label" id={`wf-${r}`}>{row.label}</p>
+      <ol class="wf__steps" aria-labelledby={`wf-${r}`}>
+        {row.steps.map((s) => (
+          <li class:list={['wf__step', s.kind && `wf__step--${s.kind}`]}>
+            {s.kind === 'repeat' && <span aria-hidden="true">↻ </span>}
+            {s.label}
+            {s.kind === 'wait' && <span class="visually-hidden"> (a possible wait)</span>}
+            {s.kind === 'automated' && <span class="visually-hidden"> (automated)</span>}
+          </li>
+        ))}
+      </ol>
+      {r === 1 && (
+        <p class="wf__branch"><span class="wf__node" aria-hidden="true"></span><strong>Targeted physical validation</strong> · a separate path, when real hardware is needed</p>
+      )}
+    </div>
+  ))}
+</Figure>
+
+<style>
+  .wf + .wf {
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .wf__label {
+    margin: 0 0 var(--space-3);
+    font: 400 12px/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+  }
+  .wf__steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .wf__step {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-pill);
+    background: var(--paper-light);
+    font-weight: 500;
+    font-size: 0.95em;
+  }
+  .wf__step {
+    position: relative;
+  }
+  /* The arrow to the next step sits in the gap after each chip. */
+  .wf__step:not(:last-child) {
+    margin-right: 22px;
+  }
+  .wf__step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -25px;
+    color: var(--slate);
+    font-weight: 400;
+  }
+  .wf__step--wait {
+    border: 1.5px dashed var(--copper);
+    color: var(--copper-text);
+  }
+  .wf__step--automated {
+    background: var(--teal-deep);
+    border-color: var(--teal-deep);
+    color: var(--paper);
+  }
+  .wf__step--repeat {
+    border-color: transparent;
+    background: transparent;
+    padding-left: 0;
+    color: var(--slate);
+  }
+  /* Inline flow, not flex, so the line wraps as one sentence on a phone;
+     the hanging indent keeps wrapped lines clear of the node. */
+  .wf__branch {
+    margin: var(--space-3) 0 0;
+    padding-left: 20px;
+    text-indent: -20px;
+    font-size: 0.92em;
+    color: var(--slate);
+  }
+  .wf__branch strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .wf__node {
+    display: inline-block;
+    margin-right: 8px;
+    text-indent: 0;
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 1.5px solid var(--copper);
+    background: radial-gradient(circle, var(--copper) 0 34%, transparent 38%);
+    transform: translateY(1px);
+  }
+</style>

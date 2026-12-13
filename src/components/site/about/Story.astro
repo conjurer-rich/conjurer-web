@@ -1,0 +1,78 @@
+---
+import { Statement } from '../../conjurer';
+import Section from '../Section.astro';
+import SplitHead from '../shared/SplitHead.astro';
+import Node from '../shared/Node.astro';
+
+const stages = [
+  { label: 'Engineering heritage', kind: 'open' },
+  { label: 'Improving how engineering teams work', kind: 'ringed' },
+  { label: 'AI-enabled engineering improvement', kind: 'filled' },
+] as const;
+---
+<Section labelledby="h-story" tone="light">
+  <SplitHead id="h-story" eyebrow="Our story">
+    <Fragment slot="heading">A natural next chapter.</Fragment>
+    <p>Conjurer has spent years helping organisations improve how engineering teams work, bringing people, technology and working practices together.</p>
+    <p>AI creates new opportunities to apply that experience, particularly within smaller engineering businesses where valuable ideas are often constrained by available time and resources.</p>
+  </SplitHead>
+  <ol class="evolution" aria-label="How Conjurer’s work has developed">
+    {stages.map((s) => (
+      <li>
+        <span class="evolution__mark"><Node kind={s.kind} /></span>
+        <span class="evolution__label">{s.label}</span>
+      </li>
+    ))}
+  </ol>
+  <Statement>Making more possible has always been at the heart of what we do.</Statement>
+</Section>
+
+<style>
+  .evolution {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .evolution li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-right: var(--space-5);
+  }
+  .evolution__mark {
+    display: flex;
+    align-items: center;
+  }
+  /* The trace joins each node to the next. */
+  .evolution li:not(:last-child) .evolution__mark::after {
+    content: '';
+    flex: 1;
+    height: var(--hairline);
+    background: var(--ink);
+    margin-right: calc(-1 * var(--space-5));
+  }
+  .evolution__label {
+    max-width: 14em;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.15em, 1.8vw, 1.5em);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  @media (max-width: 860px) {
+    .evolution {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+    .evolution li {
+      flex-direction: row;
+      align-items: flex-start;
+      padding-right: 0;
+    }
+    .evolution li:not(:last-child) .evolution__mark::after {
+      display: none;
+    }
+  }
+</style>

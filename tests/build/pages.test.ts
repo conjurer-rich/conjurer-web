@@ -9,7 +9,17 @@ const read = (path: string): string => {
   return readFileSync(file, 'utf8').replaceAll('<!-- -->', '');
 };
 
-const PAGES = ['contact/index.html', 'privacy-policy/index.html', 'terms-and-conditions/index.html', '404.html'];
+const PAGES = [
+  'about/index.html',
+  'our-approach/index.html',
+  'whats-possible/index.html',
+  'whats-possible/develop-software-without-waiting-for-hardware/index.html',
+  'contact/index.html',
+  'contact/thank-you/index.html',
+  'privacy-policy/index.html',
+  'terms-and-conditions/index.html',
+  '404.html',
+];
 
 describe.each(PAGES)('%s', (path) => {
   it('has exactly one h1 and no hydrated islands', () => {
@@ -21,17 +31,95 @@ describe.each(PAGES)('%s', (path) => {
 
 describe('contact page', () => {
   const html = read('contact/index.html');
+  const form = html.slice(html.indexOf('<form'), html.indexOf('</form>'));
 
-  it('links to the booking page, email, LinkedIn and Bluesky', () => {
+  it('links to the booking page and email', () => {
     expect(html).toContain('href="https://app.reclaim.ai/m/richard-allen/high-priority-meeting"');
     expect(html).toContain('href="mailto:rich@conjurersolutions.co.uk"');
-    expect(html).toContain('href="https://www.linkedin.com/in/richardallen/"');
-    expect(html).toContain('href="https://bsky.app/profile/richallen.info"');
+  });
+
+  it('registers the enquiry form with Netlify Forms, with a honeypot and a no-JavaScript confirmation page', () => {
+    expect(form).toMatch(/<form[^>]*name="enquiry"[^>]*method="POST"[^>]*action="\/contact\/thank-you\/"[^>]*data-netlify="true"[^>]*netlify-honeypot="company-website"/);
+    expect(form).toContain('<input type="hidden" name="form-name" value="enquiry"');
+    expect(form).toMatch(/<input[^>]*name="company-website"/);
+  });
+
+  it('labels each field and marks the required ones', () => {
+    for (const [id, name] of [['f-name', 'name'], ['f-company', 'company'], ['f-email', 'email']]) {
+      expect(form).toMatch(new RegExp(`<label[^>]*for="${id}"`));
+      expect(form).toMatch(new RegExp(`<input[^>]*id="${id}"[^>]*name="${name}"[^>]*required`));
+    }
+    expect(form).toMatch(/<label[^>]*for="f-message"/);
+    expect(form).toMatch(/<textarea[^>]*id="f-message"[^>]*name="message"/);
+    expect(form).not.toMatch(/<textarea[^>]*required/);
   });
 
   it('leaves out credentials and the company name outside the footer', () => {
     const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
     expect(main).not.toMatch(/Team Topologies|TTVP|founder|Conjurer Solutions/i);
+  });
+});
+
+describe('contact thank-you page', () => {
+  const html = read('contact/thank-you/index.html');
+
+  it('is kept out of search results and the sitemap', () => {
+    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(read('sitemap-0.xml')).not.toContain('/contact/thank-you/');
+  });
+});
+
+describe('about page', () => {
+  const html = read('about/index.html');
+
+  it('uses its own full title and marks About as the current page', () => {
+    expect(html).toContain('<title>About Conjurer Solutions | Engineering expertise and practical AI enablement</title>');
+    expect(html).toMatch(/<a[^>]*href="\/about\/"[^>]*aria-current="page"/);
+  });
+
+  it('introduces the founder with a described photo', () => {
+    expect(html).toContain('Rich Allen');
+    expect(html).toMatch(/<img[^>]*alt="[^"]+"/);
+  });
+});
+
+describe('our approach page', () => {
+  const html = read('our-approach/index.html');
+
+  it('numbers its three figures and gives the learning loop a text alternative', () => {
+    for (const n of ['01', '02', '03']) expect(html).toContain(`fig. ${n}`);
+    expect(html).toMatch(/<ol class="visually-hidden"[^>]*>[\s\S]*Understand[\s\S]*Observe/);
+  });
+});
+
+describe("what's possible library", () => {
+  const html = read('whats-possible/index.html');
+
+  it('lists all six opportunities, linking only the one with a page', () => {
+    for (const n of ['01', '02', '03', '04', '05', '06']) expect(html).toContain(`aria-labelledby="opp-${n}"`);
+    expect(html).toContain('href="/whats-possible/develop-software-without-waiting-for-hardware/"');
+    expect(html.match(/Full article in preparation/g)).toHaveLength(5);
+  });
+
+  it('hides the category filter until its script runs', () => {
+    expect(html).toMatch(/<div[^>]*data-filters[^>]*hidden/);
+  });
+});
+
+describe('opportunity 01 page', () => {
+  const html = read('whats-possible/develop-software-without-waiting-for-hardware/index.html');
+
+  it('links back to the library and marks it as the current section', () => {
+    expect(html).toMatch(/href="\/whats-possible\/"[^>]*>[\s\S]{0,200}All opportunities/);
+    expect(html).toMatch(/<a[^>]*href="\/whats-possible\/"[^>]*aria-current="page"/);
+  });
+
+  it('labels the image as illustrative', () => {
+    expect(html).toContain('Illustrative image.');
+  });
+
+  it('hides the optional demonstration until its script runs', () => {
+    expect(html).toMatch(/<section[^>]*data-demo[^>]*hidden/);
   });
 });
 

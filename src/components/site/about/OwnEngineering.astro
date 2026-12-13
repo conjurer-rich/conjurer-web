@@ -1,0 +1,84 @@
+---
+import { Statement } from '../../conjurer';
+import Section from '../Section.astro';
+import SplitHead from '../shared/SplitHead.astro';
+
+const products = [
+  { name: 'Fast Flow Toolkit', text: 'Developing a modern software product using AI-assisted engineering, reusable agent capabilities and automated verification.', href: 'https://fastflowtoolkit.com', host: 'fastflowtoolkit.com' },
+  { name: 'LeaveWizard', text: 'Applying AI-assisted engineering to the evolution and modernisation of an established commercial software product.', href: 'https://leavewizard.com', host: 'leavewizard.com' },
+];
+---
+<Section labelledby="h-own" tone="ink">
+  <SplitHead id="h-own" eyebrow="Our own engineering">
+    <Fragment slot="heading">We practise what we teach.</Fragment>
+    <p class="own__intro">Our experience of AI-enabled engineering isn’t confined to consultancy or training. We actively apply these working practices in the development of our own software products.</p>
+  </SplitHead>
+  <div class="own__products">
+    <div class="own__grid">
+      {products.map((p) => (
+        <div class="own__product">
+          <h3>{p.name}</h3>
+          <p>{p.text}</p>
+          <a class="own__link" href={p.href}>{p.host}</a>
+        </div>
+      ))}
+    </div>
+    <p class="own__note">Our own products, not customer case studies.</p>
+  </div>
+  <Statement>We understand the opportunities, trade-offs and practical challenges because we encounter them in our own engineering work.</Statement>
+</Section>
+
+<style>
+  .own__intro {
+    font-size: 1.2em;
+    line-height: 1.55;
+    color: var(--on-ink);
+  }
+  .own__products {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .own__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20em, 100%), 1fr));
+    gap: var(--space-6) var(--space-7);
+  }
+  .own__product {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-top: var(--space-5);
+    border-top: var(--hairline) solid var(--rule-ink);
+  }
+  .own__product h3 {
+    margin: 0;
+    font: 600 clamp(1.5em, 2.6vw, 2.2em) / 1.15 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .own__product p {
+    margin: 0;
+    max-width: 30em;
+    color: var(--on-ink);
+    line-height: 1.6;
+  }
+  .own__link {
+    font: 400 14px/1.4 var(--font-mono);
+    color: var(--teal-pale);
+    text-underline-offset: 3px;
+  }
+  .own__link:hover {
+    color: var(--paper);
+  }
+  .own__link:focus-visible {
+    outline: 3px solid var(--teal-pale);
+    outline-offset: 3px;
+  }
+  .own__note {
+    margin: 0;
+    padding-top: var(--space-4);
+    border-top: var(--hairline) solid var(--rule-ink);
+    font: 400 13px/1.4 var(--font-mono);
+    color: var(--on-ink);
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/site/Section.astro';
+import SectionHeading from '../../components/site/SectionHeading.astro';
+import RuledList from '../../components/site/shared/RuledList.astro';
+import EnquiryForm from '../../components/site/contact/EnquiryForm.astro';
+import { Eyebrow } from '../../components/conjurer';
+import { BOOKING_HREF, CONTACT_EMAIL, ROUTES } from '../../lib/site';
+
+const expect = [
+  'An informal, 30-minute introductory conversation.',
+  'An opportunity to discuss your challenges and ambitions.',
+  'An initial exploration of where we might be able to help.',
+  'No obligation to proceed.',
+];
+---
+<BaseLayout
+  title="Let’s talk"
+  fullTitle="Let’s talk | Conjurer Solutions"
+  description="Start a conversation with Conjurer about your engineering challenges, business ambitions and the possibilities of practical AI enablement."
+  path={ROUTES.contact}
+>
+  <section class="talk" aria-labelledby="h-top">
+    <div class="talk__inner">
+      <div class="talk__intro">
+        <Eyebrow>Let’s talk</Eyebrow>
+        <SectionHeading id="h-top" level="h1" size="display">What would you like to make possible?</SectionHeading>
+        <p class="talk__lead">You don’t need an AI strategy, a detailed plan or even a particular solution in mind.</p>
+        <p class="talk__sub">Tell us about your business and the things you’d like to achieve. We can explore the possibilities together.</p>
+        <div class="talk__expect">
+          <h2 class="talk__label" id="h-expect">What to expect</h2>
+          <RuledList items={expect} label="What to expect" />
+        </div>
+      </div>
+      <div class="talk__form">
+        <EnquiryForm />
+      </div>
+    </div>
+  </section>
+
+  <Section labelledby="h-direct" tone="light">
+    <div class="direct">
+      <SectionHeading id="h-direct" size="small">Prefer to arrange a time directly?</SectionHeading>
+      <ul class="direct__ways">
+        <li><a class="cj-link" href={BOOKING_HREF}>Book an introductory conversation</a></li>
+        <li>Or email us: <a class="cj-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+      </ul>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .talk {
+    padding: var(--space-7) var(--space-5);
+  }
+  .talk__inner {
+    max-width: var(--measure);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-7) var(--space-8);
+  }
+  .talk__intro {
+    flex: 1 1 min(24em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 34em;
+  }
+  .talk__intro :global(.heading--display) {
+    font-size: clamp(2em, 4.6vw, 4em);
+  }
+  .talk__lead {
+    margin: var(--space-2) 0 0;
+    font-size: 1.2em;
+    line-height: 1.5;
+  }
+  .talk__sub {
+    margin: 0;
+    color: var(--slate);
+    line-height: 1.65;
+  }
+  .talk__expect {
+    margin-top: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .talk__label {
+    margin: 0;
+    font: 400 13px/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+  }
+  .talk__form {
+    flex: 1 1 min(26em, 100%);
+    min-width: 0;
+  }
+  .direct {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-7);
+  }
+  .direct__ways {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 861px) {
+    .talk {
+      padding: var(--space-8) var(--gutter);
+    }
+  }
+</style>
