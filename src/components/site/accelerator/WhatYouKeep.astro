@@ -4,7 +4,7 @@ import Section from '../Section.astro';
 import SectionHeading from '../SectionHeading.astro';
 
 const outputs = [
-  { heading: 'Working improvements', text: 'One or two changes in place in your real engineering workflow.' },
+  { heading: 'Working improvements', text: 'Meaningful changes in place in your real engineering workflow.' },
   { heading: 'Shared practices', text: 'Agreed ways of working with AI that the whole team understands and can follow.' },
   { heading: 'Evidence', text: 'A plain record of what was tried and what changed, to inform your next decision.' },
   { heading: 'A prioritised roadmap', text: 'The further opportunities we found, ordered by value, for you to pursue with or without us.' },
@@ -13,14 +13,14 @@ const outputs = [
 <Section labelledby="h-keep" tone="ink">
   <div class="keep__head">
     <Eyebrow>What you are left with</Eyebrow>
-    <SectionHeading id="h-keep">Something working, not a slide deck.</SectionHeading>
+    <SectionHeading id="h-keep">Something working, not just a presentation.</SectionHeading>
   </div>
   <div class="keep__grid">
     {outputs.map((o) => <Column heading={o.heading}>{o.text}</Column>)}
   </div>
   <div class="keep__review">
     <p class="keep__review-title display-subhead">Outcome review after four to six weeks</p>
-    <p class="keep__review-text">Once the changes have had time to bed in, we come back to look at what has held, what has drifted and what the evidence now says. It keeps us honest, and it gives you a clear view of whether to go further.</p>
+    <p class="keep__review-text">Once the changes have had time to bed in, we come back to look at what has held, what has drifted and what the evidence now says. It holds us to account, and it gives you a clear view of whether to go further.</p>
   </div>
 </Section>
 

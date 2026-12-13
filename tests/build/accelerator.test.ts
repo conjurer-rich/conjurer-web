@@ -10,7 +10,7 @@ const HEADINGS = [
   'Two focused weeks on the engineering work that matters most.',
   'Who it’s for',
   'How the engagement works',
-  'Something working, not a slide deck.',
+  'Something working, not just a presentation.',
   'Your products, your standards, your decisions.',
   'Could the accelerator help your team?',
 ];
@@ -40,8 +40,23 @@ describe('accelerator page build output', () => {
     expect(main).toContain('Some engineers use AI tools and some do not, and nobody has agreed how the team should.');
   });
 
+  it('sets out the engagement specification', () => {
+    for (const text of ['Time on site', 'About five days', 'Duration', 'Delivered over two weeks', 'Scope', 'Focused improvements', 'Follow-up', 'Review after 4 to 6 weeks']) {
+      expect(main, text).toContain(text);
+    }
+  });
+
+  it('leads with meaningful improvements, not a count of them', () => {
+    expect(main).toContain('to find meaningful improvements, put them into practice');
+    expect(main).toContain('and choose something worth doing now.');
+    expect(main).toContain('Meaningful changes in place in your real engineering workflow.');
+    expect(main).toContain('It holds us to account, and it gives you a clear view of whether to go further.');
+    expect(main).toContain('raises fair questions around security and compliance. These are addressed before any work begins.');
+  });
+
   it('states the effort and the follow-up in the fixed wording', () => {
-    expect(html).toMatch(/about five consulting days/i);
+    expect(html).toMatch(/about five days on site/i);
+    expect(html).not.toMatch(/consulting days/i);
     expect(html).toMatch(/four to six weeks/i);
     expect(html).toContain('Your engineers make the design decisions and approve every change.');
   });
