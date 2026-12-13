@@ -1,0 +1,34 @@
+---
+import { Column } from '../../conjurer';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+---
+<Section labelledby="h-safe">
+  <div class="safe__head">
+    <SectionHeading id="h-safe">Your products, your standards, your decisions.</SectionHeading>
+    <p class="safe__intro">Bringing AI into engineering work raises fair questions. These are settled before any work begins.</p>
+  </div>
+  <div class="safe__grid">
+    <Column heading="Customer confidentiality">We agree which code, documents and data may be used with which tools, in line with your policies and your obligations to your own customers.</Column>
+    <Column heading="Engineering quality">AI-assisted work goes through the same review, testing and release practices as any other change. Where those are thin, strengthening them is often the first improvement.</Column>
+    <Column heading="Human oversight">Your engineers make the design decisions and approve every change. AI output is a draft to be checked, never an authority.</Column>
+  </div>
+</Section>
+
+<style>
+  .safe__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 52em;
+  }
+  .safe__intro {
+    margin: 0;
+    color: var(--slate);
+  }
+  .safe__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(19em, 100%), 1fr));
+    gap: var(--space-6) var(--space-7);
+  }
+</style>

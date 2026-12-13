@@ -1,0 +1,83 @@
+---
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+
+const signs = [
+  'The improvements you most want to make never reach the top of the list.',
+  'An older product earns its keep, but every change to it takes longer than the last.',
+  'Testing is manual, repetitive and done by the people you can least spare.',
+  'Critical knowledge sits with one or two people, and they are always busy.',
+  'Some engineers use AI tools and some do not, and nobody has agreed how the team should.',
+];
+---
+<Section labelledby="h-who" tone="light">
+  <div class="who">
+    <div class="who__intro">
+      <SectionHeading id="h-who">Who it’s for</SectionHeading>
+      <p class="who__lead">Established engineering businesses with valuable products, deep specialist knowledge and an engineering team of roughly two to thirty people who are already fully committed.</p>
+      <p class="who__sub">It suits managing directors, founders and technical directors who can see that AI matters, and want to find out what it can do for their own products without betting the roadmap on it.</p>
+    </div>
+    <div class="who__signs">
+      <h3 class="who__label">You may recognise some of this</h3>
+      <ul class="who__list">
+        {signs.map((sign) => <li>{sign}</li>)}
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .who {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-7) var(--space-8);
+  }
+  .who__intro {
+    flex: 1 1 min(24em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .who__lead {
+    margin: 0;
+    font-size: 1.1em;
+    line-height: 1.55;
+  }
+  .who__sub {
+    margin: 0;
+    color: var(--slate);
+  }
+  .who__signs {
+    flex: 1.2 1 min(28em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .who__label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 0.8em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+  }
+  .who__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .who__list li {
+    padding: var(--space-5) 0;
+    border-top: var(--hairline) solid var(--rule);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.2em;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  .who__list li:first-child {
+    border-top-color: var(--ink);
+  }
+</style>

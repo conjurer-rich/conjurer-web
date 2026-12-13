@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/site/Section.astro';
+import SectionHeading from '../components/site/SectionHeading.astro';
+import { Button } from '../components/conjurer';
+import { CONTACT_HREF } from '../lib/site';
+---
+<BaseLayout title="Page not found" description="This page could not be found." path="/404.html">
+  <Section labelledby="not-found-title">
+    <div class="not-found">
+      <SectionHeading id="not-found-title" level="h1" size="display">We could not find that page</SectionHeading>
+      <p class="not-found__text">The address may have changed, or the page may no longer exist.</p>
+      <div class="not-found__actions">
+        <Button href="/">Go to the homepage</Button>
+        <Button href={CONTACT_HREF} variant="secondary">Start a conversation</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: 40em;
+  }
+  .not-found__text {
+    margin: 0;
+    font-size: 1.15em;
+    line-height: 1.6;
+  }
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+</style>

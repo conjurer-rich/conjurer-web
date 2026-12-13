@@ -1,0 +1,99 @@
+---
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+
+const problems = [
+  { title: 'Ideas and product improvements that keep getting postponed.', text: 'The roadmap is full of good intentions that lose to this week’s deliveries.' },
+  { title: 'Existing products that are increasingly difficult to change.', text: 'Years of fixes and variants have made every modification slower and riskier.' },
+  { title: 'Repetitive testing and slow engineering feedback.', text: 'Skilled people spend hours re-running checks and waiting to learn whether a change worked.' },
+  { title: 'Dependence on specialist knowledge.', text: 'One or two people hold how the product really works, and everything queues behind them.' },
+  { title: 'AI experimentation that has not become shared working practice.', text: 'A few engineers are trying tools on their own. Nothing has changed how the team works.' },
+];
+---
+<Section labelledby="h-problem" tone="light">
+  <div class="problems">
+    <div class="problems__intro">
+      <SectionHeading id="h-problem">More things to do than time to do them?</SectionHeading>
+      <p class="problems__lead">Most established engineering businesses know exactly what they would improve, if the team ever had a clear week. These are the situations we hear most.</p>
+    </div>
+    <ol class="problems__list">
+      {problems.map((p, i) => (
+        <li>
+          <span class="problems__num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <p class="problems__title">{p.title}</p>
+            <p class="problems__text">{p.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <p class="problems__close">AI is changing what an existing engineering team can achieve. <span>The question is how to make that real in your products, with your people.</span></p>
+</Section>
+
+<style>
+  .problems {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-7) var(--space-8);
+  }
+  .problems__intro {
+    flex: 1 1 min(22em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .problems__lead {
+    margin: 0;
+    max-width: 26em;
+    color: var(--slate);
+  }
+  .problems__list {
+    flex: 1.5 1 min(30em, 100%);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .problems__list li {
+    display: flex;
+    gap: var(--space-5);
+    padding: var(--space-5) 0;
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .problems__list li:first-child {
+    border-top-color: var(--ink);
+  }
+  .problems__num {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    line-height: 2.2;
+    color: var(--teal-deep);
+  }
+  .problems__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25em;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .problems__text {
+    margin: var(--space-2) 0 0;
+    font-size: 0.95em;
+    color: var(--slate);
+  }
+  .problems__close {
+    margin: 0;
+    max-width: 22em;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.5em, 3.2vw, 2.6em);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .problems__close span {
+    color: var(--teal-deep);
+  }
+</style>

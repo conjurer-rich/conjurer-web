@@ -1,0 +1,76 @@
+---
+import '../styles/tokens.css';
+import '../styles/bundle.css';
+import { Header } from '../components/conjurer';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import Analytics from '../components/site/Analytics.astro';
+import { CONTACT_HREF, NAV_LINKS, SITE_URL, analyticsEnabled } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  current?: 'accelerator';
+}
+
+const { title, description, path, current } = Astro.props;
+const HOME_TITLE = 'Conjurer · Making more possible.';
+const fullTitle = path === '/' ? HOME_TITLE : `${title} · Conjurer`;
+const url = SITE_URL + path;
+const links = NAV_LINKS.map((link) => ({
+  ...link,
+  current: current === 'accelerator' && link.href === '/ai-engineering-accelerator/',
+}));
+const analytics = analyticsEnabled(process.env);
+---
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap"
+    />
+    <Analytics enabled={analytics} />
+  </head>
+  <body class="cj">
+    <Analytics enabled={analytics} part="body" />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header links={links} cta={{ label: 'Start a conversation', href: CONTACT_HREF }} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    background: var(--ink);
+    color: var(--paper);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+    z-index: 1;
+  }
+</style>

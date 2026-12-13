@@ -1,0 +1,97 @@
+---
+import { Button, Eyebrow } from '../../conjurer';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+
+const stages = [
+  'Understand where engineering time goes.',
+  'Identify and prioritise valuable opportunities.',
+  'Implement improvements alongside the team.',
+  'Evaluate the impact and build lasting capability.',
+];
+---
+<Section id="accelerator" labelledby="h-accel">
+  <div class="accel">
+    <Eyebrow>Our flagship engagement</Eyebrow>
+    <SectionHeading id="h-accel">AI engineering accelerator</SectionHeading>
+    <p class="accel__lead">A focused engagement of around two weeks. We work alongside your engineering team, on your products, to discover, implement and evaluate practical improvements.</p>
+    <p class="accel__sub">One or two meaningful changes, made properly, rather than a broad syllabus that nobody applies.</p>
+    <Button href="/ai-engineering-accelerator/">Discover the accelerator</Button>
+  </div>
+  <ol class="stages">
+    {stages.map((stage, i) => (
+      <li>
+        <span class="stages__trace" aria-hidden="true"><span class="stages__node"></span><span class="stages__line"></span>{i === stages.length - 1 && <span class="stages__node stages__node--open"></span>}</span>
+        <span class="stages__label">Stage {i + 1}</span>
+        <p class="stages__text">{stage}</p>
+      </li>
+    ))}
+  </ol>
+</Section>
+
+<style>
+  .accel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+    max-width: 38em;
+  }
+  .accel__lead {
+    margin: 0;
+    font-size: 1.2em;
+    line-height: 1.5;
+  }
+  .accel__sub {
+    margin: 0;
+    color: var(--slate);
+  }
+  .stages {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13em, 100%), 1fr));
+    gap: var(--space-6) 0;
+  }
+  .stages li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-right: var(--space-5);
+  }
+  .stages__trace {
+    display: flex;
+    align-items: center;
+  }
+  .stages__node {
+    flex: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--teal-deep);
+  }
+  .stages__node--open {
+    background: none;
+    border: 1.5px solid var(--teal-deep);
+    box-sizing: border-box;
+  }
+  .stages__line {
+    flex: 1;
+    height: 1px;
+    background: var(--teal-deep);
+  }
+  .stages__label {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: var(--teal-deep);
+  }
+  .stages__text {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25em;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+</style>
