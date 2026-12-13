@@ -16,7 +16,9 @@ const phases = [
     <SectionHeading id="h-how">How the engagement works</SectionHeading>
     <p class="how__intro">Five phases. The first four happen during the two weeks. The fifth is what your team carries on with.</p>
   </div>
-  <ScheduleTrace caption="fig. 01 · Indicative shape only. Filled nodes are consulting days with your team, open nodes are days your team works alone, and the ringed node is the outcome review. The actual schedule is agreed around your commitments." />
+  <ScheduleTrace
+    label="Schedule diagram: five days on site spread across two working weeks, then the team continues alone, then an outcome review in weeks four to six"
+    caption="fig. 01 · Indicative shape only. Filled nodes are days on site with your team, open nodes are days your team works alone, and the ringed node is the outcome review. The actual schedule is agreed around your commitments." />
   <ol class="phases">
     {phases.map((phase, i) => (
       <li class="phase">

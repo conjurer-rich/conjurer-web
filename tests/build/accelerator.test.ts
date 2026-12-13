@@ -51,7 +51,8 @@ describe('accelerator page build output', () => {
   });
 
   it('states the effort and the follow-up in the fixed wording', () => {
-    expect(html).toMatch(/about five consulting days/i);
+    expect(html).toMatch(/about five days on site/i);
+    expect(html).not.toMatch(/consulting days/i);
     expect(html).toMatch(/four to six weeks/i);
     expect(html).toContain('Your engineers make the design decisions and approve every change.');
   });
