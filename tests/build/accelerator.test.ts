@@ -46,6 +46,10 @@ describe('accelerator page build output', () => {
     }
   });
 
+  it('leads with meaningful improvements, not a count of them', () => {
+    expect(main).toContain('to find meaningful improvements, put them into practice');
+  });
+
   it('states the effort and the follow-up in the fixed wording', () => {
     expect(html).toMatch(/about five consulting days/i);
     expect(html).toMatch(/four to six weeks/i);
