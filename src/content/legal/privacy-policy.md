@@ -3,7 +3,7 @@ title: "Privacy Policy"
 description: "How Conjurer Solutions Ltd collects, uses and protects personal data."
 ---
 
-**Last updated:** June 2026  
+**Last updated:** December 2026  
 **Controller:** Conjurer Solutions Ltd  
 **Company Number:** 06284919  
 **Registered Address:** 14 Portman Crescent, Bournemouth, Dorset BH5 2ER, United Kingdom  
@@ -37,6 +37,12 @@ We obtain personal data when you:
 - Communicate with us by email or phone  
 - Attend our workshops or training sessions  
 - Visit our website (see Cookies below)
+
+### Website enquiry form
+
+When you send an enquiry through the form on our website, we collect your name, company name, work email address and anything you choose to write in your message. We use this information only to respond to your enquiry and to discuss any resulting engagement (**Legitimate Interests**).
+
+Form submissions are received and stored by **Netlify**, which hosts our website, and passed to us by email. Netlify screens submissions for spam, which may include sending them to its spam-filtering service. Please don’t include confidential or commercially sensitive information in the form.
 
 ---
 
@@ -80,6 +86,7 @@ These providers deliver secure cloud-based services and are bound by GDPR-compli
 | Reclaim.ai | Scheduling and calendar integration (meeting coordination) | US (SCCs & UK Addendum) |
 | Krisp Technologies, Inc. (Krisp.ai) | Real-time audio processing and noise suppression during calls | US (SCCs & UK Addendum) |
 | SysCloud         | Backup and recovery for Google Workspace data | USA (with EU/UK data centre options) |
+| Netlify, Inc. | Website hosting, server logs and enquiry form submissions | US (SCCs & UK Addendum) |
 
 We ensure equivalent protection for any international transfer of personal data outside the UK or EEA by using **Standard Contractual Clauses** and the **UK International Data Transfer Addendum**.
 

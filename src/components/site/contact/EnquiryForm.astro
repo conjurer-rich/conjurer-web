@@ -143,7 +143,9 @@ const fields = [
         form.hidden = true;
         sent.hidden = false;
         sent.querySelector<HTMLElement>('#h-sent')!.focus();
-      } catch {
+      } catch (error) {
+        // Keep the cause visible to whoever is debugging a failed send.
+        console.error(error);
         failure.hidden = false;
       } finally {
         setSending(false);

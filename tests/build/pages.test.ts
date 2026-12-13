@@ -130,8 +130,14 @@ describe('legal pages', () => {
     expect(html).toContain('1. Introduction');
     expect(html).toContain('12. Contact Us');
     expect(html).toContain('<table');
-    expect(html).toMatch(/Last updated:[\s\S]{0,20}June 2026/);
+    expect(html).toMatch(/Last updated:[\s\S]{0,20}December 2026/);
     expect(html.match(/Last updated/g)).toHaveLength(1);
+  });
+
+  it('privacy policy names Netlify as the processor of enquiry form submissions', () => {
+    const html = read('privacy-policy/index.html');
+    expect(html).toContain('Website enquiry form');
+    expect(html).toMatch(/<td>Netlify, Inc\.<\/td>\s*<td>Website hosting, server logs and enquiry form submissions<\/td>/);
   });
 
   it('terms and conditions keep their heading and body, with no invented date', () => {
