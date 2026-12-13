@@ -1,6 +1,5 @@
 ---
 import { CapacityCalculator, Eyebrow } from '../../conjurer';
-import { CONTACT_HREF } from '../../../lib/site';
 import Section from '../Section.astro';
 import SectionHeading from '../SectionHeading.astro';
 ---
@@ -10,7 +9,7 @@ import SectionHeading from '../SectionHeading.astro';
     <SectionHeading id="h-calc">What might a few recovered hours be worth?</SectionHeading>
     <p class="calc-intro__text">Use your own assumptions. This is a way to think about capacity, not a forecast.</p>
   </div>
-  <CapacityCalculator client:visible contactHref={CONTACT_HREF} />
+  <CapacityCalculator client:visible question={null} />
 </Section>
 
 <style>

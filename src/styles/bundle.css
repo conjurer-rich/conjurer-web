@@ -132,5 +132,5 @@
 .cj-calc__note strong{color:var(--paper)}
 .cj-calc__ask{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between;padding-top:28px;border-top:1px solid var(--ink)}
 .cj-calc__question{flex:1 1 min(420px,100%);margin:0;font:600 34px/1.15 var(--font-display);letter-spacing:-.025em;text-wrap:balance}
-.cj-calc__method{margin:0;font:400 12px/1.5 var(--font-mono);color:var(--slate)}
+.cj-calc__method{margin:-8px 0 0;font:400 12px/1.5 var(--font-mono);color:var(--on-ink)}
 @media (max-width:860px){.cj-calc__panel{padding:24px}.cj-calc__figure--large{font-size:40px}.cj-calc__figure{font-size:30px}.cj-calc__question{font-size:24px}}
