@@ -16,7 +16,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.9",
+    "@astrojs/react": "^7.1.10",
     "@astrojs/sitemap": "^3.7.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
