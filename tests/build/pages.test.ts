@@ -29,6 +29,15 @@ describe.each(PAGES)('%s', (path) => {
   });
 });
 
+describe.each([...PAGES, 'index.html', 'ai-engineering-accelerator/index.html'])('%s', (path) => {
+  it('does not name or link our own products', () => {
+    const html = read(path);
+    for (const product of ['fastflowtoolkit.com', 'Fast Flow Toolkit', 'leavewizard.com', 'LeaveWizard']) {
+      expect(html, product).not.toContain(product);
+    }
+  });
+});
+
 describe('contact page', () => {
   const html = read('contact/index.html');
   const form = html.slice(html.indexOf('<form'), html.indexOf('</form>'));
