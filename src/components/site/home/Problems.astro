@@ -21,14 +21,14 @@ const problems = [
         <li>
           <span class="problems__num">{String(i + 1).padStart(2, '0')}</span>
           <div>
-            <p class="problems__title">{p.title}</p>
+            <p class="problems__title display-subhead">{p.title}</p>
             <p class="problems__text">{p.text}</p>
           </div>
         </li>
       ))}
     </ol>
   </div>
-  <p class="problems__close">AI is changing what an existing engineering team can achieve. <span>The question is how to make that real in your products, with your people.</span></p>
+  <p class="problems__close display-title">AI is changing what an existing engineering team can achieve. <span>The question is how to make that real in your products, with your people.</span></p>
 </Section>
 
 <style>
@@ -72,11 +72,6 @@ const problems = [
   }
   .problems__title {
     margin: 0;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.25em;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
   }
   .problems__text {
     margin: var(--space-2) 0 0;
@@ -86,11 +81,7 @@ const problems = [
   .problems__close {
     margin: 0;
     max-width: 22em;
-    font-family: var(--font-display);
-    font-weight: 500;
     font-size: clamp(1.5em, 3.2vw, 2.6em);
-    line-height: 1.2;
-    letter-spacing: -0.025em;
     text-wrap: balance;
   }
   .problems__close span {

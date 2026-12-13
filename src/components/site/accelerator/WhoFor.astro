@@ -18,9 +18,9 @@ const signs = [
       <p class="who__sub">It suits managing directors, founders and technical directors who can see that AI matters, and want to find out what it can do for their own products without betting the roadmap on it.</p>
     </div>
     <div class="who__signs">
-      <h3 class="who__label">You may recognise some of this</h3>
+      <h3 class="who__label mono-eyebrow">You may recognise some of this</h3>
       <ul class="who__list">
-        {signs.map((sign) => <li>{sign}</li>)}
+        {signs.map((sign) => <li class="display-subhead">{sign}</li>)}
       </ul>
     </div>
   </div>
@@ -55,10 +55,6 @@ const signs = [
   }
   .who__label {
     margin: 0;
-    font-family: var(--font-mono);
-    font-weight: 400;
-    font-size: 0.8em;
-    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--teal-deep);
   }
@@ -71,11 +67,6 @@ const signs = [
   .who__list li {
     padding: var(--space-5) 0;
     border-top: var(--hairline) solid var(--rule);
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 1.2em;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
   }
   .who__list li:first-child {
     border-top-color: var(--ink);

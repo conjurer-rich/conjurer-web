@@ -17,7 +17,7 @@ const ruledOut = [
       <RuledList items={ruledOut} marker="open" size="large" label="Decisions often ruled out" />
       <p>Those decisions may have been entirely reasonable when they were made.</p>
       <p>But AI is changing the economics of engineering improvement.</p>
-      <p class="wider__close">Perhaps it’s time to revisit some of them.</p>
+      <p class="wider__close display-statement">Perhaps it’s time to revisit some of them.</p>
     </div>
   </SplitHead>
 </Section>
@@ -40,9 +40,8 @@ const ruledOut = [
     color: var(--paper);
   }
   .wider__close {
+    font-size: clamp(1.3em, 2.2vw, 1.75em);
     margin-top: var(--space-2) !important;
-    font: 600 clamp(1.3em, 2.2vw, 1.75em) / 1.25 var(--font-display);
-    letter-spacing: -0.015em;
     color: var(--paper);
   }
 </style>

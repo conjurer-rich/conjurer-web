@@ -20,7 +20,7 @@ const stages = [
     {stages.map((s) => (
       <li>
         <span class="evolution__mark"><Node kind={s.kind} /></span>
-        <span class="evolution__label">{s.label}</span>
+        <span class="evolution__label display-subhead">{s.label}</span>
       </li>
     ))}
   </ol>
@@ -55,11 +55,7 @@ const stages = [
   }
   .evolution__label {
     max-width: 14em;
-    font-family: var(--font-display);
-    font-weight: 500;
     font-size: clamp(1.15em, 1.8vw, 1.5em);
-    line-height: 1.25;
-    letter-spacing: -0.01em;
   }
   @media (max-width: 860px) {
     .evolution {

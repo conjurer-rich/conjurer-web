@@ -22,7 +22,7 @@ const principles = [
     <Image class="founder__photo" src={richAllen} alt="Rich Allen" width={220} height={220} densities={[1, 2]} />
     <div class="founder__text">
       <Eyebrow>Founder</Eyebrow>
-      <p class="founder__statement">Conjurer is led by Rich Allen, whose background spans microelectronics, software development, engineering leadership, sociotechnical architecture and AI-assisted engineering.</p>
+      <p class="founder__statement display-statement">Conjurer is led by Rich Allen, whose background spans microelectronics, software development, engineering leadership, sociotechnical architecture and AI-assisted engineering.</p>
       <p class="founder__note">You work directly with the person doing the engineering. <a class="cj-link" href="https://richallen.info">More about Rich</a></p>
     </div>
   </div>
@@ -64,11 +64,7 @@ const principles = [
   .founder__statement {
     margin: 0;
     max-width: 30em;
-    font-family: var(--font-display);
-    font-weight: 500;
     font-size: clamp(1.3em, 2.3vw, 1.75em);
-    line-height: 1.3;
-    letter-spacing: -0.015em;
   }
   .founder__note {
     margin: 0;

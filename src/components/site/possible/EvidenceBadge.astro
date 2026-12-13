@@ -11,7 +11,7 @@ interface Props {
 const { evidence, withMeaning = false } = Astro.props;
 const { label, legend } = EVIDENCE[evidence];
 ---
-<span class:list={['evidence', `evidence--${evidence}`, { 'evidence--legend': withMeaning }]}>
+<span class:list={['evidence', 'mono-figure', `evidence--${evidence}`, { 'evidence--legend': withMeaning, 'text-small': withMeaning }]}>
   <span class="evidence__node" aria-hidden="true"></span>
   {withMeaning ? <span>{legend}</span> : <span>Evidence: {label}</span>}
 </span>
@@ -21,11 +21,7 @@ const { label, legend } = EVIDENCE[evidence];
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    font: 400 12px/1.4 var(--font-mono);
     color: var(--slate);
-  }
-  .evidence--legend {
-    font: 400 15px/1.5 var(--font-body);
   }
   .evidence__node {
     flex: none;

@@ -8,7 +8,7 @@ interface Props {
 const { categories } = Astro.props;
 ---
 <ul class="chips" aria-label="Categories">
-  {categories.map((c) => <li>{categoryLabel(c)}</li>)}
+  {categories.map((c) => <li class="mono-figure">{categoryLabel(c)}</li>)}
 </ul>
 
 <style>
@@ -24,7 +24,6 @@ const { categories } = Astro.props;
     padding: 3px 11px;
     border: var(--hairline) solid var(--teal-deep);
     border-radius: var(--radius-pill);
-    font: 400 12px/1.5 var(--font-mono);
     color: var(--teal-deep);
   }
 </style>

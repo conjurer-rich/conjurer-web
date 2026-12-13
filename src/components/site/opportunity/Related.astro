@@ -19,9 +19,9 @@ const { related } = Astro.props;
     <ul class="related__list">
       {related.map((o) => (
         <li>
-          <span class="related__num">{o.number}</span>
-          {o.hasPage ? <a class="related__title" href={opportunityHref(o)}>{o.title}</a> : <span class="related__title">{o.title}</span>}
-          {!o.hasPage && <span class="related__planned">Page in preparation</span>}
+          <span class="related__num mono-figure">{o.number}</span>
+          {o.hasPage ? <a class="related__title display-title" href={opportunityHref(o)}>{o.title}</a> : <span class="related__title display-title">{o.title}</span>}
+          {!o.hasPage && <span class="related__planned mono-figure">Page in preparation</span>}
         </li>
       ))}
     </ul>
@@ -57,19 +57,16 @@ const { related } = Astro.props;
     border-bottom: var(--hairline) solid var(--rule);
   }
   .related__num {
-    font: 400 12px/1.4 var(--font-mono);
     color: var(--teal-deep);
   }
   .related__title {
+    font-size: clamp(1.15em, 1.8vw, 1.5em);
     flex: 1 1 14em;
-    font: 600 clamp(1.15em, 1.8vw, 1.5em) / 1.25 var(--font-display);
-    letter-spacing: -0.015em;
     color: var(--ink);
   }
   .related__planned {
     padding: 3px 11px;
     border-radius: var(--radius-pill);
     background: var(--sand);
-    font: 400 12px/1.5 var(--font-mono);
   }
 </style>

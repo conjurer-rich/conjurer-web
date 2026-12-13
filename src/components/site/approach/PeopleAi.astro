@@ -22,13 +22,13 @@ const capabilities = [
         {capabilities.map((c) => (
           <li>
             <Node kind={c.kind} size="lg" />
-            <h3>{c.name}</h3>
+            <h3 class="display-title">{c.name}</h3>
             <p>{c.text}</p>
           </li>
         ))}
       </ul>
       <div class="caps__join" aria-hidden="true"></div>
-      <p class="caps__result">
+      <p class="caps__result display-statement">
         <Emblem variant="monogram" tone="heritage-teal" size={26} />
         <span><span class="visually-hidden">Together they make </span>Dependable engineering workflows</span>
       </p>
@@ -75,9 +75,8 @@ const capabilities = [
     background: var(--ink);
   }
   .caps__list h3 {
+    font-size: clamp(1.15em, 1.9vw, 1.55em);
     margin: 0;
-    font: 600 clamp(1.15em, 1.9vw, 1.55em) / 1.2 var(--font-display);
-    letter-spacing: -0.015em;
   }
   .caps__list p {
     margin: 0;
@@ -93,6 +92,7 @@ const capabilities = [
     background: linear-gradient(var(--ink), var(--ink)) center / var(--hairline) 100% no-repeat;
   }
   .caps__result {
+    font-size: clamp(1em, 1.6vw, 1.3em);
     margin: 0;
     display: inline-flex;
     align-items: center;
@@ -101,7 +101,6 @@ const capabilities = [
     border-radius: var(--radius-pill);
     background: var(--ink);
     color: var(--paper);
-    font: 600 clamp(1em, 1.6vw, 1.3em) / 1.3 var(--font-display);
     text-align: center;
   }
   @media (max-width: 860px) {

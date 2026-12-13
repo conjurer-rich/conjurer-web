@@ -11,13 +11,13 @@ const products = [
 <Section labelledby="h-own" tone="ink">
   <SplitHead id="h-own" eyebrow="Our own engineering">
     <Fragment slot="heading">We practise what we teach.</Fragment>
-    <p class="own__intro">Our experience of AI-enabled engineering isn’t confined to consultancy or training. We actively apply these working practices in the development of our own software products.</p>
+    <p class="own__intro text-lead">Our experience of AI-enabled engineering isn’t confined to consultancy or training. We actively apply these working practices in the development of our own software products.</p>
   </SplitHead>
   <div class="own__products">
     <div class="own__grid">
       {products.map((p) => (
         <div class="own__product">
-          <h3>{p.name}</h3>
+          <h3 class="display-title">{p.name}</h3>
           <p>{p.text}</p>
           <a class="own__link" href={p.href}>{p.host}</a>
         </div>
@@ -30,8 +30,6 @@ const products = [
 
 <style>
   .own__intro {
-    font-size: 1.2em;
-    line-height: 1.55;
     color: var(--on-ink);
   }
   .own__products {
@@ -52,9 +50,8 @@ const products = [
     border-top: var(--hairline) solid var(--rule-ink);
   }
   .own__product h3 {
+    font-size: clamp(1.5em, 2.6vw, 2.2em);
     margin: 0;
-    font: 600 clamp(1.5em, 2.6vw, 2.2em) / 1.15 var(--font-display);
-    letter-spacing: -0.02em;
   }
   .own__product p {
     margin: 0;

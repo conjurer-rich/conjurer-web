@@ -11,7 +11,7 @@ const { number, caption, frame = 'boxed' } = Astro.props;
 ---
 <figure class:list={['fig', `fig--${frame}`]}>
   <div class="fig__body"><slot /></div>
-  <figcaption class="fig__caption">{number ? `fig. ${number} · ${caption}` : caption}</figcaption>
+  <figcaption class="fig__caption mono-figure">{number ? `fig. ${number} · ${caption}` : caption}</figcaption>
 </figure>
 
 <style>
@@ -31,7 +31,6 @@ const { number, caption, frame = 'boxed' } = Astro.props;
   .fig__caption {
     padding-top: var(--space-4);
     border-top: var(--hairline) solid var(--rule);
-    font: 400 13px/1.5 var(--font-mono);
     color: var(--slate);
   }
   .fig--plain .fig__caption {
