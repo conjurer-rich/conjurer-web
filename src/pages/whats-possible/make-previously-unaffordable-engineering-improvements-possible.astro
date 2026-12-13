@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/site/Section.astro';
+import SectionHeading from '../../components/site/SectionHeading.astro';
+import OppHero from '../../components/site/opportunity/OppHero.astro';
+import Familiar from '../../components/site/opportunity/Familiar.astro';
+import BusinessCase from '../../components/site/opportunity/BusinessCase.astro';
+import Outcomes from '../../components/site/opportunity/Outcomes.astro';
+import ViabilityCalculator from '../../components/site/opportunity/ViabilityCalculator.astro';
+import OppCta from '../../components/site/opportunity/OppCta.astro';
+import Related from '../../components/site/opportunity/Related.astro';
+import { Eyebrow } from '../../components/conjurer';
+import { OPPORTUNITIES, opportunityHref } from '../../lib/opportunities';
+
+const opportunity = OPPORTUNITIES.find((o) => o.slug === 'make-previously-unaffordable-engineering-improvements-possible')!;
+const related = ['01', '02', '03', '04'].map((n) => OPPORTUNITIES.find((o) => o.number === n)!);
+const notes = [
+  'A simulator that was previously too expensive to develop.',
+  'A modernisation project that has been repeatedly deferred.',
+  'Test automation that has never justified the investment.',
+  'Knowledge sharing that previously required too much manual effort to establish and maintain.',
+];
+
+const situations = [
+  'Valuable product improvements never make it onto the roadmap.',
+  'Legacy systems are maintained rather than modernised.',
+  'Repetitive engineering tasks remain manual because automation has never justified the investment.',
+  'Useful internal engineering tools never get built.',
+  'Promising ideas are abandoned before their feasibility can be explored.',
+];
+
+const possibilities = [
+  { title: 'Modernise existing products', text: 'Revisit improvements that have been repeatedly deferred because of their complexity or cost.' },
+  { title: 'Build the tools you’ve always needed', text: 'Create bespoke simulators, diagnostic tools and automated test environments that previously couldn’t justify the investment.' },
+  { title: 'Explore more ideas', text: 'Investigate the feasibility of new products, features and improvements before committing significant engineering resources.' },
+  { title: 'Address long-standing engineering problems', text: 'Tackle the underlying issues your team has learned to work around rather than resolve.' },
+];
+---
+<BaseLayout
+  title="Make previously unaffordable engineering improvements possible"
+  fullTitle="Make previously unaffordable engineering improvements possible | Conjurer Solutions"
+  description="Discover how AI-assisted engineering could make previously deferred product improvements, modernisation projects and engineering tools commercially viable."
+  path={opportunityHref(opportunity)}
+  current="possible"
+>
+  <OppHero opportunity={opportunity} question="What if the engineering projects you’ve been putting off for years were finally worth doing?">
+    <p>AI is changing the economics of engineering improvement, opening up opportunities that were previously too expensive, too difficult or too time-consuming to pursue.</p>
+  </OppHero>
+
+  <Familiar situations={situations}>
+    <p>These aren’t necessarily bad decisions. They reflect the constraints your business was working within at the time.</p>
+  </Familiar>
+
+  <Section labelledby="h-changed">
+    <div class="changed">
+      <div class="changed__text">
+        <Eyebrow>A different calculation</Eyebrow>
+        <SectionHeading id="h-changed">What if those constraints have changed?</SectionHeading>
+        <p>AI-assisted engineering can help reduce the effort involved in understanding existing products, investigating technical possibilities, developing solutions and creating the tools needed to verify them.</p>
+        <p>An improvement that once required weeks of specialist engineering effort may now be more achievable.</p>
+        <p class="changed__lead">That changes which opportunities are worth exploring.</p>
+      </div>
+      <div class="changed__fig"><BusinessCase /></div>
+    </div>
+  </Section>
+
+  <Section labelledby="h-outcomes" tone="light">
+    <SectionHeading id="h-outcomes">What could this make possible?</SectionHeading>
+    <Outcomes
+      pairs
+      outcomes={possibilities}
+      consideration={{
+        title: 'The business case still matters.',
+        text: 'Not every previously deferred project will become viable. Engineering quality, implementation costs, ongoing maintenance and expected business value still need to be considered. But the assumptions behind your original decisions may be worth challenging.',
+      }}
+    />
+  </Section>
+
+  <ViabilityCalculator />
+
+  <OppCta heading="What have you previously decided wasn’t worth doing?">
+    <p>Think about the engineering improvements, product ideas and internal tools your business has ruled out over the years.</p>
+    <p>Perhaps it’s time to reconsider them.</p>
+  </OppCta>
+
+  <Related related={related} notes={notes} />
+</BaseLayout>
+
+<style>
+  .changed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6) var(--space-8);
+  }
+  .changed__text {
+    flex: 1 1 min(20em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 30em;
+  }
+  .changed__text p {
+    margin: 0;
+    font-size: 1.1em;
+    line-height: 1.6;
+  }
+  .changed__text .changed__lead {
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--copper);
+    font-weight: 600;
+  }
+  .changed__fig {
+    flex: 1.3 1 min(26em, 100%);
+    min-width: 0;
+  }
+</style>

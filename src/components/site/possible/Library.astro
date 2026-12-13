@@ -3,7 +3,7 @@ import { TraceDivider } from '../../conjurer';
 import Section from '../Section.astro';
 import SectionHeading from '../SectionHeading.astro';
 import OpportunityCard from './OpportunityCard.astro';
-import { CATEGORIES, OPPORTUNITIES, countText } from '../../../lib/opportunities';
+import { CATEGORIES, LIBRARY_ORDER, OPPORTUNITIES, countText } from '../../../lib/opportunities';
 
 const total = OPPORTUNITIES.length;
 ---
@@ -20,7 +20,7 @@ const total = OPPORTUNITIES.length;
       {CATEGORIES.map((c) => <button type="button" aria-pressed="false" data-category={c.id}>{c.label}</button>)}
     </div>
     <div class="library__list">
-      {OPPORTUNITIES.map((o) => <OpportunityCard opportunity={o} />)}
+      {LIBRARY_ORDER.map((o) => <OpportunityCard opportunity={o} />)}
     </div>
   </div>
 </Section>

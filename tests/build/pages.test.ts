@@ -14,6 +14,7 @@ const PAGES = [
   'our-approach/index.html',
   'whats-possible/index.html',
   'whats-possible/develop-software-without-waiting-for-hardware/index.html',
+  'whats-possible/make-previously-unaffordable-engineering-improvements-possible/index.html',
   'contact/index.html',
   'contact/thank-you/index.html',
   'book-a-call/index.html',
@@ -149,10 +150,29 @@ describe('our approach page', () => {
 describe("what's possible library", () => {
   const html = read('whats-possible/index.html');
 
-  it('lists all six opportunities, linking only the one with a page', () => {
+  it('lists all six opportunities, linking only the two with pages', () => {
     for (const n of ['01', '02', '03', '04', '05', '06']) expect(html).toContain(`aria-labelledby="opp-${n}"`);
     expect(html).toContain('href="/whats-possible/develop-software-without-waiting-for-hardware/"');
-    expect(html.match(/Full article in preparation/g)).toHaveLength(5);
+    expect(html).toContain('href="/whats-possible/make-previously-unaffordable-engineering-improvements-possible/"');
+    expect(html.match(/Full article in preparation/g)).toHaveLength(4);
+  });
+
+  it('leads with the unaffordable-improvements opportunity as the only featured one', () => {
+    const cards = [...html.matchAll(/<article\b[^>]*aria-labelledby="opp-(\d+)"/g)].map((m) => m[1]);
+    expect(cards[0]).toBe('06');
+    expect(html.match(/opp--featured/g)).toHaveLength(1);
+    expect(html).toMatch(/<article[^>]*opp--featured[^>]*aria-labelledby="opp-06"/);
+    expect(html).toContain('Featured opportunity');
+    expect(html).toContain('From modernising legacy products to automating repetitive testing and building bespoke engineering tools, AI is changing what smaller engineering businesses can commercially justify.');
+    expect(html).toContain('Perhaps it’s time to revisit the things you’ve ruled out.');
+    expect(html).toMatch(/href="\/whats-possible\/make-previously-unaffordable-engineering-improvements-possible\/"[^>]*>Explore the opportunity</);
+  });
+
+  it('keeps the hardware opportunity, with its photo and link, in the collection', () => {
+    const card = html.slice(html.indexOf('aria-labelledby="opp-01"'), html.indexOf('aria-labelledby="opp-02"'));
+    expect(card).toContain('alt="An engineer probing a circuit board');
+    expect(card).toContain('Explore this opportunity');
+    expect(card).not.toContain('Featured');
   });
 
   it('hides the category filter until its script runs', () => {
@@ -183,6 +203,72 @@ describe('opportunity 01 page', () => {
 
   it('hides the optional demonstration until its script runs', () => {
     expect(html).toMatch(/<section[^>]*data-demo[^>]*hidden/);
+  });
+});
+
+describe('opportunity 06 page', () => {
+  const html = read('whats-possible/make-previously-unaffordable-engineering-improvements-possible/index.html');
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+
+  it('has the briefed title, description and heading, under What’s possible', () => {
+    expect(html).toContain('<title>Make previously unaffordable engineering improvements possible | Conjurer Solutions</title>');
+    expect(html).toContain('<meta name="description" content="Discover how AI-assisted engineering could make previously deferred product improvements, modernisation projects and engineering tools commercially viable.">');
+    expect(html).toMatch(/<h1[^>]*>Make previously unaffordable engineering improvements possible\.?<\/h1>/);
+    expect(html).toMatch(/<a[^>]*href="\/whats-possible\/"[^>]*aria-current="page"/);
+    expect(html).toMatch(/href="\/whats-possible\/"[^>]*>[\s\S]{0,200}All opportunities/);
+  });
+
+  it('opens with the question and the supporting copy, and no photo or evidence label', () => {
+    expect(main).toContain('What if the engineering projects you’ve been putting off for years were finally worth doing?');
+    expect(main).toContain('AI is changing the economics of engineering improvement, opening up opportunities that were previously too expensive, too difficult or too time-consuming to pursue.');
+    expect(main.slice(0, main.indexOf('h-familiar'))).not.toContain('<img');
+    expect(main).not.toContain('Evidence:');
+  });
+
+  it('lists the five familiar situations and the closing statement', () => {
+    for (const s of [
+      'Valuable product improvements never make it onto the roadmap.',
+      'Legacy systems are maintained rather than modernised.',
+      'Repetitive engineering tasks remain manual because automation has never justified the investment.',
+      'Useful internal engineering tools never get built.',
+      'Promising ideas are abandoned before their feasibility can be explored.',
+    ]) expect(main).toContain(s);
+    expect(main).toContain('These aren’t necessarily bad decisions. They reflect the constraints your business was working within at the time.');
+  });
+
+  it('explains the changed constraints with an illustrative business-case diagram', () => {
+    expect(main).toContain('What if those constraints have changed?');
+    expect(main).toContain('That changes which opportunities are worth exploring.');
+    expect(main).toContain('Reconsidering the business case');
+    expect(main).toMatch(/Illustrative scenario/);
+    for (const s of ['Significant investigation effort.', 'Investment difficult to justify.', 'AI-assisted investigation.', 'Potentially viable opportunity.']) expect(main).toContain(s);
+    expect(main.slice(0, main.indexOf('data-viability'))).not.toMatch(/£\d/);
+  });
+
+  it('offers four possibilities and keeps the business case in view', () => {
+    for (const t of ['Modernise existing products', 'Build the tools you’ve always needed', 'Explore more ideas', 'Address long-standing engineering problems']) expect(main).toContain(t);
+    expect(main).toContain('The business case still matters.');
+    expect(main).toContain('But the assumptions behind your original decisions may be worth challenging.');
+  });
+
+  it('hides the optional calculator until its script runs, with the qualification inside it', () => {
+    expect(main).toMatch(/<section[^>]*data-viability[^>]*hidden/);
+    expect(main).toContain('Could that engineering project now be worth doing?');
+    expect(main).toContain('This is an illustrative scenario, not a forecast. Revised implementation effort is a hypothetical input, not a prediction of AI productivity. Recovered engineering capacity does not necessarily represent a cash saving. Additional tooling, infrastructure and consulting costs are excluded.');
+  });
+
+  it('invites a conversation through the contact page, once', () => {
+    expect(main).toContain('What have you previously decided wasn’t worth doing?');
+    expect(main).toContain('Perhaps it’s time to reconsider them.');
+    expect(main.match(/>Start a conversation</g)).toHaveLength(1);
+    expect(main).toContain('href="/contact"');
+  });
+
+  it('links related opportunities: the hardware page, and library previews for the rest', () => {
+    expect(main).toMatch(/href="\/whats-possible\/develop-software-without-waiting-for-hardware\/"[^>]*>Develop software without waiting for hardware/);
+    for (const n of ['02', '03', '04']) expect(main).toContain(`href="/whats-possible/#opp-${n}"`);
+    expect(main).toContain('A simulator that was previously too expensive to develop.');
+    expect(main).toContain('Knowledge sharing that previously required too much manual effort to establish and maintain.');
   });
 });
 

@@ -5,14 +5,12 @@ import type { Opportunity } from '../../../lib/opportunities';
 import CategoryChips from '../possible/CategoryChips.astro';
 import SectionHeading from '../SectionHeading.astro';
 
-interface Props {
-  opportunity: Opportunity;
-  image: ImageMetadata;
-  alt: string;
-  caption: string;
-}
+/** Without a photograph the hero is text only; any child is supporting copy under the question. */
+type Props = { opportunity: Opportunity; question?: string } & ({ image: ImageMetadata; alt: string; caption: string } | { image?: undefined });
 
-const { opportunity: o, image, alt, caption } = Astro.props;
+const { opportunity: o, question = o.question } = Astro.props;
+const photo = Astro.props.image ? Astro.props : undefined;
+const lead = Astro.slots.has('default') ? await Astro.slots.render('default') : undefined;
 ---
 <section class="opp-hero" aria-labelledby="h-top">
   <div class="opp-hero__inner">
@@ -21,12 +19,15 @@ const { opportunity: o, image, alt, caption } = Astro.props;
       <div class="opp-hero__text">
         <CategoryChips categories={o.categories} />
         <SectionHeading id="h-top" level="h1" size="display">{o.title}</SectionHeading>
-        <p class="opp-hero__question display-subhead">{o.question}</p>
+        <p class="opp-hero__question display-subhead">{question}</p>
       </div>
-      <figure class="opp-hero__figure">
-        <Image class="opp-hero__photo" src={image} alt={alt} widths={[480, 760, 1134]} sizes="(min-width: 861px) 40vw, 100vw" loading="eager" />
-        <figcaption class="mono-figure">{caption}</figcaption>
-      </figure>
+      {photo && (
+        <figure class="opp-hero__figure">
+          <Image class="opp-hero__photo" src={photo.image} alt={photo.alt} widths={[480, 760, 1134]} sizes="(min-width: 861px) 40vw, 100vw" loading="eager" />
+          <figcaption class="mono-figure">{photo.caption}</figcaption>
+        </figure>
+      )}
+      {lead && <div class="opp-hero__lead text-lead" set:html={lead} />}
     </div>
   </div>
 </section>
@@ -76,6 +77,14 @@ const { opportunity: o, image, alt, caption } = Astro.props;
     margin: 0;
     max-width: 24em;
     color: var(--teal-deep);
+  }
+  .opp-hero__lead {
+    flex: 1 1 min(20em, 100%);
+    align-self: flex-end;
+    max-width: 30em;
+  }
+  .opp-hero__lead :global(p) {
+    margin: 0;
   }
   .opp-hero__figure {
     flex: 1 1 min(22em, 100%);

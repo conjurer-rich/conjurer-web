@@ -6,9 +6,13 @@ import SectionHeading from '../SectionHeading.astro';
 
 interface Props {
   related: readonly Opportunity[];
+  /** A line for each related opportunity, in the same order, saying why it is related. */
+  notes?: readonly string[];
 }
 
-const { related } = Astro.props;
+/** An opportunity with its own page links to it; one without links to its preview in the library. */
+const { related, notes } = Astro.props;
+const href = (o: Opportunity) => (o.hasPage ? opportunityHref(o) : `${ROUTES.possible}#opp-${o.number}`);
 ---
 <Section labelledby="h-related">
   <div class="related">
@@ -17,11 +21,12 @@ const { related } = Astro.props;
       <a class="cj-link" href={ROUTES.possible}>See the complete opportunity library</a>
     </div>
     <ul class="related__list">
-      {related.map((o) => (
+      {related.map((o, i) => (
         <li>
           <span class="related__num mono-figure">{o.number}</span>
-          {o.hasPage ? <a class="related__title display-title" href={opportunityHref(o)}>{o.title}</a> : <span class="related__title display-title">{o.title}</span>}
+          <a class="related__title display-title" href={href(o)}>{o.title}</a>
           {!o.hasPage && <span class="related__planned mono-figure">Page in preparation</span>}
+          {notes?.[i] && <p class="related__note">{notes[i]}</p>}
         </li>
       ))}
     </ul>
@@ -63,6 +68,19 @@ const { related } = Astro.props;
     font-size: clamp(1.15em, 1.8vw, 1.5em);
     flex: 1 1 14em;
     color: var(--ink);
+  }
+  .related__title:hover {
+    color: var(--teal-deep);
+  }
+  .related__title:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .related__note {
+    flex: 1 1 100%;
+    margin: 0;
+    padding-left: calc(2ch + var(--space-4));
+    color: var(--slate);
   }
   .related__planned {
     padding: 3px 11px;

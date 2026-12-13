@@ -10,13 +10,16 @@ interface Props {
   opportunity: Opportunity;
 }
 
-/** A featured opportunity has its own page and a photograph; the others are planned, text only, and not linked. */
+/**
+ * An opportunity with its own page is linked; one without is planned and text only.
+ * The featured one leads the library as a panel; a pictured one carries the engineering photograph.
+ */
 const { opportunity: o } = Astro.props;
 const href = opportunityHref(o);
 const titleId = `opp-${o.number}`;
 ---
-<article class:list={['opp', { 'opp--featured': o.hasPage }]} data-categories={o.categories.join(' ')} aria-labelledby={titleId}>
-  {o.hasPage && (
+<article class:list={['opp', { 'opp--featured': o.featured, 'opp--pictured': o.pictured }]} data-categories={o.categories.join(' ')} aria-labelledby={titleId}>
+  {o.pictured && (
     <figure class="opp__figure">
       <a href={href} tabindex="-1" aria-hidden="true">
         <Image class="opp__photo" src={photo} alt="An engineer probing a circuit board beside a laptop showing signal traces and an oscilloscope" widths={[480, 760, 1134]} sizes="(min-width: 861px) 46vw, 100vw" />
@@ -24,18 +27,20 @@ const titleId = `opp-${o.number}`;
       <figcaption class="mono-figure">Illustrative image, not a Conjurer customer.</figcaption>
     </figure>
   )}
-  <div class="opp__body">
+  <div class="opp__head">
     <div class="opp__meta">
-      <span class="opp__num">{o.number}{o.hasPage && ' · Featured'}</span>
+      <span class="opp__num">{o.featured ? 'Featured opportunity' : o.number}</span>
       <CategoryChips categories={o.categories} />
     </div>
     <h3 id={titleId} class="opp__title display-title">{o.hasPage ? <a href={href}>{o.title}</a> : o.title}</h3>
     <p class="opp__question display-subhead">{o.question}</p>
+  </div>
+  <div class="opp__body">
     <p class="opp__desc">{o.description}</p>
     <p class="opp__benefit"><span class="opp__benefit-label mono-eyebrow">What it could give you</span>{o.benefit}</p>
     <div class="opp__actions">
       {o.hasPage ? (
-        <Button href={href}>Explore this opportunity</Button>
+        <Button href={href}>{o.featured ? 'Explore the opportunity' : 'Explore this opportunity'}</Button>
       ) : (
         <>
           <span class="opp__planned mono-figure">Full article in preparation</span>
@@ -47,20 +52,37 @@ const titleId = `opp-${o.number}`;
 </article>
 
 <style>
+  /* A plain card stacks its head over its body. */
   .opp {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-5) var(--space-7);
+    flex-direction: column;
+    gap: var(--space-3);
     padding: var(--space-6) 0;
     border-bottom: var(--hairline) solid var(--rule);
   }
   .opp[hidden] {
     display: none;
   }
+  .opp__head,
+  .opp__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 44em;
+  }
+  /* A pictured card puts its photograph beside the head and body, when there is room. */
+  .opp--pictured {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(24em, 100%), 1fr));
+    align-content: center;
+    gap: var(--space-3) var(--space-7);
+  }
+  .opp--pictured .opp__figure {
+    grid-row: span 2;
+    align-self: center;
+  }
   .opp__figure {
-    flex: 1 1 min(26em, 100%);
-    margin: 0;
+    margin: 0 0 var(--space-3);
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
@@ -77,12 +99,32 @@ const titleId = `opp-${o.number}`;
   .opp__figure figcaption {
     color: var(--slate);
   }
-  .opp__body {
-    flex: 1 1 min(24em, 100%);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    max-width: 44em;
+  /* The featured lead: a panel, its head and body side by side when there is room. */
+  .opp--featured {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-4) var(--space-8);
+    margin-bottom: var(--space-4);
+    padding: var(--space-6) var(--space-5);
+    background: var(--paper-light);
+    border: var(--hairline) solid var(--rule);
+    border-top: 3px solid var(--teal-deep);
+    border-radius: var(--radius-md);
+  }
+  .opp--featured .opp__head {
+    flex: 1.2 1 min(24em, 100%);
+  }
+  .opp--featured .opp__body {
+    flex: 1 1 min(20em, 100%);
+  }
+  @media (min-width: 861px) {
+    .opp--featured {
+      padding: var(--space-7);
+    }
+    .opp--featured .opp__body {
+      padding-top: var(--space-6);
+    }
   }
   .opp__meta {
     display: flex;
@@ -93,6 +135,10 @@ const titleId = `opp-${o.number}`;
   .opp__num {
     font: 400 13px/1.4 var(--font-mono);
     color: var(--teal-deep);
+  }
+  .opp--featured .opp__num {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
   }
   .opp__title {
     font-size: clamp(1.35em, 2.2vw, 1.75em);
