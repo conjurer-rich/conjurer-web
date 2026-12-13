@@ -101,6 +101,10 @@ export function CapacityCalculator({
             <strong>Capacity value is not a cost saving.</strong> It is the cost of the engineering time that could go to products, customers and new
             work. Actual results depend on your team, products and practices.
           </p>
+          <p className="cj-calc__method">
+            Method: gross hours = engineers × hours per week × working weeks. Days assume 7.5 hours. Redirected days = gross days × share. Value =
+            gross hours × share × hourly cost, where hourly cost = annual cost ÷ (working weeks × 37.5).
+          </p>
         </div>
       </div>
       {question !== null && (
@@ -109,10 +113,6 @@ export function CapacityCalculator({
           <Button href={contactHref}>Start a conversation</Button>
         </div>
       )}
-      <p className="cj-calc__method">
-        Method: gross hours = engineers × hours per week × working weeks. Days assume 7.5 hours. Redirected days = gross days × share. Value = gross
-        hours × share × hourly cost, where hourly cost = annual cost ÷ (working weeks × 37.5).
-      </p>
     </div>
   );
 }

@@ -51,8 +51,9 @@ describe('homepage build output', () => {
     expect(html).toContain('Capacity value is not a cost saving');
   });
 
-  it('ends the calculator with its method, leaving the question to the closing section', () => {
-    expect(html).toContain('Method: gross hours');
+  it('puts the method in the results panel, leaving the question to the closing section', () => {
+    const panel = html.slice(html.indexOf('cj-calc__panel'));
+    expect(panel.indexOf('Method: gross hours')).toBeGreaterThan(panel.indexOf('Capacity value is not a cost saving'));
     expect(html).not.toContain('cj-calc__ask');
   });
 
