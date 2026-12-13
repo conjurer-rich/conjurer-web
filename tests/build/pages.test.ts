@@ -90,6 +90,12 @@ describe('our approach page', () => {
     for (const n of ['01', '02', '03']) expect(html).toContain(`fig. ${n}`);
     expect(html).toMatch(/<ol class="visually-hidden"[^>]*>[\s\S]*Understand[\s\S]*Observe/);
   });
+
+  it('describes how progress is tracked without naming a tool', () => {
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    expect(main).toContain('We connect engineering challenges, improvement decisions and business outcomes');
+    expect(main).not.toContain('fastflowtoolkit.com');
+  });
 });
 
 describe("what's possible library", () => {
