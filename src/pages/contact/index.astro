@@ -45,20 +45,6 @@ const expect = [
         <li><a class="cj-link" href={BOOKING_HREF}>Book an introductory conversation</a></li>
         <li>Or email us: <a class="cj-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
       </ul>
-      {/* Reclaim's scheduling widget. Without JavaScript, the booking link above still works. */}
-      <div class="direct__booking">
-        <script is:inline src="https://meet.reclaimai.com/scripts/embed-scheduling-link.0.x.x.js" data-id="9d572ef6-550c-4e3e-8271-a028036dd26e" data-redirect="NONE"></script>
-      </div>
-      {/* Reclaim's widget adds an <object> with no name; screen readers need one. */}
-      <script is:inline>
-        (() => {
-          const box = document.querySelector('.direct__booking');
-          if (!box) return;
-          const name = () => box.querySelectorAll('object:not([title])').forEach((o) => o.setAttribute('title', 'Book a meeting with Rich Allen'));
-          name();
-          new MutationObserver(name).observe(box, { childList: true, subtree: true });
-        })();
-      </script>
     </div>
   </Section>
 </BaseLayout>
@@ -123,10 +109,6 @@ const expect = [
     flex-wrap: wrap;
     gap: var(--space-3) var(--space-6);
     overflow-wrap: anywhere;
-  }
-  .direct__booking {
-    flex: 1 1 100%;
-    min-width: 0;
   }
   @media (min-width: 861px) {
     .talk {
