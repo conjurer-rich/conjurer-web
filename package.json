@@ -11,8 +11,6 @@
     "preview": "astro preview",
     "test": "vitest run",
     "astro": "astro",
-    "tokens": "tsx scripts/build-tokens.ts",
-    "prebuild": "npm run tokens",
     "check:urls": "tsx scripts/check-urls.ts",
     "check": "astro check",
     "test:e2e": "playwright test"
