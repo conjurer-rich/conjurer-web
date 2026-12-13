@@ -24,7 +24,7 @@ const total = OPPORTUNITIES.length;
       {OPPORTUNITIES.map((o) => <OpportunityCard opportunity={o} />)}
     </div>
     <div class="library__legend">
-      <p class="library__legend-title">How we label evidence</p>
+      <p class="library__legend-title mono-eyebrow">How we label evidence</p>
       <ul>
         {(Object.keys(EVIDENCE) as Evidence[]).map((e) => <li><EvidenceBadge evidence={e} withMeaning /></li>)}
       </ul>
@@ -131,8 +131,6 @@ const total = OPPORTUNITIES.length;
   }
   .library__legend-title {
     margin: 0;
-    font: 400 12px/1.4 var(--font-mono);
-    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--teal-deep);
   }

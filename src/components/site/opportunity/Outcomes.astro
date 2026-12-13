@@ -10,14 +10,14 @@ const { outcomes, consideration } = Astro.props;
   <ol class="outcomes__list">
     {outcomes.map((o, i) => (
       <li>
-        <span class="outcomes__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-        <h3>{o.title}</h3>
+        <span class="outcomes__num mono-figure" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <h3 class="display-title">{o.title}</h3>
         <p>{o.text}</p>
       </li>
     ))}
   </ol>
   <aside class="outcomes__note" aria-label="An important consideration">
-    <h3><span class="outcomes__node" aria-hidden="true"></span>{consideration.title}</h3>
+    <h3 class="display-subhead"><span class="outcomes__node" aria-hidden="true"></span>{consideration.title}</h3>
     <p>{consideration.text}</p>
   </aside>
 </div>
@@ -44,13 +44,11 @@ const { outcomes, consideration } = Astro.props;
     border-top: 2px solid var(--teal-deep);
   }
   .outcomes__num {
-    font: 400 12px/1.4 var(--font-mono);
     color: var(--teal-deep);
   }
   .outcomes__list h3 {
+    font-size: clamp(1.3em, 2vw, 1.6em);
     margin: 0;
-    font: 600 clamp(1.3em, 2vw, 1.6em) / 1.2 var(--font-display);
-    letter-spacing: -0.015em;
   }
   .outcomes__list p {
     margin: 0;
@@ -71,7 +69,6 @@ const { outcomes, consideration } = Astro.props;
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    font: 600 1.25em/1.3 var(--font-display);
   }
   .outcomes__note p {
     flex: 1 1 min(24em, 100%);

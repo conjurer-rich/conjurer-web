@@ -22,7 +22,7 @@ const rows = [
       <Figure number="01" caption="Illustrative example, not measured customer data. Dots are work waiting. Speeding up one activity moves the queue to the next.">
         {rows.map((row) => (
           <div class="flow">
-            <p class="flow__label">{row.label}</p>
+            <p class="flow__label mono-eyebrow">{row.label}</p>
             <ol class="flow__steps">
               {STEPS.map((step) => {
                 const isConstraint = step === row.constraint;
@@ -75,8 +75,6 @@ const rows = [
   }
   .flow__label {
     margin: 0 0 var(--space-3);
-    font: 400 12px/1.4 var(--font-mono);
-    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--teal-deep);
   }

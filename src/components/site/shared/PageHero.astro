@@ -20,7 +20,7 @@ const { eyebrow, title, accent, inline = false } = Astro.props;
       {title}{accent && <>{inline ? ' ' : <br />}<span class="page-hero__accent">{accent}</span></>}
     </SectionHeading>
     <div class="page-hero__text">
-      <div class="page-hero__lead"><slot /></div>
+      <div class="page-hero__lead text-lead"><slot /></div>
       {Astro.slots.has('aside') && <div class="page-hero__aside"><slot name="aside" /></div>}
     </div>
   </div>
@@ -53,8 +53,6 @@ const { eyebrow, title, accent, inline = false } = Astro.props;
   .page-hero__lead {
     flex: 1 1 min(28em, 100%);
     max-width: 34em;
-    font-size: 1.2em;
-    line-height: 1.55;
   }
   .page-hero__aside {
     flex: 1 1 min(22em, 100%);

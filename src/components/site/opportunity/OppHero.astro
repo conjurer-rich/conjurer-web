@@ -22,12 +22,12 @@ const { opportunity: o, image, alt, caption } = Astro.props;
       <div class="opp-hero__text">
         <CategoryChips categories={o.categories} />
         <SectionHeading id="h-top" level="h1" size="display">{o.title}</SectionHeading>
-        <p class="opp-hero__question">{o.question}</p>
+        <p class="opp-hero__question display-subhead">{o.question}</p>
         <EvidenceBadge evidence={o.evidence} />
       </div>
       <figure class="opp-hero__figure">
         <Image class="opp-hero__photo" src={image} alt={alt} widths={[480, 760, 1134]} sizes="(min-width: 861px) 40vw, 100vw" loading="eager" />
-        <figcaption>{caption}</figcaption>
+        <figcaption class="mono-figure">{caption}</figcaption>
       </figure>
     </div>
   </div>
@@ -74,10 +74,9 @@ const { opportunity: o, image, alt, caption } = Astro.props;
     font-size: clamp(2em, 4.6vw, 4em);
   }
   .opp-hero__question {
+    font-size: clamp(1.2em, 2vw, 1.7em);
     margin: 0;
     max-width: 24em;
-    font: 500 clamp(1.2em, 2vw, 1.7em) / 1.3 var(--font-display);
-    letter-spacing: -0.01em;
     color: var(--teal-deep);
   }
   .opp-hero__figure {
@@ -97,7 +96,6 @@ const { opportunity: o, image, alt, caption } = Astro.props;
     background: var(--photo-ground);
   }
   .opp-hero__figure figcaption {
-    font: 400 12px/1.5 var(--font-mono);
     color: var(--slate);
   }
   @media (min-width: 861px) {

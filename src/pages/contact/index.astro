@@ -25,10 +25,10 @@ const expect = [
       <div class="talk__intro">
         <Eyebrow>Let’s talk</Eyebrow>
         <SectionHeading id="h-top" level="h1" size="display">What would you like to make possible?</SectionHeading>
-        <p class="talk__lead">You don’t need an AI strategy, a detailed plan or even a particular solution in mind.</p>
+        <p class="talk__lead text-lead">You don’t need an AI strategy, a detailed plan or even a particular solution in mind.</p>
         <p class="talk__sub">Tell us about your business and the things you’d like to achieve. We can explore the possibilities together.</p>
         <div class="talk__expect">
-          <h2 class="talk__label" id="h-expect">What to expect</h2>
+          <h2 class="talk__label mono-eyebrow" id="h-expect">What to expect</h2>
           <RuledList items={expect} label="What to expect" />
         </div>
       </div>
@@ -73,8 +73,6 @@ const expect = [
   }
   .talk__lead {
     margin: var(--space-2) 0 0;
-    font-size: 1.2em;
-    line-height: 1.5;
   }
   .talk__sub {
     margin: 0;
@@ -89,8 +87,6 @@ const expect = [
   }
   .talk__label {
     margin: 0;
-    font: 400 13px/1.4 var(--font-mono);
-    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--teal-deep);
   }

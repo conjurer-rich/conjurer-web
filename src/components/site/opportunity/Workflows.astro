@@ -14,7 +14,7 @@ const rows = [
 <Figure number="" caption="Illustrative workflows.">
   {rows.map((row, r) => (
     <div class="wf">
-      <p class="wf__label" id={`wf-${r}`}>{row.label}</p>
+      <p class="wf__label mono-eyebrow" id={`wf-${r}`}>{row.label}</p>
       <ol class="wf__steps" aria-labelledby={`wf-${r}`}>
         {row.steps.map((s) => (
           <li class:list={['wf__step', s.kind && `wf__step--${s.kind}`]}>
@@ -40,8 +40,6 @@ const rows = [
   }
   .wf__label {
     margin: 0 0 var(--space-3);
-    font: 400 12px/1.4 var(--font-mono);
-    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--teal-deep);
   }

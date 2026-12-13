@@ -18,7 +18,7 @@ const fields = [
     netlify-honeypot="company-website"
     aria-labelledby="h-form"
   >
-    <h2 id="h-form" class="enquiry__title">Start a conversation</h2>
+    <h2 id="h-form" class="enquiry__title display-title">Start a conversation</h2>
     <input type="hidden" name="form-name" value={ENQUIRY_FORM_NAME} />
     <p class="enquiry__trap">
       <label>Leave this empty if you are a person: <input name="company-website" tabindex="-1" autocomplete="off" /></label>
@@ -34,7 +34,7 @@ const fields = [
       <div class="enquiry__field">
         <div class="enquiry__label-row">
           <label for={`f-${f.id}`}>{f.label}</label>
-          <span class="enquiry__need" aria-hidden="true">required</span>
+          <span class="enquiry__need mono-figure" aria-hidden="true">required</span>
         </div>
         <input id={`f-${f.id}`} name={f.id} type={f.type} autocomplete={f.autocomplete} required spellcheck={f.type === 'email' ? 'false' : undefined} />
         <p class="enquiry__error" id={`e-${f.id}`} data-error={f.id} hidden></p>
@@ -44,7 +44,7 @@ const fields = [
     <div class="enquiry__field">
       <div class="enquiry__label-row">
         <label for="f-message">What would you like to explore?</label>
-        <span class="enquiry__need">optional</span>
+        <span class="enquiry__need mono-figure">optional</span>
       </div>
       <textarea id="f-message" name="message" rows="5" placeholder="An engineering challenge, an idea you’ve been considering, or simply curiosity about what’s possible..."></textarea>
     </div>
@@ -61,7 +61,7 @@ const fields = [
     <span class="enquiry__tick" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </span>
-    <h2 id="h-sent" class="enquiry__sent-title" tabindex="-1">Thank you for getting in touch.</h2>
+    <h2 id="h-sent" class="enquiry__sent-title display-title" tabindex="-1">Thank you for getting in touch.</h2>
     <p>We’re looking forward to hearing more about your business and exploring what might be possible. We’ll be in touch to arrange a conversation.</p>
   </div>
 </div>
@@ -167,9 +167,8 @@ const fields = [
     gap: var(--space-5);
   }
   .enquiry__title {
+    font-size: clamp(1.5em, 2.4vw, 2em);
     margin: 0;
-    font: 600 clamp(1.5em, 2.4vw, 2em) / 1.2 var(--font-display);
-    letter-spacing: -0.02em;
   }
   .enquiry__trap {
     position: absolute;
@@ -212,7 +211,6 @@ const fields = [
     font-weight: 600;
   }
   .enquiry__need {
-    font: 400 12px/1.4 var(--font-mono);
     color: var(--slate);
   }
   .enquiry input:not([type='hidden']),
@@ -307,9 +305,8 @@ const fields = [
     color: var(--paper);
   }
   .enquiry__sent-title {
+    font-size: clamp(1.8em, 3.4vw, 2.6em);
     margin: 0;
-    font: 600 clamp(1.8em, 3.4vw, 2.6em) / 1.1 var(--font-display);
-    letter-spacing: -0.025em;
   }
   .enquiry__sent-title:focus {
     outline: none;

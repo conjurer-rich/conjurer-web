@@ -17,10 +17,10 @@ const { heading, secondary, eyebrow = 'Making more possible.' } = Astro.props;
   <div class="cta">
     {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
     <SectionHeading id="h-cta">{heading}</SectionHeading>
-    {Astro.slots.has('default') && <div class="cta__text"><slot /></div>}
+    {Astro.slots.has('default') && <div class="cta__text text-lead"><slot /></div>}
     <div class="cta__actions">
       <Button href={CONTACT_HREF} variant="on-ink">Start a conversation</Button>
-      {secondary && <a class="cta__secondary" href={secondary.href}>{secondary.label}</a>}
+      {secondary && <a class="cta__secondary text-button" href={secondary.href}>{secondary.label}</a>}
     </div>
   </div>
 </Section>
@@ -37,8 +37,6 @@ const { heading, secondary, eyebrow = 'Making more possible.' } = Astro.props;
   }
   .cta__text {
     max-width: 34em;
-    font-size: 1.2em;
-    line-height: 1.55;
   }
   .cta__text :global(p) {
     margin: 0 0 0.8em;
@@ -60,7 +58,6 @@ const { heading, secondary, eyebrow = 'Making more possible.' } = Astro.props;
     border: 1px solid var(--paper);
     border-radius: var(--radius-pill);
     color: var(--paper);
-    font: 600 16px/1.2 var(--font-body);
     text-decoration: none;
     transition: background 0.15s, color 0.15s;
   }
