@@ -3,8 +3,7 @@ import { TraceDivider } from '../../conjurer';
 import Section from '../Section.astro';
 import SectionHeading from '../SectionHeading.astro';
 import OpportunityCard from './OpportunityCard.astro';
-import EvidenceBadge from './EvidenceBadge.astro';
-import { CATEGORIES, EVIDENCE, OPPORTUNITIES, countText, type Evidence } from '../../../lib/opportunities';
+import { CATEGORIES, OPPORTUNITIES, countText } from '../../../lib/opportunities';
 
 const total = OPPORTUNITIES.length;
 ---
@@ -22,12 +21,6 @@ const total = OPPORTUNITIES.length;
     </div>
     <div class="library__list">
       {OPPORTUNITIES.map((o) => <OpportunityCard opportunity={o} />)}
-    </div>
-    <div class="library__legend">
-      <p class="library__legend-title mono-eyebrow">How we label evidence</p>
-      <ul>
-        {(Object.keys(EVIDENCE) as Evidence[]).map((e) => <li><EvidenceBadge evidence={e} withMeaning /></li>)}
-      </ul>
     </div>
   </div>
 </Section>
@@ -122,24 +115,5 @@ const total = OPPORTUNITIES.length;
   .library__list {
     display: flex;
     flex-direction: column;
-  }
-  .library__legend {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-3) var(--space-6);
-  }
-  .library__legend-title {
-    margin: 0;
-    text-transform: uppercase;
-    color: var(--teal-deep);
-  }
-  .library__legend ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-6);
   }
 </style>
