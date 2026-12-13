@@ -120,6 +120,11 @@ describe('about page', () => {
     expect(html).toMatch(/<section\b[^>]*id="rich-allen"[^>]*aria-labelledby="h-founder"/);
   });
 
+  it('describes our own engineering without pointing to products it no longer shows', () => {
+    expect(html).toContain('We use these working practices every day in our own software development.');
+    expect(html).not.toContain('our own software products');
+  });
+
   it('introduces the founder with a described photo', () => {
     expect(html).toContain('Rich Allen');
     expect(html).toMatch(/<img[^>]*alt="[^"]+"/);
