@@ -25,9 +25,9 @@ const width = (m: number | null) => (m === null || longest === 0 ? 0 : (m / long
         <p class="calc__mini-foot">Same value · lower investment</p>
       </div>
       <div class="calc__intro">
-        <p class="calc__kicker mono-eyebrow">Explore the numbers · optional</p>
-        <h2 id="h-calc" class="calc__title display-title">Could that engineering project now be worth doing?</h2>
-        <p>Enter your own estimates for a project you once ruled out, and compare how a change in implementation effort affects the time it takes to recover the investment.</p>
+        <p class="calc__kicker mono-eyebrow">Optional</p>
+        <h2 id="h-calc" class="calc__title display-title">Could that project now be worth doing?</h2>
+        <p>Explore how a change in engineering effort could affect the business case for a previously deferred project.</p>
         <button class="calc__toggle text-button" type="button" aria-expanded="false" aria-controls="viability-panel" data-viability-toggle>Explore the calculator</button>
       </div>
     </div>
@@ -169,7 +169,7 @@ const width = (m: number | null) => (m === null || longest === 0 ? 0 : (m / long
 
 <style>
   .calc {
-    padding: var(--space-7) var(--space-5);
+    padding: var(--space-6) var(--space-5);
     background: var(--paper);
   }
   .calc[hidden],
@@ -476,7 +476,7 @@ const width = (m: number | null) => (m === null || longest === 0 ? 0 : (m / long
   }
   @media (min-width: 861px) {
     .calc {
-      padding: var(--space-8) var(--gutter);
+      padding: var(--space-7) var(--gutter);
     }
   }
 </style>

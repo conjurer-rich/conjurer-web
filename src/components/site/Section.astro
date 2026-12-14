@@ -5,11 +5,13 @@ interface Props {
   /** The id of the section's heading. */
   labelledby: string;
   tone?: 'paper' | 'light' | 'ink' | 'teal';
+  /** compact: less padding and a tighter gap, for a short section that should not fill a screen. */
+  density?: 'default' | 'compact';
 }
 
-const { id, labelledby, tone = 'paper' } = Astro.props;
+const { id, labelledby, tone = 'paper', density = 'default' } = Astro.props;
 ---
-<section id={id} aria-labelledby={labelledby} class:list={['site-section', `site-section--${tone}`, { 'cj-ink': tone === 'ink' || tone === 'teal' }]}>
+<section id={id} aria-labelledby={labelledby} class:list={['site-section', `site-section--${tone}`, { 'site-section--compact': density === 'compact' }, { 'cj-ink': tone === 'ink' || tone === 'teal' }]}>
   <div class="site-section__inner">
     <slot />
   </div>
@@ -26,6 +28,9 @@ const { id, labelledby, tone = 'paper' } = Astro.props;
   .site-section--teal {
     background: var(--teal-deep);
     color: var(--paper);
+  }
+  .site-section--compact > .site-section__inner {
+    gap: var(--space-5);
   }
   .site-section__inner {
     max-width: var(--measure);
@@ -48,6 +53,12 @@ const { id, labelledby, tone = 'paper' } = Astro.props;
     }
     .site-section__inner {
       gap: var(--space-8);
+    }
+    .site-section--compact {
+      padding: var(--space-8) var(--gutter);
+    }
+    .site-section--compact > .site-section__inner {
+      gap: var(--space-6);
     }
   }
 </style>

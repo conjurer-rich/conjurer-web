@@ -215,56 +215,61 @@ describe('opportunity 06 page', () => {
   const html = read('whats-possible/make-previously-unaffordable-engineering-improvements-possible/index.html');
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
 
-  it('has the briefed title, description and heading, under What’s possible', () => {
+  it('keeps the descriptive title in the metadata, leads with the question, under What’s possible', () => {
     expect(html).toContain('<title>Make previously unaffordable engineering improvements possible | Conjurer Solutions</title>');
     expect(html).toContain('<meta name="description" content="Discover how AI-assisted engineering could make previously deferred product improvements, modernisation projects and engineering tools commercially viable.">');
-    expect(html).toMatch(/<h1[^>]*>Make previously unaffordable engineering improvements possible\.?<\/h1>/);
+    expect(html).toMatch(/<h1[^>]*>What if it was worth doing now\?<\/h1>/);
     expect(html).toMatch(/<a[^>]*href="\/whats-possible\/"[^>]*aria-current="page"/);
     expect(html).toMatch(/href="\/whats-possible\/"[^>]*>[\s\S]{0,200}All opportunities/);
   });
 
-  it('opens with the question and the supporting copy, and no photo or evidence label', () => {
-    expect(main).toContain('What if the engineering projects you’ve been putting off for years were finally worth doing?');
-    expect(main).toContain('AI is changing the economics of engineering improvement, opening up opportunities that were previously too expensive, too difficult or too time-consuming to pursue.');
-    expect(main.slice(0, main.indexOf('h-familiar'))).not.toContain('<img');
+  it('opens with one supporting paragraph, and no separate question, photo or evidence label', () => {
+    const hero = main.slice(0, main.indexOf('h-familiar'));
+    expect(hero).toContain('AI is changing the economics of engineering. Projects that were once too expensive, too complex or too time-consuming may now be within reach.');
+    expect(hero).not.toContain('opp-hero__question');
+    expect(hero).not.toContain('<img');
     expect(main).not.toContain('Evidence:');
   });
 
-  it('lists the five familiar situations and the closing statement', () => {
+  it('shows four illustrative statements, not testimonials, and the closing sentence', () => {
+    expect(main).toContain('How often have you heard this?');
     for (const s of [
-      'Valuable product improvements never make it onto the roadmap.',
-      'Legacy systems are maintained rather than modernised.',
-      'Repetitive engineering tasks remain manual because automation has never justified the investment.',
-      'Useful internal engineering tools never get built.',
-      'Promising ideas are abandoned before their feasibility can be explored.',
+      '“We’ve wanted to modernise that product for years.”',
+      '“It would take too long to automate those tests.”',
+      '“We could really do with a tool that does that.”',
+      '“It’s a great idea, but we don’t have the resources.”',
     ]) expect(main).toContain(s);
-    expect(main).toContain('These aren’t necessarily bad decisions. They reflect the constraints your business was working within at the time.');
+    expect(main).toContain('aria-label="Illustrative statements"');
+    expect(main).not.toContain('<blockquote');
+    expect(main).toContain('Those were probably reasonable decisions at the time.');
   });
 
-  it('explains the changed constraints with an illustrative business-case diagram', () => {
-    expect(main).toContain('What if those constraints have changed?');
-    expect(main).toContain('That changes which opportunities are worth exploring.');
-    expect(main).toContain('Reconsidering the business case');
-    expect(main).toMatch(/Illustrative scenario/);
-    for (const s of ['Significant investigation effort.', 'Investment difficult to justify.', 'AI-assisted investigation.', 'Potentially viable opportunity.']) expect(main).toContain(s);
+  it('explains the changed economics with a simplified, illustrative comparison', () => {
+    expect(main).toContain('The value hasn’t changed. The cost might have.');
+    expect(main).toContain('That could change which projects make commercial sense.');
+    for (const s of ['Previously', 'Higher investment needed', 'Difficult to justify.', 'Worth reconsidering', 'Unchanged expected business value', 'Potentially lower investment needed', 'Potentially viable.']) expect(main).toContain(s);
+    expect(main).toContain('not measured results');
+    expect(main).not.toContain('Significant investigation effort.');
+    expect(main).not.toContain('That changes which opportunities are worth exploring.');
     expect(main.slice(0, main.indexOf('data-viability'))).not.toMatch(/£\d/);
   });
 
   it('offers four possibilities and keeps the business case in view', () => {
-    for (const t of ['Modernise existing products', 'Build the tools you’ve always needed', 'Explore more ideas', 'Address long-standing engineering problems']) expect(main).toContain(t);
+    for (const t of ['Give existing products a new lease of life', 'Build the tools you’ve always needed', 'Explore ideas you’ve never had time for', 'Fix the things you’ve learned to live with']) expect(main).toContain(t);
     expect(main).toContain('The business case still matters.');
-    expect(main).toContain('But the assumptions behind your original decisions may be worth challenging.');
+    expect(main).toContain('Every improvement needs to justify its investment, including engineering quality and ongoing maintenance.');
   });
 
   it('hides the optional calculator until its script runs, with the qualification inside it', () => {
     expect(main).toMatch(/<section[^>]*data-viability[^>]*hidden/);
-    expect(main).toContain('Could that engineering project now be worth doing?');
+    expect(main).toContain('Could that project now be worth doing?');
+    expect(main).toContain('Explore how a change in engineering effort could affect the business case for a previously deferred project.');
     expect(main).toContain('This is an illustrative scenario, not a forecast. Revised implementation effort is a hypothetical input, not a prediction of AI productivity. Recovered engineering capacity does not necessarily represent a cash saving. Additional tooling, infrastructure and consulting costs are excluded.');
   });
 
   it('invites a conversation through the contact page, once', () => {
-    expect(main).toContain('What have you previously decided wasn’t worth doing?');
-    expect(main).toContain('Perhaps it’s time to reconsider them.');
+    expect(main).toContain('What’s been on your list for years?');
+    expect(main).toContain('Let’s explore whether things have changed.');
     expect(main.match(/>Start a conversation</g)).toHaveLength(1);
     expect(main).toContain('href="/contact"');
   });
@@ -272,8 +277,6 @@ describe('opportunity 06 page', () => {
   it('links related opportunities: the hardware page, and library previews for the rest', () => {
     expect(main).toMatch(/href="\/whats-possible\/develop-software-without-waiting-for-hardware\/"[^>]*>Develop software without waiting for hardware/);
     for (const n of ['02', '03', '04']) expect(main).toContain(`href="/whats-possible/#opp-${n}"`);
-    expect(main).toContain('A simulator that was previously too expensive to develop.');
-    expect(main).toContain('Knowledge sharing that previously required too much manual effort to establish and maintain.');
   });
 });
 

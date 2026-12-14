@@ -9,31 +9,22 @@ import Outcomes from '../../components/site/opportunity/Outcomes.astro';
 import ViabilityCalculator from '../../components/site/opportunity/ViabilityCalculator.astro';
 import OppCta from '../../components/site/opportunity/OppCta.astro';
 import Related from '../../components/site/opportunity/Related.astro';
-import { Eyebrow } from '../../components/conjurer';
 import { OPPORTUNITIES, opportunityHref } from '../../lib/opportunities';
 
 const opportunity = OPPORTUNITIES.find((o) => o.slug === 'make-previously-unaffordable-engineering-improvements-possible')!;
 const related = ['01', '02', '03', '04'].map((n) => OPPORTUNITIES.find((o) => o.number === n)!);
-const notes = [
-  'A simulator that was previously too expensive to develop.',
-  'A modernisation project that has been repeatedly deferred.',
-  'Test automation that has never justified the investment.',
-  'Knowledge sharing that previously required too much manual effort to establish and maintain.',
-];
-
-const situations = [
-  'Valuable product improvements never make it onto the roadmap.',
-  'Legacy systems are maintained rather than modernised.',
-  'Repetitive engineering tasks remain manual because automation has never justified the investment.',
-  'Useful internal engineering tools never get built.',
-  'Promising ideas are abandoned before their feasibility can be explored.',
+const heard = [
+  '“We’ve wanted to modernise that product for years.”',
+  '“It would take too long to automate those tests.”',
+  '“We could really do with a tool that does that.”',
+  '“It’s a great idea, but we don’t have the resources.”',
 ];
 
 const possibilities = [
-  { title: 'Modernise existing products', text: 'Revisit improvements that have been repeatedly deferred because of their complexity or cost.' },
-  { title: 'Build the tools you’ve always needed', text: 'Create bespoke simulators, diagnostic tools and automated test environments that previously couldn’t justify the investment.' },
-  { title: 'Explore more ideas', text: 'Investigate the feasibility of new products, features and improvements before committing significant engineering resources.' },
-  { title: 'Address long-standing engineering problems', text: 'Tackle the underlying issues your team has learned to work around rather than resolve.' },
+  { title: 'Give existing products a new lease of life', text: 'Modernise ageing software, firmware and product components that have become difficult to maintain.' },
+  { title: 'Build the tools you’ve always needed', text: 'Create bespoke simulators, diagnostic tools and automated test environments.' },
+  { title: 'Explore ideas you’ve never had time for', text: 'Investigate new products, features and technical approaches before committing significant resources.' },
+  { title: 'Fix the things you’ve learned to live with', text: 'Address recurring engineering problems, manual workarounds and unreliable processes.' },
 ];
 ---
 <BaseLayout
@@ -43,47 +34,45 @@ const possibilities = [
   path={opportunityHref(opportunity)}
   current="possible"
 >
-  <OppHero opportunity={opportunity} question="What if the engineering projects you’ve been putting off for years were finally worth doing?">
-    <p>AI is changing the economics of engineering improvement, opening up opportunities that were previously too expensive, too difficult or too time-consuming to pursue.</p>
+  <OppHero opportunity={opportunity} heading="What if it was worth doing now?" question={false}>
+    <p>AI is changing the economics of engineering. Projects that were once too expensive, too complex or too time-consuming may now be within reach.</p>
   </OppHero>
 
-  <Familiar situations={situations}>
-    <p>These aren’t necessarily bad decisions. They reflect the constraints your business was working within at the time.</p>
+  <Familiar situations={heard} heading="How often have you heard this?" quotes>
+    <p>Those were probably reasonable decisions at the time.</p>
   </Familiar>
 
-  <Section labelledby="h-changed">
+  <Section labelledby="h-changed" density="compact">
     <div class="changed">
       <div class="changed__text">
-        <Eyebrow>A different calculation</Eyebrow>
-        <SectionHeading id="h-changed">What if those constraints have changed?</SectionHeading>
-        <p>AI-assisted engineering can help reduce the effort involved in understanding existing products, investigating technical possibilities, developing solutions and creating the tools needed to verify them.</p>
-        <p>An improvement that once required weeks of specialist engineering effort may now be more achievable.</p>
-        <p class="changed__lead">That changes which opportunities are worth exploring.</p>
+        <SectionHeading id="h-changed">The value hasn’t changed. The cost might have.</SectionHeading>
+        <p>AI can help reduce the effort involved in investigating, developing and verifying engineering improvements.</p>
+        <p>That could change which projects make commercial sense.</p>
       </div>
       <div class="changed__fig"><BusinessCase /></div>
     </div>
   </Section>
 
-  <Section labelledby="h-outcomes" tone="light">
+  <Section labelledby="h-outcomes" tone="light" density="compact">
     <SectionHeading id="h-outcomes">What could this make possible?</SectionHeading>
     <Outcomes
       pairs
       outcomes={possibilities}
       consideration={{
         title: 'The business case still matters.',
-        text: 'Not every previously deferred project will become viable. Engineering quality, implementation costs, ongoing maintenance and expected business value still need to be considered. But the assumptions behind your original decisions may be worth challenging.',
+        text: 'Every improvement needs to justify its investment, including engineering quality and ongoing maintenance.',
       }}
     />
   </Section>
 
   <ViabilityCalculator />
 
-  <OppCta heading="What have you previously decided wasn’t worth doing?">
-    <p>Think about the engineering improvements, product ideas and internal tools your business has ruled out over the years.</p>
-    <p>Perhaps it’s time to reconsider them.</p>
+  <OppCta heading="What’s been on your list for years?" compact>
+    <p>Tell us about an engineering project or improvement you’ve never been able to justify.</p>
+    <p>Let’s explore whether things have changed.</p>
   </OppCta>
 
-  <Related related={related} notes={notes} />
+  <Related related={related} />
 </BaseLayout>
 
 <style>
@@ -100,18 +89,18 @@ const possibilities = [
     gap: var(--space-4);
     max-width: 30em;
   }
+  /* Section headings at a compact scale, so no one section reads as the page's headline. */
+  :global(#h-outcomes),
+  .changed__text :global(.heading) {
+    font-size: clamp(1.9em, 3.6vw, 2.9em);
+  }
   .changed__text p {
     margin: 0;
     font-size: 1.1em;
     line-height: 1.6;
   }
-  .changed__text .changed__lead {
-    padding-left: var(--space-4);
-    border-left: 2px solid var(--copper);
-    font-weight: 600;
-  }
   .changed__fig {
-    flex: 1.3 1 min(26em, 100%);
+    flex: 1.5 1 min(26em, 100%);
     min-width: 0;
   }
 </style>

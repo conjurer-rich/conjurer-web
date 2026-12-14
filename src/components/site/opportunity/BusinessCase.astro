@@ -5,89 +5,49 @@ import Figure from '../shared/Figure.astro';
  * Reconsidering the business case: the same expected value, set against a higher and then a lower
  * investment. The bar lengths are relative and illustrative; there are no figures behind them.
  */
-const scenarios = [
-  {
-    id: 'before',
-    label: 'Previously',
-    investment: 88,
-    verdict: 'The investment outweighs the expected value.',
-    points: [
-      'Significant investigation effort.',
-      'Expensive bespoke development.',
-      'Extensive manual verification.',
-      'Limited available engineering capacity.',
-      'Investment difficult to justify.',
-    ],
-  },
-  {
-    id: 'now',
-    label: 'Now worth reconsidering',
-    investment: 38,
-    verdict: 'The same value may now justify the investment.',
-    points: [
-      'AI-assisted investigation.',
-      'More achievable implementation.',
-      'AI-assisted test development and automation.',
-      'New ways to use existing expertise.',
-      'Potentially viable opportunity.',
-    ],
-  },
-];
 const VALUE = 60;
+const scenarios = [
+  { id: 'before', label: 'Previously', value: 'Expected business value', investmentName: 'Higher investment needed', investment: 88, verdict: 'Difficult to justify.' },
+  { id: 'now', label: 'Worth reconsidering', value: 'Unchanged expected business value', investmentName: 'Potentially lower investment needed', investment: 38, verdict: 'Potentially viable.' },
+];
 ---
-<Figure caption="Illustrative scenario · relative, not to scale · no real figures. A lower investment is possible for some improvements, not all.">
-  <p class="bc__title mono-eyebrow">Reconsidering the business case</p>
+<Figure caption="Illustrative comparison · relative, not to scale · not measured results.">
   <div class="bc">
     {scenarios.map((s) => (
       <section class:list={['bc__case', `bc__case--${s.id}`]} aria-labelledby={`bc-${s.id}`}>
-        <h3 id={`bc-${s.id}`} class="bc__label">{s.label}</h3>
-        <div class="bc__bars" aria-hidden="true">
-          <div class="bc__bar">
-            <span class="bc__bar-name mono-figure">Expected business value</span>
-            <span class="bc__track"><span class="bc__fill bc__fill--value" style={`width: ${VALUE}%`}></span></span>
-          </div>
-          <div class="bc__bar">
-            <span class="bc__bar-name mono-figure">Investment needed</span>
-            <span class="bc__track"><span class="bc__fill bc__fill--cost" style={`width: ${s.investment}%`}></span></span>
-          </div>
+        <h3 id={`bc-${s.id}`} class="bc__label mono-eyebrow">{s.label}</h3>
+        <div class="bc__bar">
+          <span class="bc__bar-name mono-figure">{s.value}</span>
+          <span class="bc__track" aria-hidden="true"><span class="bc__fill bc__fill--value" style={`width: ${VALUE}%`}></span></span>
+        </div>
+        <div class="bc__bar">
+          <span class="bc__bar-name mono-figure">{s.investmentName}</span>
+          <span class="bc__track" aria-hidden="true"><span class="bc__fill bc__fill--cost" style={`width: ${s.investment}%`}></span></span>
         </div>
         <p class="bc__verdict"><span class="bc__node" aria-hidden="true"></span>{s.verdict}</p>
-        <ul class="bc__points">
-          {s.points.map((p) => <li>{p}</li>)}
-        </ul>
       </section>
     ))}
   </div>
 </Figure>
 
 <style>
-  .bc__title {
-    margin: 0 0 var(--space-4);
-    text-transform: uppercase;
-    color: var(--teal-deep);
-  }
   .bc {
     display: grid;
-    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(14em, 100%), 1fr));
+    gap: var(--space-5) var(--space-6);
   }
   .bc__case {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
   }
-  .bc__case--now {
-    padding-top: var(--space-5);
-    border-top: var(--hairline) solid var(--rule);
-  }
   .bc__label {
     margin: 0;
-    font: 600 1.05em/1.3 var(--font-body);
-    color: var(--ink);
+    text-transform: uppercase;
+    color: var(--slate);
   }
-  .bc__bars {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+  .bc__case--now .bc__label {
+    color: var(--teal-deep);
   }
   .bc__bar {
     display: flex;
@@ -133,16 +93,5 @@ const VALUE = 60;
   .bc__case--now .bc__node {
     border-color: var(--teal-deep);
     background: radial-gradient(circle, var(--teal-deep) 0 34%, transparent 38%);
-  }
-  .bc__points {
-    margin: 0;
-    padding: var(--space-3) 0 0;
-    list-style: none;
-    border-top: var(--hairline) solid var(--rule);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 0.93em;
-    color: var(--slate);
   }
 </style>

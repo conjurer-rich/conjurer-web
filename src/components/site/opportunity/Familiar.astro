@@ -5,19 +5,35 @@ import Section from '../Section.astro';
 
 interface Props {
   situations: readonly string[];
+  heading?: string;
+  /**
+   * Show the situations as things a visitor may have heard said, two by two under the heading, rather
+   * than as a list beside it. They are illustrative, not quotations from customers.
+   */
+  quotes?: boolean;
 }
 
-/** "Sound familiar?": situations to recognise, with any child as a closing statement. */
-const { situations } = Astro.props;
+/** Situations to recognise, with any child as a closing statement. */
+const { situations, heading = 'Sound familiar?', quotes = false } = Astro.props;
 ---
-<Section labelledby="h-familiar" tone="light">
-  <div class="familiar">
-    <SectionHeading id="h-familiar">Sound familiar?</SectionHeading>
-    <div class="familiar__body">
-      <RuledList items={situations} marker="open" label="Recognisable situations" />
-      {Astro.slots.has('default') && <div class="familiar__close"><slot /></div>}
+<Section labelledby="h-familiar" tone="light" density={quotes ? 'compact' : 'default'}>
+  {quotes ? (
+    <div class="heard">
+      <SectionHeading id="h-familiar">{heading}</SectionHeading>
+      <ul class="heard__list" aria-label="Illustrative statements">
+        {situations.map((s) => <li class="display-subhead">{s}</li>)}
+      </ul>
+      {Astro.slots.has('default') && <div class="heard__close"><slot /></div>}
     </div>
-  </div>
+  ) : (
+    <div class="familiar">
+      <SectionHeading id="h-familiar">{heading}</SectionHeading>
+      <div class="familiar__body">
+        <RuledList items={situations} marker="open" label="Recognisable situations" />
+        {Astro.slots.has('default') && <div class="familiar__close"><slot /></div>}
+      </div>
+    </div>
+  )}
 </Section>
 
 <style>
@@ -52,5 +68,45 @@ const { situations } = Astro.props;
     margin: 0;
     font-size: 1.1em;
     line-height: 1.6;
+  }
+
+  .heard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .heard > :global(.heading) {
+    font-size: clamp(1.9em, 3.6vw, 2.9em);
+  }
+  .heard__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(max(16em, 40%), 100%), 1fr));
+    gap: 0 var(--space-7);
+  }
+  .heard__list li {
+    margin: 0;
+    padding: var(--space-4) 0 var(--space-4) var(--space-5);
+    border-top: var(--hairline) solid var(--rule);
+    position: relative;
+    font-size: clamp(1.15em, 1.8vw, 1.45em);
+    color: var(--ink);
+  }
+  /* A copper rule marks each as something said, without the weight of a pull quote. */
+  .heard__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(var(--space-4) + 0.2em);
+    bottom: calc(var(--space-4) + 0.2em);
+    border-left: 2px solid var(--copper);
+  }
+  .heard__close :global(p) {
+    margin: 0;
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: var(--slate);
   }
 </style>

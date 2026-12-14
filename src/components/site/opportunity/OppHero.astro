@@ -5,10 +5,18 @@ import type { Opportunity } from '../../../lib/opportunities';
 import CategoryChips from '../possible/CategoryChips.astro';
 import SectionHeading from '../SectionHeading.astro';
 
-/** Without a photograph the hero is text only; any child is supporting copy under the question. */
-type Props = { opportunity: Opportunity; question?: string } & ({ image: ImageMetadata; alt: string; caption: string } | { image?: undefined });
+/**
+ * Without a photograph the hero is text only, and any child sits directly under the heading as one
+ * composition. With one, the child is supporting copy beside it. `heading` replaces the opportunity's
+ * title as the h1 (the title stays in the library and the page metadata); `question={false}` leaves
+ * out the question.
+ */
+type Props = { opportunity: Opportunity; heading?: string; question?: string | false } & (
+  | { image: ImageMetadata; alt: string; caption: string }
+  | { image?: undefined }
+);
 
-const { opportunity: o, question = o.question } = Astro.props;
+const { opportunity: o, heading = o.title, question = o.question } = Astro.props;
 const photo = Astro.props.image ? Astro.props : undefined;
 const lead = Astro.slots.has('default') ? await Astro.slots.render('default') : undefined;
 ---
@@ -18,8 +26,9 @@ const lead = Astro.slots.has('default') ? await Astro.slots.render('default') : 
     <div class="opp-hero__grid">
       <div class="opp-hero__text">
         <CategoryChips categories={o.categories} />
-        <SectionHeading id="h-top" level="h1" size="display">{o.title}</SectionHeading>
-        <p class="opp-hero__question display-subhead">{question}</p>
+        <SectionHeading id="h-top" level="h1" size="display">{heading}</SectionHeading>
+        {question && <p class="opp-hero__question display-subhead">{question}</p>}
+        {lead && !photo && <div class="opp-hero__lead opp-hero__lead--stacked text-lead" set:html={lead} />}
       </div>
       {photo && (
         <figure class="opp-hero__figure">
@@ -27,7 +36,7 @@ const lead = Astro.slots.has('default') ? await Astro.slots.render('default') : 
           <figcaption class="mono-figure">{photo.caption}</figcaption>
         </figure>
       )}
-      {lead && <div class="opp-hero__lead text-lead" set:html={lead} />}
+      {lead && photo && <div class="opp-hero__lead text-lead" set:html={lead} />}
     </div>
   </div>
 </section>
@@ -82,6 +91,11 @@ const lead = Astro.slots.has('default') ? await Astro.slots.render('default') : 
     flex: 1 1 min(20em, 100%);
     align-self: flex-end;
     max-width: 30em;
+  }
+  .opp-hero__lead--stacked {
+    flex: none;
+    align-self: auto;
+    max-width: 34em;
   }
   .opp-hero__lead :global(p) {
     margin: 0;
