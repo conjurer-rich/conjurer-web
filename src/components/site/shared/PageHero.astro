@@ -9,9 +9,11 @@ interface Props {
   /** An optional ending, set in teal: on its own line, or running on with inline. */
   accent?: string;
   inline?: boolean;
+  /** Put the aside under the lead instead of beside it. */
+  stacked?: boolean;
 }
 
-const { eyebrow, title, accent, inline = false } = Astro.props;
+const { eyebrow, title, accent, inline = false, stacked = false } = Astro.props;
 ---
 <section class="page-hero" aria-labelledby="h-top">
   <div class="page-hero__inner">
@@ -19,7 +21,7 @@ const { eyebrow, title, accent, inline = false } = Astro.props;
     <SectionHeading id="h-top" level="h1" size="display">
       {title}{accent && <>{inline ? ' ' : <br />}<span class="page-hero__accent">{accent}</span></>}
     </SectionHeading>
-    <div class="page-hero__text">
+    <div class:list={['page-hero__text', { 'page-hero__text--stacked': stacked }]}>
       <div class="page-hero__lead text-lead"><slot /></div>
       {Astro.slots.has('aside') && <div class="page-hero__aside"><slot name="aside" /></div>}
     </div>
@@ -49,6 +51,15 @@ const { eyebrow, title, accent, inline = false } = Astro.props;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-4) var(--space-8);
+  }
+  .page-hero__text--stacked {
+    flex-direction: column;
+  }
+  .page-hero__text--stacked > * {
+    flex: none;
+  }
+  .page-hero__text--stacked .page-hero__aside {
+    max-width: 34em;
   }
   .page-hero__lead {
     flex: 1 1 min(28em, 100%);
