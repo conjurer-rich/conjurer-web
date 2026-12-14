@@ -48,6 +48,10 @@ describe('base layout build output', () => {
     expect(html).toMatch(/<footer[\s\S]*Conjurer Solutions Ltd[\s\S]*<\/footer>/);
   });
 
+  it('opens the footer link to Rich Allen in a new tab, and says so', () => {
+    expect(html).toMatch(/<a href="https:\/\/richallen\.info" target="_blank" rel="noopener"[^>]*>Rich Allen<span[^>]*> \(opens in a new tab\)<\/span><\/a>/);
+  });
+
   it('omits analytics outside production', () => {
     expect(html).not.toContain('googletagmanager');
   });
