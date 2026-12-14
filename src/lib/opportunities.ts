@@ -42,8 +42,8 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
   },
   {
     number: '02',
-    slug: 'make-legacy-firmware-easier-to-understand-and-change',
-    title: 'Make legacy firmware easier to understand and change.',
+    slug: 'make-legacy-software-and-firmware-easier-to-understand-and-change',
+    title: 'Make legacy software and firmware easier to understand and change.',
     categories: ['quality', 'new'],
     question: 'What if changing your oldest products didn’t feel like your riskiest engineering work?',
     description: 'Use AI-assisted investigation, characterisation tests and documentation to understand existing behaviour and reduce the risks associated with changing mature products.',
