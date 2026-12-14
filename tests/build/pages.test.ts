@@ -175,6 +175,11 @@ describe("what's possible library", () => {
     expect(card).not.toContain('Featured');
   });
 
+  it('covers legacy software as well as firmware in opportunity 02', () => {
+    expect(html).toContain('Make legacy software and firmware easier to understand and change.');
+    expect(html).not.toContain('Make legacy firmware');
+  });
+
   it('hides the category filter until its script runs', () => {
     expect(html).toMatch(/<div[^>]*data-filters[^>]*hidden/);
   });
