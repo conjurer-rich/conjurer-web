@@ -15,7 +15,6 @@ import photo from '../../../assets/photos/engineer-circuit-board.jpg';
     </div>
     <figure class="possible-hero__figure">
       <Image class="possible-hero__photo" src={photo} alt="An engineer probing a circuit board beside a laptop showing signal traces and an oscilloscope" widths={[480, 760, 1134]} sizes="(min-width: 861px) 38vw, 100vw" loading="eager" />
-      <figcaption class="mono-figure">Illustrative image, not a Conjurer customer.</figcaption>
     </figure>
   </div>
 </section>
@@ -58,9 +57,6 @@ import photo from '../../../assets/photos/engineer-circuit-board.jpg';
   .possible-hero__figure {
     flex: 1 1 min(20em, 100%);
     margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
   }
   .possible-hero__photo {
     display: block;
@@ -70,9 +66,6 @@ import photo from '../../../assets/photos/engineer-circuit-board.jpg';
     object-fit: cover;
     border-radius: var(--radius-md);
     background: var(--photo-ground);
-  }
-  .possible-hero__figure figcaption {
-    color: var(--slate);
   }
   @media (min-width: 861px) {
     .possible-hero {

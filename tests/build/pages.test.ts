@@ -161,7 +161,8 @@ describe("what's possible", () => {
     expect(main).toMatch(/<h1[^>]*>What could your engineering team do differently\?<\/h1>/);
     expect(main).toContain('AI is opening up new ways to develop, test and maintain products, share knowledge and solve engineering problems.');
     expect(main).toContain('From improving everyday working practices to making previously difficult things achievable, explore some of the possibilities for your business.');
-    expect(main).toContain('Illustrative image, not a Conjurer customer.');
+    expect(main).toMatch(/<img[^>]*alt="An engineer probing a circuit board/);
+    expect(main).not.toContain('<figcaption');
   });
 
   it('presents three groups of two opportunities, each opportunity an anchor', () => {
