@@ -28,3 +28,6 @@
 /team-topologies-applied
 /team-topologies-applied.html
 /terms-and-conditions/
+/whats-possible/
+/whats-possible/develop-software-without-waiting-for-hardware/
+/whats-possible/make-previously-unaffordable-engineering-improvements-possible/

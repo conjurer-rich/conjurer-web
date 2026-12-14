@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { POSSIBILITIES, possibilityHref } from '../../src/lib/possibilities';
 
 // React's server renderer separates adjacent text nodes with <!-- --> markers; they are not content.
 const html = readFileSync(fileURLToPath(new URL('../../dist/index.html', import.meta.url)), 'utf8').replaceAll('<!-- -->', '');
@@ -83,11 +84,26 @@ describe('homepage build output', () => {
     expect(main).not.toContain('Conjurer Solutions');
   });
 
+  it('links each possibility to its section of the What’s possible page', () => {
+    const list = html.slice(html.indexOf('possible__list'), html.indexOf('</ol>', html.indexOf('possible__list')));
+    const hrefs = [...list.matchAll(/<a\s[^>]*?href="([^"]*)"/g)].map((m) => m[1]);
+    expect(hrefs).toEqual(
+      [
+        'develop-without-waiting-for-hardware',
+        'make-legacy-products-easier-to-change',
+        'reduce-repetitive-verification',
+        'make-specialist-knowledge-accessible',
+        'turn-ai-experiments-into-team-capability',
+        'make-unaffordable-improvements-possible',
+      ].map((id) => `/whats-possible/#${id}`),
+    );
+  });
+
   it('links only to pages that exist', () => {
     const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
     const hrefs = [...main.matchAll(/<a\s[^>]*?href="([^"]*)"/g)].map((m) => m[1]);
     expect(hrefs.length).toBeGreaterThan(0);
-    const allowed = new Set(['/ai-engineering-accelerator/', '/contact', '#possible', '/about/#rich-allen']);
+    const allowed = new Set(['/ai-engineering-accelerator/', '/contact', '#possible', '/about/#rich-allen', ...POSSIBILITIES.map((p) => possibilityHref(p.id))]);
     for (const href of hrefs) {
       expect(allowed.has(href as string), `unexpected link: ${href}`).toBe(true);
     }

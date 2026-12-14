@@ -1,13 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test as base, type Page } from '@playwright/test';
-import { OPPORTUNITIES } from '../../src/lib/opportunities';
 
 const PAGES = [
   '/',
   '/ai-engineering-accelerator/',
   '/whats-possible/',
-  '/whats-possible/develop-software-without-waiting-for-hardware/',
-  '/whats-possible/make-previously-unaffordable-engineering-improvements-possible/',
   '/our-approach/',
   '/about/',
   '/contact',
@@ -163,24 +160,30 @@ test.describe('enquiry form without JavaScript', () => {
   });
 });
 
-test('filtering the library shows only the chosen category', async ({ page }) => {
+test('the optional interactions start closed and leave the page whole', async ({ page }) => {
   await page.goto('/whats-possible/');
-  const filters = page.getByRole('group', { name: 'Filter opportunities' });
-  const button = filters.getByRole('button', { name: 'Engineering knowledge' });
-  await button.click();
-  await expect(button).toHaveAttribute('aria-pressed', 'true');
-  const expected = OPPORTUNITIES.filter((o) => o.categories.includes('knowledge')).length;
-  await expect(page.getByText(`Showing ${expected} of ${OPPORTUNITIES.length} · Engineering knowledge`)).toBeVisible();
-  await expect(page.locator('article.opp:visible')).toHaveCount(expected);
-  await filters.getByRole('button', { name: 'All opportunities' }).click();
-  await expect(page.locator('article.opp:visible')).toHaveCount(OPPORTUNITIES.length);
+  await expect(page.locator('article')).toHaveCount(6);
+  await expect(page.locator('#demo-panel')).toBeHidden();
+  await expect(page.locator('#viability-panel')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Try the virtual instrument demonstration' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Try the commercial viability calculator' })).toBeVisible();
+});
+
+test.describe('the optional interactions without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('are not offered, and every opportunity still reads in full', async ({ page }) => {
+    await page.goto('/whats-possible/');
+    await expect(page.locator('[data-optional-toggle]:visible')).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 3 })).toHaveCount(6);
+  });
 });
 
 test('the demonstration verifies both implementations', async ({ page }) => {
-  await page.goto('/whats-possible/develop-software-without-waiting-for-hardware/');
+  await page.goto('/whats-possible/');
   // The toggle's label changes once open, so find it by the panel it controls.
-  const toggle = page.locator('button[aria-controls="demo-panel"]');
-  await expect(toggle).toHaveText('Explore the demonstration');
+  const toggle = page.locator('button[aria-controls="demo-panel"][data-optional-toggle]');
+  await expect(toggle).toHaveText('Try the virtual instrument demonstration');
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await expect(toggle).toHaveText('Close the demonstration');
@@ -189,15 +192,16 @@ test('the demonstration verifies both implementations', async ({ page }) => {
   await page.getByText('Improved implementation').click();
   await page.getByRole('button', { name: 'Run all scenarios' }).click();
   await expect(page.getByText('improved implementation · 4 of 4 passed')).toBeVisible();
-  await toggle.click();
+  await page.locator('#demo-panel').getByRole('button', { name: 'Close the demonstration' }).click();
   await expect(page.locator('#demo-panel')).toBeHidden();
   await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveText('Try the virtual instrument demonstration');
 });
 
 test('the viability calculator compares the two scenarios and handles bad input', async ({ page }) => {
-  await page.goto('/whats-possible/make-previously-unaffordable-engineering-improvements-possible/');
-  const toggle = page.locator('button[aria-controls="viability-panel"]');
-  await expect(toggle).toHaveText('Explore the calculator');
+  await page.goto('/whats-possible/');
+  const toggle = page.locator('button[aria-controls="viability-panel"][data-optional-toggle]');
+  await expect(toggle).toHaveText('Try the commercial viability calculator');
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   const panel = page.locator('#viability-panel');

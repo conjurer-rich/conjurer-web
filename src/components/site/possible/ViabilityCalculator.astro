@@ -1,0 +1,346 @@
+---
+import { VIABILITY_DEFAULTS, formatMonths, formatPounds, viability } from '../../../lib/viability';
+
+/** The rows of the calculator: each one an input with its unit and an error of its own. */
+const fields = [
+  { key: 'originalDays', label: 'Original estimated implementation effort', unit: 'engineering days' },
+  { key: 'revisedDays', label: 'Revised estimated implementation effort', unit: 'engineering days' },
+  { key: 'dailyCost', label: 'Fully loaded engineering cost per day', unit: '£ per day' },
+  { key: 'recoveredHours', label: 'Engineering time recovered annually', unit: 'hours a year' },
+  { key: 'maintenanceDays', label: 'Annual maintenance effort', unit: 'engineering days a year' },
+] as const;
+
+const initial = viability(VIABILITY_DEFAULTS);
+const longest = Math.max(initial.original.paybackMonths ?? 0, initial.revised.paybackMonths ?? 0);
+const width = (m: number | null) => (m === null || longest === 0 ? 0 : (m / longest) * 100);
+---
+{/* The interactive tool only: the page’s optional panel supplies its heading, introduction and close button. */}
+<div class="calc" data-viability>
+  <p class="calc__qualification">This is an illustrative scenario, not a forecast. Revised implementation effort is a hypothetical input, not a prediction of AI productivity. Recovered engineering capacity does not necessarily represent a cash saving. Additional tooling, infrastructure and consulting costs are excluded.</p>
+  <div class="calc__panel">
+    <div class="calc__bar mono-eyebrow"><span>Illustrative calculator · Commercial viability</span><span>Assumes a 7.5-hour engineering day</span></div>
+    <div class="calc__body">
+      <div class="calc__inputs">
+        {fields.map((f) => (
+          <div class="calc__field">
+            <label for={`calc-${f.key}`}>
+              <span class="calc__label">{f.label}</span>
+              <span class="calc__unit mono-figure">{f.unit}</span>
+            </label>
+            <input
+              id={`calc-${f.key}`}
+              name={f.key}
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              value={String(VIABILITY_DEFAULTS[f.key])}
+              aria-describedby={`calc-${f.key}-error`}
+              data-field={f.key}
+            />
+            <p class="calc__error" id={`calc-${f.key}-error`} data-error hidden>Enter zero or a positive number.</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="calc__results">
+        <table class="calc__table">
+          <caption class="mono-eyebrow">Illustrative comparison</caption>
+          <thead class="mono-figure">
+            <tr><th scope="col">Measure</th><th scope="col">Original approach</th><th scope="col">Revised approach</th></tr>
+          </thead>
+          <tbody>
+            <tr data-row="investment"><th scope="row">Initial investment</th><td>{formatPounds(initial.original.investment)}</td><td>{formatPounds(initial.revised.investment)}</td></tr>
+            <tr data-row="annual"><th scope="row">Annual net capacity value</th><td>{formatPounds(initial.annualNetValue)}</td><td>{formatPounds(initial.annualNetValue)}</td></tr>
+            <tr data-row="payback"><th scope="row">Capacity-equivalent payback</th><td>{formatMonths(initial.original.paybackMonths)}</td><td>{formatMonths(initial.revised.paybackMonths)}</td></tr>
+          </tbody>
+        </table>
+
+        <div class="calc__chart" aria-hidden="true">
+          <p class="calc__chart-head mono-figure">Payback period, relative</p>
+          <div class="calc__chart-row">
+            <span class="calc__chart-name">Original</span>
+            <span class="calc__chart-track"><span class="calc__chart-fill" data-bar="original" style={`width: ${width(initial.original.paybackMonths)}%`}></span></span>
+            <span class="calc__chart-value mono-figure" data-bar-label="original">{formatMonths(initial.original.paybackMonths)}</span>
+          </div>
+          <div class="calc__chart-row calc__chart-row--revised">
+            <span class="calc__chart-name">Revised</span>
+            <span class="calc__chart-track"><span class="calc__chart-fill" data-bar="revised" style={`width: ${width(initial.revised.paybackMonths)}%`}></span></span>
+            <span class="calc__chart-value mono-figure" data-bar-label="revised">{formatMonths(initial.revised.paybackMonths)}</span>
+          </div>
+        </div>
+
+        <p class="calc__status" aria-live="polite" data-status></p>
+      </div>
+    </div>
+  </div>
+  <p class="calc__note">The calculator models one possible benefit of an engineering improvement: recovered engineering capacity. Other opportunities may create value through improved products, reduced risk, increased revenue or new business capabilities.</p>
+</div>
+
+<script>
+  import { formatMonths, formatPounds, parseInput, viability, type ViabilityInputs } from '../../../lib/viability';
+
+  const calc = document.querySelector<HTMLElement>('[data-viability]');
+  if (calc) {
+    const $ = <T extends HTMLElement = HTMLElement>(sel: string) => calc.querySelector<T>(sel)!;
+
+    const inputs = [...calc.querySelectorAll<HTMLInputElement>('[data-field]')];
+    const cells = (row: string) => [...calc.querySelectorAll<HTMLElement>(`[data-row="${row}"] td`)];
+    const setRow = (row: string, values: [string, string]) => cells(row).forEach((td, i) => (td.textContent = values[i]!));
+    const setBar = (which: 'original' | 'revised', width: number, label: string) => {
+      $(`[data-bar="${which}"]`).style.width = `${width}%`;
+      $(`[data-bar-label="${which}"]`).textContent = label;
+    };
+
+    const update = () => {
+      const values: Partial<Record<keyof ViabilityInputs, number>> = {};
+      let valid = true;
+      for (const input of inputs) {
+        const value = parseInput(input.value);
+        const error = input.parentElement!.querySelector<HTMLElement>('[data-error]')!;
+        error.hidden = value !== null;
+        if (value === null) {
+          input.setAttribute('aria-invalid', 'true');
+          valid = false;
+        } else {
+          input.removeAttribute('aria-invalid');
+          values[input.dataset.field as keyof ViabilityInputs] = value;
+        }
+      }
+      const status = $('[data-status]');
+      if (!valid) {
+        for (const row of ['investment', 'annual', 'payback']) setRow(row, ['—', '—']);
+        setBar('original', 0, '—');
+        setBar('revised', 0, '—');
+        status.textContent = 'Correct the highlighted values to see the comparison.';
+        status.className = 'calc__status is-warning';
+        return;
+      }
+      const r = viability(values as ViabilityInputs);
+      setRow('investment', [formatPounds(r.original.investment), formatPounds(r.revised.investment)]);
+      setRow('annual', [formatPounds(r.annualNetValue), formatPounds(r.annualNetValue)]);
+      setRow('payback', [formatMonths(r.original.paybackMonths), formatMonths(r.revised.paybackMonths)]);
+      const longest = Math.max(r.original.paybackMonths ?? 0, r.revised.paybackMonths ?? 0);
+      const width = (m: number | null) => (m === null || longest === 0 ? 0 : (m / longest) * 100);
+      setBar('original', width(r.original.paybackMonths), formatMonths(r.original.paybackMonths));
+      setBar('revised', width(r.revised.paybackMonths), formatMonths(r.revised.paybackMonths));
+      if (r.annualNetValue <= 0) {
+        status.textContent = 'With these values, the investment does not recover its cost through the modelled capacity benefits. It may still be worth doing for other reasons.';
+        status.className = 'calc__status is-warning';
+      } else {
+        status.textContent = '';
+        status.className = 'calc__status';
+      }
+    };
+    calc.addEventListener('input', update);
+  }
+</script>
+
+<style>
+  .calc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .calc [hidden] {
+    display: none !important;
+  }
+  .calc__qualification,
+  .calc__note {
+    margin: 0;
+    max-width: 52em;
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--copper);
+    font-size: 0.95em;
+  }
+  .calc__note {
+    color: var(--slate);
+  }
+  .calc__panel {
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-sm);
+    background: var(--paper-light);
+    overflow: hidden;
+  }
+  .calc__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    background: var(--ink);
+    color: var(--paper);
+    text-transform: uppercase;
+  }
+  .calc__body {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .calc__inputs {
+    flex: 1 1 min(18em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border-right: var(--hairline) solid var(--rule);
+  }
+  .calc__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .calc__field label {
+    display: flex;
+    flex-direction: column;
+  }
+  .calc__label {
+    font-weight: 600;
+  }
+  .calc__unit {
+    color: var(--slate);
+  }
+  .calc__field input {
+    min-height: 44px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 12em;
+    padding: 8px 12px;
+    border: 1px solid var(--slate);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.05em/1.3 var(--font-mono);
+  }
+  .calc__field input:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .calc__field input[aria-invalid='true'] {
+    border: 2px solid var(--copper-text);
+  }
+  .calc__error {
+    margin: 0;
+    color: var(--copper-text);
+    font-weight: 600;
+    font-size: 0.92em;
+  }
+  .calc__results {
+    flex: 2 1 min(26em, 100%);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-5);
+  }
+  .calc__table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border: var(--hairline) solid var(--rule);
+  }
+  .calc__table caption {
+    padding-bottom: var(--space-3);
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+  }
+  .calc__table th,
+  .calc__table td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: var(--hairline) solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+  .calc__table thead th {
+    color: var(--slate);
+    font-weight: 400;
+  }
+  .calc__table thead th + th,
+  .calc__table td {
+    text-align: right;
+  }
+  .calc__table tbody th {
+    font-weight: 600;
+  }
+  .calc__table td {
+    font: 400 1em/1.4 var(--font-mono);
+    white-space: nowrap;
+  }
+  .calc__table tr[data-row='payback'] td {
+    font-weight: 600;
+  }
+  .calc__chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .calc__chart-head {
+    margin: 0;
+    color: var(--slate);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .calc__chart-row {
+    display: grid;
+    grid-template-columns: 5.5em 1fr 8em;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .calc__chart-name {
+    font-weight: 600;
+  }
+  .calc__chart-track {
+    display: block;
+    height: 14px;
+  }
+  .calc__chart-fill {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    box-sizing: border-box;
+    border: 1.5px dashed var(--copper);
+    background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--copper) 22%, transparent) 5px 7px);
+    transition: width 0.2s ease;
+  }
+  .calc__chart-row--revised .calc__chart-fill {
+    border: 0;
+    background: var(--teal-deep);
+  }
+  .calc__chart-value {
+    text-align: right;
+  }
+  .calc__status {
+    margin: 0;
+  }
+  .calc__status:empty {
+    display: none;
+  }
+  .calc__status.is-warning {
+    padding: var(--space-3) var(--space-4);
+    background: var(--sand);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .calc__chart-fill {
+      transition: none;
+    }
+  }
+  @media (max-width: 860px) {
+    .calc__inputs {
+      border-right: 0;
+      border-bottom: var(--hairline) solid var(--rule);
+    }
+  }
+  @media (max-width: 480px) {
+    .calc__table th,
+    .calc__table td {
+      padding: var(--space-2);
+    }
+    .calc__table td {
+      white-space: normal;
+    }
+    .calc__chart-row {
+      grid-template-columns: 4.5em 1fr 6.5em;
+    }
+  }
+</style>

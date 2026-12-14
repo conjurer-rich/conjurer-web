@@ -134,6 +134,20 @@ to = "/"
 status = 301
 force = true
 
+# The retired opportunity articles, now sections of the What's possible page.
+
+[[redirects]]
+from = "/whats-possible/develop-software-without-waiting-for-hardware/"
+to = "/whats-possible/#develop-without-waiting-for-hardware"
+status = 301
+force = true
+
+[[redirects]]
+from = "/whats-possible/make-previously-unaffordable-engineering-improvements-possible/"
+to = "/whats-possible/#make-unaffordable-improvements-possible"
+status = 301
+force = true
+
 [[redirects]]
 from = "/sitemap.xml"
 to = "/sitemap-index.xml"

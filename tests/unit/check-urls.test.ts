@@ -85,6 +85,11 @@ describe('resolveOffline', () => {
     expect(resolveOffline('/robots.txt', dist, rules).ok).toBe(true);
   });
 
+  it('follows a redirect to a section of a page, keeping its fragment', () => {
+    const toSection: Redirect[] = [{ from: '/old-article/', to: '/contact/#form', status: 301 }];
+    expect(resolveOffline('/old-article/', dist, toSection)).toEqual({ ok: true, finalPath: '/contact/#form' });
+  });
+
   it('gives up on a redirect loop', () => {
     const loop: Redirect[] = [
       { from: '/a/', to: '/b/', status: 301 },
@@ -158,8 +163,8 @@ describe('resolveLive', () => {
 });
 
 describe('the retired URL list against the real build', () => {
-  it('lists 30 urls', () => {
-    expect(oldUrls).toHaveLength(30);
+  it('lists 33 urls', () => {
+    expect(oldUrls).toHaveLength(33);
   });
 
   it.each(oldUrls)('%s resolves', (url) => {
