@@ -58,8 +58,11 @@ const { eyebrow, title, accent, inline = false, stacked = false } = Astro.props;
   .page-hero__text--stacked > * {
     flex: none;
   }
+  .page-hero__text--stacked .page-hero__lead {
+    max-width: 40em;
+  }
   .page-hero__text--stacked .page-hero__aside {
-    max-width: 34em;
+    max-width: 44em;
   }
   .page-hero__lead {
     flex: 1 1 min(28em, 100%);
@@ -74,6 +77,7 @@ const { eyebrow, title, accent, inline = false, stacked = false } = Astro.props;
   .page-hero__lead :global(p),
   .page-hero__aside :global(p) {
     margin: 0 0 0.8em;
+    text-wrap: pretty;
   }
   .page-hero__lead :global(p:last-child),
   .page-hero__aside :global(p:last-child) {
