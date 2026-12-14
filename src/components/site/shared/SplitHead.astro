@@ -18,7 +18,7 @@ const { id, eyebrow, size = 'large' } = Astro.props;
     {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
     <SectionHeading id={id} size={size}><slot name="heading" /></SectionHeading>
   </div>
-  <div class="split-head__body"><slot /></div>
+  {Astro.slots.has('default') && <div class="split-head__body"><slot /></div>}
 </div>
 
 <style>
