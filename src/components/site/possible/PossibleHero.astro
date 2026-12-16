@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import { Eyebrow } from '../../conjurer';
+import photo from '../../../assets/photos/engineer-circuit-board.jpg';
+---
+<section class="possible-hero" aria-labelledby="h-top">
+  <div class="possible-hero__inner">
+    <div class="possible-hero__text">
+      <Eyebrow>What’s possible</Eyebrow>
+      <h1 id="h-top" class="possible-hero__title display-section">What could your engineering team do differently?</h1>
+      <div class="possible-hero__lead">
+        <p>AI is opening up new ways to develop, test and maintain products, share knowledge and solve engineering problems.</p>
+        <p>From improving everyday working practices to making previously difficult things achievable, explore some of the possibilities for your business.</p>
+      </div>
+    </div>
+    <figure class="possible-hero__figure">
+      <Image class="possible-hero__photo" src={photo} alt="An engineer probing a circuit board beside a laptop showing signal traces and an oscilloscope" widths={[480, 760, 1134]} sizes="(min-width: 861px) 38vw, 100vw" loading="eager" />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .possible-hero {
+    padding: var(--space-7) var(--space-5) var(--space-6);
+  }
+  .possible-hero__inner {
+    max-width: var(--measure);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-6) var(--space-8);
+  }
+  .possible-hero__text {
+    flex: 1.3 1 min(26em, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .possible-hero__title {
+    margin: 0;
+    max-width: 13em;
+    font-size: clamp(2em, 4vw, 3.2em);
+    text-wrap: balance;
+  }
+  .possible-hero__lead {
+    max-width: 34em;
+    font-size: 1.1em;
+    line-height: 1.6;
+  }
+  .possible-hero__lead p {
+    margin: 0 0 0.7em;
+  }
+  .possible-hero__lead p:last-child {
+    margin-bottom: 0;
+  }
+  .possible-hero__figure {
+    flex: 1 1 min(20em, 100%);
+    margin: 0;
+  }
+  .possible-hero__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    background: var(--photo-ground);
+  }
+  @media (min-width: 861px) {
+    .possible-hero {
+      padding: var(--space-8) var(--gutter) var(--space-7);
+    }
+  }
+</style>

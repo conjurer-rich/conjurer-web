@@ -1,5 +1,5 @@
 /**
- * The commercial viability calculator on the "previously unaffordable improvements" opportunity.
+ * The commercial viability calculator, offered beside the "previously unaffordable improvements" opportunity on What’s possible.
  * It models one benefit only, recovered engineering capacity, and takes the revised effort as the
  * visitor's own hypothetical input: nothing here predicts what AI will save.
  */

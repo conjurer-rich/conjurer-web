@@ -1,13 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test as base, type Page } from '@playwright/test';
-import { OPPORTUNITIES } from '../../src/lib/opportunities';
 
 const PAGES = [
   '/',
   '/ai-engineering-accelerator/',
   '/whats-possible/',
-  '/whats-possible/develop-software-without-waiting-for-hardware/',
-  '/whats-possible/make-previously-unaffordable-engineering-improvements-possible/',
   '/our-approach/',
   '/about/',
   '/contact',
@@ -161,73 +158,4 @@ test.describe('enquiry form without JavaScript', () => {
       await expect(page.getByLabel(label)).toHaveAttribute('required', '');
     }
   });
-});
-
-test('filtering the library shows only the chosen category', async ({ page }) => {
-  await page.goto('/whats-possible/');
-  const filters = page.getByRole('group', { name: 'Filter opportunities' });
-  const button = filters.getByRole('button', { name: 'Engineering knowledge' });
-  await button.click();
-  await expect(button).toHaveAttribute('aria-pressed', 'true');
-  const expected = OPPORTUNITIES.filter((o) => o.categories.includes('knowledge')).length;
-  await expect(page.getByText(`Showing ${expected} of ${OPPORTUNITIES.length} · Engineering knowledge`)).toBeVisible();
-  await expect(page.locator('article.opp:visible')).toHaveCount(expected);
-  await filters.getByRole('button', { name: 'All opportunities' }).click();
-  await expect(page.locator('article.opp:visible')).toHaveCount(OPPORTUNITIES.length);
-});
-
-test('the demonstration verifies both implementations', async ({ page }) => {
-  await page.goto('/whats-possible/develop-software-without-waiting-for-hardware/');
-  // The toggle's label changes once open, so find it by the panel it controls.
-  const toggle = page.locator('button[aria-controls="demo-panel"]');
-  await expect(toggle).toHaveText('Explore the demonstration');
-  await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await expect(toggle).toHaveText('Close the demonstration');
-  await page.getByRole('button', { name: 'Run all scenarios' }).click();
-  await expect(page.getByText('basic implementation · 1 of 4 passed')).toBeVisible();
-  await page.getByText('Improved implementation').click();
-  await page.getByRole('button', { name: 'Run all scenarios' }).click();
-  await expect(page.getByText('improved implementation · 4 of 4 passed')).toBeVisible();
-  await toggle.click();
-  await expect(page.locator('#demo-panel')).toBeHidden();
-  await expect(toggle).toBeFocused();
-});
-
-test('the viability calculator compares the two scenarios and handles bad input', async ({ page }) => {
-  await page.goto('/whats-possible/make-previously-unaffordable-engineering-improvements-possible/');
-  const toggle = page.locator('button[aria-controls="viability-panel"]');
-  await expect(toggle).toHaveText('Explore the calculator');
-  await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  const panel = page.locator('#viability-panel');
-  await expect(panel.getByText('This is an illustrative scenario, not a forecast.', { exact: false })).toBeVisible();
-  const cell = (row: string, col: number) => panel.locator(`[data-row="${row}"] td`).nth(col);
-  await expect(cell('investment', 0)).toHaveText('£13,500');
-  await expect(cell('investment', 1)).toHaveText('£5,400');
-  await expect(cell('annual', 0)).toHaveText('£10,650');
-  await expect(cell('annual', 1)).toHaveText('£10,650');
-  await expect(cell('payback', 0)).toHaveText('15.2 months');
-  await expect(cell('payback', 1)).toHaveText('6.1 months');
-
-  const revised = panel.getByLabel('Revised estimated implementation effort');
-  await revised.fill('6');
-  await expect(cell('investment', 1)).toHaveText('£2,700');
-  await expect(cell('payback', 1)).toHaveText('3.0 months');
-
-  await revised.fill('-2');
-  await expect(revised).toHaveAttribute('aria-invalid', 'true');
-  await expect(panel.locator('#calc-revisedDays-error')).toHaveText('Enter zero or a positive number.');
-  await expect(panel.locator('#calc-revisedDays-error')).toBeVisible();
-  await expect(cell('payback', 1)).toHaveText('—');
-  await revised.fill('12');
-  await expect(revised).not.toHaveAttribute('aria-invalid', 'true');
-
-  await panel.getByLabel('Annual maintenance effort').fill('40');
-  await expect(cell('payback', 0)).toHaveText('Not recovered');
-  await expect(panel.getByText('does not recover its cost through the modelled capacity benefits', { exact: false })).toBeVisible();
-
-  await toggle.click();
-  await expect(panel).toBeHidden();
-  await expect(toggle).toBeFocused();
 });

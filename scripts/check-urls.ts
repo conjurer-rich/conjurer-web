@@ -29,11 +29,14 @@ const existsInDist = (path: string, distDir: string): boolean => {
   return isFile(looksLikeFile ? join(distDir, ...segments) : join(distDir, ...segments, 'index.html'));
 };
 
+/** A fragment is for the browser, so it plays no part in finding a redirect or a file. */
+const withoutFragment = (path: string): string => path.replace(/#.*$/, '');
+
 export function resolveOffline(url: string, distDir: string, redirects: readonly Redirect[]): Resolution {
   let path = url;
   for (let hop = 0; hop <= MAX_OFFLINE_HOPS; hop++) {
-    const rule = findRedirect(path, redirects);
-    if (!rule) return { ok: existsInDist(path, distDir), finalPath: path };
+    const rule = findRedirect(withoutFragment(path), redirects);
+    if (!rule) return { ok: existsInDist(withoutFragment(path), distDir), finalPath: path };
     path = rule.to;
   }
   return { ok: false, finalPath: path };
