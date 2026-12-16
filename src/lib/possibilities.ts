@@ -1,8 +1,5 @@
 /** What’s possible: six opportunities in three equal groups, in the order the page shows them. */
 
-/** An optional interaction offered beside an opportunity. The page reads the same without opening it. */
-export type Interaction = 'virtual-instrument' | 'viability';
-
 export interface Possibility {
   /** The in-page anchor, so other pages can link to the opportunity. */
   id: string;
@@ -10,7 +7,6 @@ export interface Possibility {
   /** The “Imagine …” line. */
   imagine: string;
   text: string;
-  interaction?: Interaction;
 }
 
 export interface PossibilityGroup {
@@ -37,7 +33,6 @@ export const GROUPS: readonly PossibilityGroup[] = [
         title: 'Develop without waiting for hardware',
         imagine: 'Imagine your engineers being able to make progress even when physical test equipment is unavailable.',
         text: 'Virtual devices and simulated environments could allow more development and verification to happen independently of physical equipment, while retaining appropriate real-world testing.',
-        interaction: 'virtual-instrument',
       },
     ],
   },
@@ -76,7 +71,6 @@ export const GROUPS: readonly PossibilityGroup[] = [
         title: 'Make previously unaffordable improvements possible',
         imagine: 'Imagine revisiting the engineering projects you’ve ruled out over the years.',
         text: 'AI-assisted engineering could reduce the investment needed to develop bespoke tools, modernise products or explore new ideas, changing which opportunities make commercial sense.',
-        interaction: 'viability',
       },
     ],
   },

@@ -149,7 +149,6 @@ describe('our approach page', () => {
 describe("what's possible", () => {
   const html = read('whats-possible/index.html');
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
-  const text = (from: string, to?: string) => main.slice(main.indexOf(from), to ? main.indexOf(to) : undefined);
 
   it('keeps its title and URL, under the What’s possible navigation item', () => {
     expect(html).toContain('<title>What’s possible · Conjurer</title>');
@@ -189,19 +188,10 @@ describe("what's possible", () => {
     expect(main).not.toContain('AI is changing the economics of engineering improvement');
   });
 
-  it('offers the demonstration and calculator only inside their opportunities’ groups, hidden until opened', () => {
-    const hardwareGroup = text('id="improve-how-you-work"', 'id="make-more-of-your-expertise"');
-    const unaffordableGroup = text('id="expand-whats-achievable"', 'id="start"');
-    expect(hardwareGroup).toMatch(/<button[^>]*aria-controls="demo-panel"[^>]*hidden[^>]*>Try the virtual instrument demonstration</);
-    expect(hardwareGroup).toMatch(/<div[^>]*id="demo-panel"[^>]*hidden/);
-    expect(unaffordableGroup).toMatch(/<button[^>]*aria-controls="viability-panel"[^>]*hidden[^>]*>Try the commercial viability calculator</);
-    expect(unaffordableGroup).toMatch(/<div[^>]*id="viability-panel"[^>]*hidden/);
-    expect(main.match(/data-optional-toggle/g)).toHaveLength(2);
-    expect(main).not.toMatch(/<section[^>]*data-(demo|viability)/);
-  });
-
-  it('keeps the calculator’s qualification inside it', () => {
-    expect(text('id="viability-panel"')).toContain('This is an illustrative scenario, not a forecast. Revised implementation effort is a hypothetical input, not a prediction of AI productivity. Recovered engineering capacity does not necessarily represent a cash saving. Additional tooling, infrastructure and consulting costs are excluded.');
+  it('offers no demonstration or calculator', () => {
+    expect(main).not.toMatch(/data-(optional|demo|viability)/);
+    expect(main).not.toContain('Virtual instrument demonstration');
+    expect(main).not.toContain('Could that engineering project now be worth doing?');
   });
 
   it('closes with one invitation to the contact page', () => {

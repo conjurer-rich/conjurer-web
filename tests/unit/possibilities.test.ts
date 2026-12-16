@@ -16,14 +16,6 @@ describe('possibilities', () => {
     for (const p of POSSIBILITIES) expect(p.imagine).toMatch(/^Imagine /);
   });
 
-  it('offers each optional interaction once, beside the opportunity it illustrates', () => {
-    const offered = POSSIBILITIES.filter((p) => p.interaction).map((p) => [p.id, p.interaction]);
-    expect(offered).toEqual([
-      ['develop-without-waiting-for-hardware', 'virtual-instrument'],
-      ['make-unaffordable-improvements-possible', 'viability'],
-    ]);
-  });
-
   it('links an opportunity to its section of the What’s possible page', () => {
     expect(possibilityHref('reduce-repetitive-verification')).toBe('/whats-possible/#reduce-repetitive-verification');
   });
